@@ -32,7 +32,7 @@
     th,td{text-align:left;vertical-align:top;padding:.62rem .55rem;border-block-end:1px solid var(--line)}
     thead th{background:#edf2e8;color:var(--muted);font-size:.8rem}
     tbody tr:last-child>*{border:0}
-    td span{display:block}
+    td a span{display:block}
     td a .date{text-decoration:none}
     .date{color:var(--muted);font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
     summary{cursor:pointer;font-weight:650}
@@ -48,10 +48,7 @@
     .session:target,.week:target .week-heading{background:#f1f6e1}
     .session-meta .date,.type{display:block}
     .type{width:fit-content;margin-top:.22rem;padding:.12rem .45rem;border-radius:.3rem;background:#e5f2eb;color:#18533d;font-size:.77rem;font-weight:700}
-    .recap{padding:.75rem clamp(.9rem,4vw,1.6rem);font-size:.94rem;font-variant-numeric:tabular-nums}
-    .recap .date{display:inline-block;min-width:6.25rem}
-    .recap+.recap,.session+.recap,.recap+.session{border-top:1px solid var(--line)}
-    .recap:target{background:#f1f6e1}
+    .choix .type{background:#f4ead2;color:#674811}
     .allure .type{background:#dfeef6;color:#174b6b}
     .vitesse .type{background:#ece6f5;color:#51367b}
     .course .type{background:#f9e5dc;color:#773718}
@@ -59,6 +56,11 @@
     .target{font-size:.87rem;font-weight:650;color:#305a47}
     .steps{display:grid;grid-template-columns:8.2rem minmax(0,1fr);gap:.35rem .65rem}
     .steps dt{font-size:.83rem;font-weight:650;color:var(--muted);padding-top:.12rem}
+    .variant{margin-top:.55rem;padding:.5rem .7rem;background:#eef3e9;border-radius:.4rem}
+    .variant p{margin-top:.35rem}
+    .recap{margin-top:.65rem;padding:.45rem .7rem;border-left:3px solid #478f6d;background:#eef5e9;font-size:.92rem;font-variant-numeric:tabular-nums}
+    .recap strong{color:#18533d}
+    .week>.recap{margin:0 clamp(.9rem,4vw,1.6rem) 1rem}
     .decision{margin:0 clamp(.9rem,4vw,1.6rem) 1rem;padding:.65rem .8rem;background:#eef3e9;border-left:3px solid #478f6d}
     @media (max-width:40rem){
       table th:first-child{width:23%}
@@ -96,9 +98,9 @@
       <table aria-labelledby="ensemble-titre">
         <thead><tr><th scope="col">Semaine</th><th scope="col">Séance 1</th><th scope="col">Séance 2</th><th scope="col">Séance 3</th></tr></thead>
         <tbody>
-<tr><th scope="row"><a href="#phase-1-semaine-1">30/11–06/12</a></th><td id="phase-1-semaine-1-seance-1"><span class="date">Lun 30/11</span><span>Footing de reprise</span></td><td><a href="#phase-1-semaine-1-seance-2"><span class="date">Ven 04/12</span><span>3 × (500–400–300 m)</span></a></td><td><a href="#phase-1-semaine-1-seance-3"><span class="date">Dim 06/12</span><span>3 × 8′</span></a></td></tr>
-<tr><th scope="row"><a href="#phase-1-semaine-2">07–13/12</a></th><td id="phase-1-semaine-2-seance-1"><span class="date">Mar 08/12</span><span>Footing</span></td><td><a href="#phase-1-semaine-2-seance-2"><span class="date">Mer 09/12</span><span>4′–6′–6′–4′</span></a></td><td id="phase-1-semaine-2-seance-3"><span class="date">Dim 13/12</span><span>70 min EF · non courue</span></td></tr>
-<tr><th scope="row"><a href="#phase-1-semaine-3">14–20/12</a></th><td><a href="#phase-1-semaine-3-seance-1"><span class="date">Lun 14/12</span><span>60 min EF</span></a></td><td><a href="#phase-1-semaine-3-seance-2"><span class="date">Mer 16/12</span><span>6 × 3′</span></a></td><td><a href="#phase-1-semaine-3-seance-3"><span class="date">Ven 18/12</span><span>75 min EF</span></a></td></tr>
+<tr><th scope="row"><a href="#phase-1-semaine-1">30/11–06/12</a></th><td><a href="#phase-1-semaine-1-seance-1"><span class="date">Lun 30/11</span><span>45 min EF à Cenon</span></a></td><td><a href="#phase-1-semaine-1-seance-2"><span class="date">Mer 02/12</span><span>3 × (500–400–300 m)</span></a></td><td><a href="#phase-1-semaine-1-seance-3"><span class="date">Ven 04/12</span><span>60 min EF</span></a></td></tr>
+<tr><th scope="row"><a href="#phase-1-semaine-2">07–13/12</a></th><td><a href="#phase-1-semaine-2-seance-1"><span class="date">Mar 08/12</span><span>45 min EF</span></a></td><td><a href="#phase-1-semaine-2-seance-2"><span class="date">Mer 09/12</span><span>4′–6′–6′–4′</span></a></td><td><a href="#phase-1-semaine-2-seance-3"><span class="date">Dim 13/12</span><span>70 min EF · non courue</span></a></td></tr>
+<tr><th scope="row"><a href="#phase-1-semaine-3">14–20/12</a></th><td><a href="#phase-1-semaine-3-seance-1"><span class="date">Lun 14/12</span><span>60 min EF</span></a></td><td><a href="#phase-1-semaine-3-seance-2"><span class="date">Mer 16/12</span><span>6 × 3 min</span></a></td><td><a href="#phase-1-semaine-3-seance-3"><span class="date">Ven 18/12</span><span>75 min EF</span></a></td></tr>
 <tr><th scope="row"><a href="#phase-1-semaine-4">21–27/12</a></th><td><a href="#phase-1-semaine-4-seance-1"><span class="date">Lun 21/12</span><span>Almgren · 10 ou 7 km</span></a></td><td><a href="#phase-1-semaine-4-seance-2"><span class="date">Mer 23/12</span><span>40 min EF</span></a></td><td><a href="#phase-1-semaine-4-seance-3"><span class="date">Ven 25/12</span><span>65 min EF</span></a></td></tr>
 <tr><th scope="row"><a href="#phase-2-semaine-1">S1 · 28/12–03/01</a></th><td><a href="#phase-2-semaine-1-seance-1"><span class="date">Lun 28/12</span><span>3 × 1 km à 4′13</span></a></td><td><a href="#phase-2-semaine-1-seance-2"><span class="date">Mer 30/12</span><span>2 × (8 × 30″/30″)</span></a></td><td><a href="#phase-2-semaine-1-seance-3"><span class="date">Ven 01/01</span><span>60 min EF vallonnée</span></a></td></tr>
 <tr><th scope="row"><a href="#phase-2-semaine-2">S2 · 04–10/01</a></th><td><a href="#phase-2-semaine-2-seance-1"><span class="date">Lun 04/01</span><span>3 × 1,5 km à 4′16/km</span></a></td><td><a href="#phase-2-semaine-2-seance-2"><span class="date">Mer 06/01</span><span>12 × 200 m en 48–50″</span></a></td><td><a href="#phase-2-semaine-2-seance-3"><span class="date">Ven 08/01</span><span>75 min EF vallonnée</span></a></td></tr>
@@ -113,21 +115,25 @@
       <summary>Repères pour les séances</summary>
       <ul><li><strong>Endurance fondamentale (EF)</strong> sous 150 bpm, y compris dans les côtes. En décembre, le footing court donne de la fréquence et la sortie plus longue entretient le foncier. Les jours et durées d’EF sont proposés.</li>
 <li><strong>Séances rapides sur plat.</strong> Faire 20 min de footing facile, des éducatifs et 3 × 100 m progressifs avant les fractions, puis 10 min faciles après. Les récupérations se font au trot, sauf indication. Sur les fractions de vitesse, prendre le temps ou la distance du tour comme repère et viser la régularité dès la première.</li>
+<li><strong>En décembre, choisir A ou B quand deux variantes sont proposées.</strong> Les deux autres sorties complètent la semaine.</li>
 <li><strong>Du 28/12 au 25/01, adapter l’allure à la longueur des blocs.</strong> Viser 4′13/km sur 1 km, 4′16/km sur 1,5 km et 4′18/km sur 2 et 3 km. Seul le 11/01 prévoit une option plus rapide sur 2 km.</li>
 </ul>
     </details>
     <section class="phase" id="bloc-1" aria-labelledby="phase-1"><h2 id="phase-1">Décembre · quatre semaines avec la banque de séances
 </h2>
-<article class="week" id="phase-1-semaine-1"><header class="week-heading"><p>30/11–06/12</p><h3>Vitesse et blocs de 8′</h3></header>
-<p class="recap" id="phase-1-semaine-1-seance-2"><span class="date">Ven 04/12</span> <strong>3 × (500–400–300 m)</strong> · ≈ 370 m au premier effort, puis deux 500 m en 2′04 et 2′00.</p>
-<p class="recap" id="phase-1-semaine-1-seance-3"><span class="date">Dim 06/12</span> <strong>3 × 8′</strong> · 4′40, 4′37 et 4′38/km, avec 4′ de trot.</p>
-</article>
-<article class="week" id="phase-1-semaine-2"><header class="week-heading"><p>07–13/12</p><h3>Alternance de 4′ et 6′</h3></header>
-<p class="recap" id="phase-1-semaine-2-seance-2"><span class="date">Mer 09/12</span> <strong>4′–6′–6′–4′</strong> · 4′23, 4′19, 4′19 et 4′10/km.</p>
-</article>
+<article class="week" id="phase-1-semaine-1"><header class="week-heading"><p>30/11–06/12</p><h3>Vitesse sur trois distances</h3></header>
+<div class="session ef" id="phase-1-semaine-1-seance-1"><div class="session-meta"><span class="date">Lun 30/11</span><span class="type">Endurance</span></div><div class="session-content"><h4>45 min EF à Cenon</h4><p class="target">Sous 150 bpm sur le footing</p><p>Parcourir la côte entière à effort facile. Appuyer sur LAP au pied et au sommet pour isoler la montée sur la trace.</p></div></div>
+<div class="session choix" id="phase-1-semaine-1-seance-2"><div class="session-meta"><span class="date">Mer 02/12</span><span class="type">Séance au choix</span></div><div class="session-content"><h4>Option A — 3 × (500–400–300 m)</h4><dl class="steps"><dt>Échauffement</dt><dd>20 min faciles, éducatifs, puis 3 × 100 m progressifs</dd><dt>Bloc principal</dt><dd>Passages en <strong>2′05 · 1′38 · 1′12</strong>. Récupérer <strong>1′30 après le 500 m, 1′ après le 400 m, 5′ entre les séries</strong>. Viser les mêmes temps sur les trois séries.<details class="variant"><summary>Option B — 12 × 200 m en 48–50″</summary><p>Récupération <strong>100 m</strong>. Ouvrir autour de 50″ et garder la même foulée jusqu’au dernier 200 m.</p></details></dd><dt>Retour au calme</dt><dd>10 min faciles</dd></dl><p class="recap"><strong>Réalisé le 04/12</strong> · Premier effort ≈ 370 m, puis 500 m en 2′04 et 2′00. Les 400 m en 1′33–1′40 et les 300 m en 1′09–1′11.</p></div></div>
+<div class="session ef" id="phase-1-semaine-1-seance-3"><div class="session-meta"><span class="date">Ven 04/12</span><span class="type">Endurance</span></div><div class="session-content"><h4>60 min EF</h4><p class="target">Sous 150 bpm sur le footing</p><p>Parcours roulant ou légèrement vallonné, avec un effort facile du début à la fin.</p></div></div>
+<p class="recap"><strong>Séance ajoutée le 06/12</strong> · 3 × 8′ à 4′40, 4′37 et 4′38/km, avec 4′ de trot.</p></article>
+<article class="week" id="phase-1-semaine-2"><header class="week-heading"><p>07–13/12</p><h3>Alterner deux allures</h3>
+</header>
+<div class="session ef" id="phase-1-semaine-2-seance-1"><div class="session-meta"><span class="date">Mar 08/12</span><span class="type">Endurance</span></div><div class="session-content"><h4>45 min EF</h4><p class="target">Sous 150 bpm sur le footing</p><p>Footing facile sur le parcours de ton choix.</p></div></div>
+<div class="session choix" id="phase-1-semaine-2-seance-2"><div class="session-meta"><span class="date">Mer 09/12</span><span class="type">Séance d’allure</span></div><div class="session-content"><h4>4′–6′–6′–4′</h4><dl class="steps"><dt>Échauffement</dt><dd>20 min faciles, éducatifs, puis 3 × 100 m progressifs</dd><dt>Bloc principal</dt><dd>Choisis à l’échauffement une allure que tu pourras retrouver sur les deux derniers blocs. L’allure 10 km est une option selon tes sensations. Cours <strong>4′ à cette allure</strong>, puis <strong>6′ un peu plus lentement</strong>. Reprends <strong>l’allure du premier bloc sur les 6′ suivantes et sur les 4′ finales</strong>. Entre les efforts, trottine <strong>1′, puis 2′, puis 2′</strong>.<details class="variant"><summary>Alternative initiale — Ton 8–4, 3 × 8 min vers 4′55/km</summary><p>Récupération <strong>4 min</strong>. Reproduire sur le troisième bloc l’allure du premier.</p></details></dd><dt>Retour au calme</dt><dd>10 min faciles</dd></dl><p class="recap"><strong>Réalisé le 09/12</strong> · 4′23, 4′19, 4′19 et 4′10/km, soit 4,65 km en 20′.</p></div></div>
+<div class="session ef" id="phase-1-semaine-2-seance-3"><div class="session-meta"><span class="date">Dim 13/12</span><span class="type">Endurance</span></div><div class="session-content"><h4>70 min EF · non courue</h4><p class="target">Sous 150 bpm sur le footing</p><p>Vallonné doux si tu en as envie, avec la même aisance en montée et sur le plat.</p></div></div></article>
 <article class="week" id="phase-1-semaine-3"><header class="week-heading"><p>14–20/12</p><h3>Prolonger les fractions rapides</h3></header>
 <div class="session ef" id="phase-1-semaine-3-seance-1"><div class="session-meta"><span class="date">Lun 14/12</span><span class="type">Endurance</span></div><div class="session-content"><h4>60 min EF</h4><p class="target">Sous 150 bpm sur le footing</p><p>Sur terrain roulant, garder le même effort après 45′, quitte à ralentir. Sur la montre, lancer « Teich 18-12 — EF75 » et arrêter à 60′.</p></div></div>
-<p class="recap" id="phase-1-semaine-3-seance-2"><span class="date">Mer 16/12</span> <strong>6 × 3′</strong> · 4′07/km, 729 m par effort et 5 × 2′ au trot.</p>
+<div class="session choix" id="phase-1-semaine-3-seance-2"><div class="session-meta"><span class="date">Mer 16/12</span><span class="type">Séance retenue</span></div><div class="session-content"><h4>6 × 3 min à 4′10/km</h4><dl class="steps"><dt>Échauffement</dt><dd>20 min faciles, éducatifs, puis 3 × 100 m progressifs</dd><dt>Bloc principal</dt><dd>Sur plat, viser <strong>720 m à chaque effort</strong> (360 m à 1′30). Entre les six efforts, <strong>5 × 2′ au petit trot</strong>. Si tu sens que tu vas devoir marcher, ralentis sur les fractions suivantes vers 700–710 m. Garde la même allure jusqu’au bout, sans sprint.</dd><dt>Alerte d’allure</dt><dd>4′00–4′20/km. Pour l’essai à 4′10/km, vise 720 m au tour.</dd><dt>Retour au calme</dt><dd>10 min faciles</dd></dl><p class="recap"><strong>Réalisé le 16/12</strong> · 729 m par effort en moyenne (4′07/km). Les cinq récupérations de 2′ ont été trottées.</p></div></div>
 <div class="session ef" id="phase-1-semaine-3-seance-3"><div class="session-meta"><span class="date">Ven 18/12</span><span class="type">Endurance</span></div><div class="session-content"><h4>75 min EF</h4><p class="target">Sous 150 bpm sur le footing</p><p>Jeudi 17, repos. Vendredi, privilégier ce footing. Parcours roulant, allure facile jusqu’au bout. Si les jambes restent lourdes après 45′, finir à 60′. Samedi 19, repos prévu.</p></div></div></article>
 <article class="week" id="phase-1-semaine-4"><header class="week-heading"><p>21–27/12</p><h3>Trouver le 4′20</h3></header>
 <div class="session" id="phase-1-semaine-4-seance-1"><div class="session-meta"><span class="date">Lun 21/12</span><span class="type">Progressif sur plat</span></div><div class="session-content"><h4>Almgren · 10 km ou 7 km</h4><p>Avant de lancer la montre, choisir les <strong>10 km</strong> si les 75′ de vendredi se sont terminées en aisance et que les jambes sont fraîches lundi. Sinon, choisir les 7 km.</p><dl class="steps"><dt>Échauffement</dt><dd>20 min faciles, éducatifs, puis 3 × 100 m progressifs</dd><dt>Version 10 km</dt><dd>3 km à <strong>4′45/km</strong>, 3 km à <strong>4′38</strong>, 2 km à <strong>4′30</strong>, 1 km à <strong>4′20</strong>, puis 1 km vers <strong>4′15</strong> si la foulée reste souple. Sinon, tenir 4′20. Trottiner <strong>2′ entre les blocs</strong>. Premier km autour de 4′45.</dd><dt>Version 7 km</dt><dd>3 km à <strong>4′45/km</strong>, 2 km à <strong>4′30</strong>, 1 km à <strong>4′20</strong>, puis 1 km à <strong>4′15–4′20</strong> selon les jambes. Trottiner <strong>2′ entre les blocs</strong>.</dd><dt>Retour au calme</dt><dd>10 min faciles. Prévoir environ 1 h 30 au total pour la complète.</dd></dl></div></div>
