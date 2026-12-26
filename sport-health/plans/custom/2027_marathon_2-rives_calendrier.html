@@ -1,90 +1,146 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cap sur l’automne 2027 — courses et cycles</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programme 2027 · Du 10 km au marathon</title>
 <style>
-:root{--ink:#183c35;--muted:#60736b;--paper:#f7f6f0;--white:#fff;--line:#dce3da;--green:#275d49;--soft:#e8eee1;--amber:#aa5d25;--sand:#f8eddb;--blue:#e9eff6;--radius:20px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1220px;margin:auto;padding:28px 24px 64px}a{color:var(--green);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #cf8739;outline-offset:4px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:750;color:var(--green)}.hero{padding:30px 0 26px;border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(2.5rem,5.7vw,4.6rem);letter-spacing:-.055em;line-height:1.08;max-width:850px;margin:14px 0 20px;font-weight:750}.hero h1 em{font-style:normal;color:#5f7950}.intro{max-width:780px;font-size:1.1rem;color:var(--muted)}.tags,.nav,.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.tag{display:inline-block;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:650;background:var(--soft)}.tag.light{background:var(--blue)}.tag.amber{background:var(--sand);color:var(--amber)}.nav{padding:18px 0;margin-bottom:24px;gap:24px}.nav a{text-decoration:none;font-weight:650;font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 36px}.stat{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}.stat strong{display:block;font-size:1.55rem;letter-spacing:-.035em}.stat span{color:var(--muted);font-size:.9rem}section{scroll-margin-top:18px;margin:46px 0}h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px}h3{line-height:1.3;margin:0 0 10px;font-size:1.1rem}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.muted,small{color:var(--muted)}p{margin:10px 0 16px}.lead{max-width:850px}.callout{background:var(--soft);border-radius:var(--radius);padding:20px 24px;margin:20px 0}.callout p:last-child{margin-bottom:0}.comparison{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);margin:24px 0}table{border-collapse:collapse;width:100%;font-size:.9rem}th{text-align:left;background:#edf0e7;color:var(--muted);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;padding:14px 16px}td{padding:17px 16px;border-top:1px solid var(--line);vertical-align:top}tr.selected td{background:#f0f5e9}.compare-choice{background:transparent;border:1px solid var(--line);border-radius:11px;padding:7px 12px;white-space:nowrap;color:var(--ink);font-weight:700}.compare-choice[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}.race-inline{display:inline-block;white-space:nowrap;margin-right:4px}.race-inline small{display:block;font-size:.76rem}.arrow{display:inline-block;padding:2px 7px;color:#86958b}.option-role{font-size:.84rem;color:var(--muted);min-width:200px;max-width:310px}.gap-line{white-space:nowrap;font-weight:650;font-size:.84rem}.scenario{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px;margin:25px 0}.scenario-label{color:var(--green);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700}.race-flow{display:flex;align-items:stretch;gap:0;margin:24px 0 12px}.race-node{min-width:0;flex:1;border-radius:13px;background:#f3f5ed;padding:15px 12px}.race-node strong{display:block;line-height:1.3}.race-node time{font-size:.78rem;font-weight:700;color:var(--green)}.race-node small{font-size:.75rem}.race-gap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:80px;flex-shrink:0;font-size:.73rem;color:var(--muted)}.race-gap span{font-size:1.25rem;color:#91a28c}.timeline{margin:25px 0}.phase{display:grid;grid-template-columns:190px 1fr;position:relative;padding:0 0 23px 0;gap:28px}.phase-meta{font-size:.85rem;padding-top:3px;color:var(--muted);text-align:right}.phase-meta strong{display:block;color:var(--green);font-size:.92rem}.phase-body{border-left:2px solid var(--line);padding:0 0 0 25px;position:relative}.phase-body:before{content:"";position:absolute;width:11px;height:11px;background:var(--green);border:3px solid var(--paper);border-radius:50%;left:-7px;top:7px}.phase-body p{margin:7px 0 0;max-width:820px;font-size:.94rem}.phase-body small{display:block;margin-top:8px}.subhead{margin:30px 0 16px;padding:9px 13px;background:#edf0e7;border-radius:8px;font-weight:700;font-size:.86rem}.summer{background:var(--sand);padding:22px 26px;border-radius:var(--radius);margin:25px 0}.summer p{margin-bottom:0}.controls{margin:22px 0 18px;gap:10px}.target-button{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:11px 16px;color:var(--ink);text-align:left}.target-button strong{display:block}.target-button small{font-size:.78rem}.target-button[aria-pressed=true]{border-color:var(--green);background:var(--soft);box-shadow:0 0 0 1px var(--green)}.return-control{display:flex;flex-direction:column;gap:4px;margin-left:auto;font-size:.8rem;color:var(--muted)}input[type=date]{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:white;color:var(--ink);min-height:43px}.autumn-result{display:grid;grid-template-columns:210px 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px}.window-number{font-size:2.9rem;font-weight:750;letter-spacing:-.06em;line-height:1.1}.window-number small{display:block;font-size:.9rem;font-weight:500;letter-spacing:0;margin:10px 0 0}.autumn-bars{display:flex;gap:6px;margin:15px 0}.autumn-bar{min-width:0;border-radius:10px;padding:16px 12px;line-height:1.35;font-size:.83rem}.autumn-bar b{display:block;margin:0 0 5px}.autumn-bar small{display:block;font-size:.72rem;margin-top:6px}.reset{background:#e6ecf3}.specific{background:#dce8d3}.taper{background:#eee6d7}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.principle{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:21px}.principle p{font-size:.9rem;color:var(--muted);margin-bottom:0}.sources{font-size:.82rem;color:var(--muted)}footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){main{padding:18px 17px 40px}.hero{padding-top:12px}.stats{gap:8px}.stat{padding:15px 12px}.stat strong{font-size:1.16rem}.stat span{font-size:.78rem}.section-head{display:block}th,td{padding:12px}.comparison table{min-width:840px}.scenario{padding:20px 16px}.race-flow{display:block;margin-top:16px}.race-node{display:grid;grid-template-columns:65px 1fr;column-gap:8px;padding:12px}.race-node time{grid-row:1/3}.race-gap{height:35px;width:auto;flex-direction:row;gap:8px}.race-gap span{transform:rotate(90deg)}.phase{grid-template-columns:1fr;gap:6px;padding-bottom:25px}.phase-meta{text-align:left;padding-left:26px}.phase-meta strong{display:inline;margin-right:9px}.phase-body{margin-left:5px;padding-left:20px}.autumn-result{grid-template-columns:1fr;gap:10px}.window-number{font-size:2.4rem}.window-number small{display:inline;margin-left:10px}.return-control{margin:5px 0 0;width:100%}.autumn-bars{flex-direction:column}.principles{grid-template-columns:1fr}.nav{gap:17px}.hero h1{font-size:2.65rem}}@media print{body{font-size:11px;background:white}main{max-width:none;padding:0}.nav,.compare-choice,.return-control{display:none}.hero h1{font-size:30px}.comparison{overflow:visible}.comparison table{min-width:0}section{margin:25px 0}.phase{break-inside:avoid;grid-template-columns:150px 1fr}.race-flow{display:flex}.autumn-bars{display:flex;flex-direction:row}.scenario,.summer,.principle{break-inside:avoid}footer{margin-top:20px}}
+*{box-sizing:border-box}
+:root{--ink:#143e36;--paper:#f5f6ef;--muted:#45655f;--line:#d5ded6;--lime:#d9f57b}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1120px,93%);margin:24px auto}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e48c44;outline-offset:3px}
+.hero{background:#103d34;color:white;border-radius:24px;padding:26px 4% 48px;position:relative;overflow:hidden;isolation:isolate}
+svg{position:absolute;height:135%;right:0;top:-18%;z-index:-1;stroke:var(--lime);stroke-width:1.6;fill:none;opacity:.38}
+circle:nth-child(4){stroke-width:10}
+.meta,footer,nav,.jump{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.meta{color:var(--lime);flex-wrap:wrap}
+small,.jump,.tag{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;font-weight:700}
+.meta time{font-size:.84rem;background:#103d34;padding:3px 7px;border-radius:6px;color:white}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.5vw,4.7rem);margin:28px 0 12px}
+.hero p{margin:0;font-size:1.06rem}
+nav{display:grid;align-items:stretch;grid-template-columns:repeat(4,1fr);margin:-22px 2.5% 30px;position:relative}
+.c1{--accent:#227054}.c2{--accent:#285f85}.c3{--accent:#9e521c}.c4{--accent:#795281}
+.card{background:white;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:18px 9% 12px;display:grid;grid-template-rows:auto auto auto 1fr auto;text-decoration:none;box-shadow:0 6px 15px #143e3608;transition:transform .18s}
+.card:hover{transform:translateY(-4px)}
+.card strong{font:normal clamp(1.35rem,2.1vw,1.8rem)/1.15 Georgia,serif;letter-spacing:-.04em;margin:12px 0 6px}
+.card span:not(.tag,.jump){font-size:.92rem;color:var(--muted)}
+.tag{color:#226247;background:#e6f4e8;padding:3px 8px;border-radius:6px;justify-self:start;letter-spacing:.05em}
+.c3 .tag,.c4 .tag{background:#fff1dc;color:#81491d}
+.jump{border-top:1px solid var(--line);color:var(--accent);margin-top:15px;padding-top:7px}
+i{font:normal 1.25rem sans-serif}
+.cycle{display:grid;grid-template-columns:32% 1fr;gap:5%;padding:36px 3%;border-top:1px solid #bbcfc2;scroll-margin-top:12px}
+.cycle small{color:var(--accent)}
+h2{font-size:clamp(2rem,3vw,2.65rem);margin:12px 0 16px}
+.gap{font-weight:600;display:block;font-variant-numeric:tabular-nums}
+.plan{display:inline-block;margin-top:18px}
+ol{padding:0;margin:0;list-style:none}
+li{display:grid;grid-template-columns:27% 1fr;gap:3%;padding:17px 0;border-bottom:1px solid var(--line)}
+li:first-child{padding-top:0}li:last-child{padding-bottom:0;border:none}
+li time{font-size:.92rem;color:var(--accent);font-weight:650}
+p{margin:4px 0 0}
+li p,.rules p{color:var(--muted);font-size:.96rem}
+.sim{background:#173f39;color:white;border-radius:18px;padding:26px 3%;display:grid;grid-template-columns:1fr 1.35fr;gap:5%;align-items:center}
+.sim small,output{color:var(--lime)}
+.sim h2{font-size:2rem;margin:6px 0}
+.sim p{font-size:.9rem;color:#deebe6}
+.controls,.rules{display:grid;gap:16px}
+.controls{grid-template-columns:1fr 1.4fr}
+label{font-size:.9rem}
+select,input{font:inherit;width:100%;min-width:0;padding:10px 6px;border:0;border-radius:7px;background:white;color:var(--ink);margin-top:4px}
+output{grid-column:1/-1;font-weight:650}
+.rules{grid-template-columns:repeat(3,1fr);padding:30px 3%;gap:5%}
+footer{padding:16px 3%;border-top:1px solid var(--line);font-size:.86rem}
+@media(max-width:850px){
+ nav{grid-template-columns:1fr 1fr;margin-inline:3%}
+ .cycle,.sim,.rules{grid-template-columns:1fr;gap:20px}
+ .cycle{padding:26px 3%}
+ svg{opacity:.16}
+ .card{padding:12px}
+ .sim{padding:22px}
+}
+@media(max-width:540px){
+ main{margin:10px auto}
+ .hero{padding:20px 5% 40px}
+ .meta{gap:4px}.meta time{padding:0;font-size:.75rem}
+ nav{gap:8px;margin: -18px 1.5% 22px}
+ .tag,.jump{font-size:.68rem}
+ .card strong{font-size:clamp(1.05rem,5.3vw,1.32rem)}
+ .card span:not(.tag,.jump){font-size:.8rem}
+ li,.controls{grid-template-columns:1fr;gap:6px}
+ .controls{gap:14px}
+ .hero p{font-size:.94rem}
+}
+@media print{
+ body{font-size:12px;background:white}
+ main{width:100%;margin:0}
+ .hero,.sim{background:white;color:var(--ink);padding:12px}
+ svg,.jump,footer,.plan{display:none}
+ nav{margin:10px 0;grid-template-columns:repeat(4,1fr)}
+ .cycle,.sim,.rules{break-inside:avoid}
+ .cycle{padding:14px 0;grid-template-columns:30% 1fr}
+ li{padding:7px 0}
+ .meta,.meta time,.sim small,.sim p,output{color:var(--ink);background:white}
+}
 </style>
 </head>
 <body>
-<main>
-<header class="hero"><div class="eyebrow">Calendrier 2027</div><h1>Courir le printemps.<br><em>Préparer l’automne.</em></h1><p class="sources">Dernière mise à jour le <time datetime="2026-11-23">23/11/2026</time></p><p class="intro">Le Teich et Libourne sont confirmés. Gujan est envisagé en juin, avant la pause estivale et le bloc marathon d’automne.</p></header>
-<nav class="nav" aria-label="Sommaire"><a href="#options">Le printemps</a><a href="#cycles">Les cycles</a><a href="#automne">Le marathon</a></nav>
-<div class="stats"><div class="stat"><strong>08/05 · 19 h</strong><span>Départ du semi de Libourne</span></div><div class="stat"><strong>4′20/km</strong><span>Cible du Teich · 43′20</span></div><div class="stat"><strong>5′00/km</strong><span>Cible souhaitée marathon · ≈ 3h31</span></div></div>
-<section id="options"><h2>Les courses du printemps</h2><div class="scenario" aria-live="polite"><span class="scenario-label" id="scenario-label"></span><h3 id="scenario-title"></h3><p class="muted" id="scenario-role"></p><div id="race-flow" class="race-flow"></div></div><details><summary>Comparer les scénarios étudiés</summary><div class="comparison"><table><caption style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Options de courses et semaines entre les dossards</caption><thead><tr><th>Option</th><th>Total avec Le Teich</th><th>Après Le Teich</th><th>Entre chaque dossard</th><th>Intérêt</th></tr></thead><tbody id="comparison-body"></tbody></table></div><p class="sources">Espacements calendaires, récupération et affûtage compris.</p></details></section>
-<section id="cycles"><div class="eyebrow">La trajectoire de l’année</div><h2>Les grands blocs depuis Casteljaloux</h2><p class="muted">Semi de Casteljaloux le 22/11/2026, puis repos proposé le 23/11. Jusqu’au Teich : 11 semaines. Chaque bloc a son rôle et ses courses. Le contenu des séances sera précisé à l’approche de chaque préparation.</p><div class="subhead">01 · Les blocs communs de l’hiver</div><div class="timeline" id="common-cycles"></div><div class="callout"><strong>Londres · 14–17 janvier</strong><p>Pas de course du jeudi 14 au soir au dimanche 17 au soir. Le jeudi matin ou après-midi reste disponible ; cette contrainte entre dans la semaine allégée du bloc Teich.</p></div><div class="subhead" id="spring-heading">02 · Les blocs du printemps</div><div class="timeline" id="spring-cycles" aria-live="polite"></div><h3>Fréquence et contenu proposés</h3><div id="frequency"></div><div class="summer"><h3>La pause estivale, puis le retour</h3><p>Après le dernier dossard : récupération puis continuité d’endurance jusqu’au départ. Vacances en juillet, sans course inscrite au calendrier ; dates, durée de coupure et éventuelles sorties à préciser.</p></div></section>
-<section id="automne"><div class="eyebrow">Deux candidats, un seul marathon</div><h2>Revenir avec une base. Construire les 42 km.</h2><p class="lead muted">Le printemps développe vitesse, seuil et tenue sur semi. À la reprise, le spécifique marathon prolonge cette base : longues répétées, allure sur fatigue accumulée, ravitaillement et assimilation.</p><div class="controls"><button class="target-button" data-target="villages" aria-pressed="true"><strong>Les Villages · 24/10</strong><small>Date confirmée</small></button><button class="target-button" data-target="bordeaux" aria-pressed="false"><strong>Bordeaux · 07/11</strong><small>Date de travail à confirmer</small></button><label class="return-control" for="return-date">Hypothèse de retour de vacances<input id="return-date" type="date" value="2027-08-01" min="2027-07-01" max="2027-09-01"></label></div><div class="autumn-result" aria-live="polite"><div><div class="window-number" id="window-number"></div><p class="sources" id="window-caption"></p></div><div><h3 id="autumn-title"></h3><p id="autumn-note" class="muted"></p><div class="autumn-bars" id="autumn-bars"></div><p class="sources" id="autumn-footnote"></p></div></div><div class="principles"><article class="principle"><h3>La tenue tardive</h3><p>Faire durer l’allure avec des longues régulières et des blocs progressivement prolongés. C’est le chantier laissé par La Rochelle.</p></article><article class="principle"><h3>Quatre sorties visées</h3><p>Une intention pour le bloc marathon. La progression part de la fréquence et du volume réellement entretenus au retour.</p></article><article class="principle"><h3>Une cible, des jalons</h3><p>Préparer 5′00/km ; décider l’allure de course avec les contrôles et le parcours, notamment le relief tardif des Villages.</p></article></div><div class="callout"><strong>Le cadre des séances reste le même</strong><p>EF strictement sous 150 bpm · qualités sur plat · longues au vendredi · renfo familier. Une longue avec du spécifique compte parmi les qualités de la semaine.</p></div><p class="sources"><a href="https://marathon-des-villages.com/" target="_blank" rel="noopener">Les Villages · organisateur</a> · <a href="https://www.marathon-de-bordeaux-ag2r-la-mondiale.fr/" target="_blank" rel="noopener">Bordeaux · organisateur</a>. Le choix de la course reste ouvert.</p></section>
-<footer><span>Calendrier v2.3</span></footer>
-<noscript><p>Active JavaScript pour afficher les options et comparer les cycles du calendrier.</p></noscript>
+<main id="haut">
+<div class="hero">
+<svg viewBox="0 0 510 300" aria-hidden="true"><circle cx="345" cy="142" r="64"/><circle cx="345" cy="142" r="81"/><circle cx="345" cy="142" r="98"/><circle cx="345" cy="142" r="115"/><circle cx="345" cy="142" r="132"/><circle cx="345" cy="142" r="149"/><circle cx="345" cy="142" r="166"/><circle cx="345" cy="142" r="183"/><circle cx="345" cy="142" r="200"/><circle cx="345" cy="142" r="217"/></svg>
+<div class="meta"><small>Course à pied &nbsp; / &nbsp; Saison 2027</small><time datetime="2026-12-26">Mise à jour le 26/12/2026</time></div>
+<h1>Du 10 km au marathon</h1>
+<p>Quatre cycles, deux inscriptions et deux courses à confirmer.</p>
+</div>
+<nav id="options" aria-label="Accéder à un cycle"><a href="#cycle-1" class="card c1">
+      <span class="tag">✓ Inscrit</span><strong>7 février</strong>
+      <b>Le Teich</b><span>10 km</span><span class="jump">Cycle 01 <i>↓</i></span></a><a href="#cycle-2" class="card c2">
+      <span class="tag">✓ Inscrit</span><strong>8 mai</strong>
+      <b>Libourne</b><span>Semi-marathon</span><span class="jump">Cycle 02 <i>↓</i></span></a><a href="#cycle-3" class="card c3">
+      <span class="tag">◇ Envisagé</span><strong>Fin juin</strong>
+      <b>10 km</b><span>Gujan à confirmer</span><span class="jump">Cycle 03 <i>↓</i></span></a><a href="#cycle-4" class="card c4">
+      <span class="tag">◇ Envisagé</span><strong>Début novembre</strong>
+      <b>Marathon</b><span>Course à choisir</span><span class="jump">Cycle 04 <i>↓</i></span></a></nav>
+<div id="cycles"><section class="cycle c1" id="cycle-1">
+      <header><small>01 &nbsp; / &nbsp; Le Teich · ✓ Inscrit</small>
+      <h2>Battre le record</h2><span class="gap">6 semaines de spécifique</span><a class="plan" href="2027_10km_teich_3s.html">Voir le plan du Teich ↗</a></header>
+      <ol><li><time>28/12/2026 au 17/01</time><div><b>Allonger les fractions</b><p>Six semaines de préparation spécifique au total. Commencer par les 1 000 m et prolonger les efforts selon la régularité des passages. Pas de course du 14/01 au soir au 17/01 inclus.</p></div></li><li><time>18/01 au 31/01</time><div><b>Vérifier l’allure</b><p>Comparer les blocs des 18 et 25 janvier. Choisir le 28/01 une allure de départ tenable sur 10 km. Le repère de travail est de 4′18/km.</p></div></li><li><time>01/02 au 07/02</time><div><b>Arriver frais</b><p>Alléger avant les Foulées des Plaines. Départ le dimanche à 10 h 30. Objectif de record en moins de 42′59.</p></div></li></ol></section><section class="cycle c2" id="cycle-2">
+      <header><small>02 &nbsp; / &nbsp; Libourne · ✓ Inscrit</small>
+      <h2>Tenir l’allure sur 21,1 km</h2><span class="gap">12 sem. 6 j après Le Teich</span></header>
+      <ol><li><time>08/02 au 19/02</time><div><b>Récupérer du 10 km</b><p>Reprendre en endurance. Utiliser le résultat du Teich et les sensations de reprise pour préciser l’objectif du semi.</p></div></li><li><time>20/02 au 28/02</time><div><b>Ski</b><p>Aucun entraînement de course à pied. Au retour, reprendre selon la fatigue sans rattraper les sorties manquées.</p></div></li><li><time>01/03 au 21/03</time><div><b>Reprendre puis travailler la VO₂max</b><p>Une fois les jambes disponibles, varier les fractions de 3 à 4 minutes et garder une série de référence. Une deuxième séance plus courte reste une option sur un cycle ciblé, avec une longue facile.</p></div></li><li><time>22/03 au 02/05</time><div><b>Prolonger l’allure semi</b><p>Développer le sous-seuil puis allonger les blocs à l’allure visée. Vérifier la régularité du dernier bloc et entretenir la vitesse sans sacrifier la longue du vendredi.</p></div></li><li><time>03/05 au 08/05</time><div><b>Affûter</b><p>Réduire la charge et fixer le départ selon les derniers blocs. Semi de Libourne le samedi à 19 h, au pont de Pierre.</p></div></li></ol></section><section class="cycle c3" id="cycle-3">
+      <header><small>03 &nbsp; / &nbsp; 10 km · ◇ Envisagé</small>
+      <h2>Retrouver la vitesse</h2><span class="gap">7 sem. 1 j si le 27/06</span></header>
+      <ol><li><time>09/05 au 16/05</time><div><b>Assimiler le semi</b><p>Retrouver des jambes fraîches en footing avant de reprendre les fractions rapides.</p></div></li><li><time>17/05 au 27/06</time><div><b>Revenir au 10 km</b><p>Si Gujan est retenu le 27/06, six semaines complètes permettent de retrouver de la vitesse puis de tenir l’allure 10 km. Affûtage et course compris.</p></div></li></ol></section><section class="cycle c4" id="cycle-4">
+      <header><small>04 &nbsp; / &nbsp; Marathon · ◇ Envisagé</small>
+      <h2>Garder de la force après le 30ᵉ km</h2><span class="gap">19 sem. du 27/06 au 07/11</span></header>
+      <ol><li><time>Fin juin et juillet</time><div><b>Récupérer et faire une pause</b><p>Revenir à l’endurance et au renforcement après le dernier dossard. Garder la coupure estivale et adapter la reprise à sa durée réelle.</p></div></li><li><time>À la reprise en août</time><div><b>Retrouver la fréquence</b><p>Reconstituer le volume facile et la longue régulière. Viser quatre sorties par semaine quand la récupération le permet.</p></div></li><li><time>Avant l’affûtage</time><div><b>Préparer les 42,195 km</b><p>Allonger progressivement les sorties du vendredi. Répéter le ravitaillement et travailler l’allure sur jambes fatiguées pour conserver de la force en fin de course.</p></div></li><li><time>Fin du cycle</time><div><b>Alléger et courir</b><p>Viser 5′00/km, soit environ 3 h 31. Valider l’allure de course selon les longues, le parcours et la fraîcheur. Dater l’affûtage une fois la course choisie.</p></div></li></ol></section></div>
+<section class="sim" id="automne">
+<div><small>Simulation · cycle 04</small><h2>Combien de semaines avant le marathon ?</h2>
+<p>La durée inclut la reprise et l’affûtage. Le 7 novembre sert d’hypothèse pour Bordeaux. Les Villages restent une alternative en octobre.</p></div>
+<div class="controls">
+<label>Reprise après la pause<input type="date" id="return-date" min="2027-07-01" max="2027-11-06" value="2027-08-01"></label>
+<label>Course envisagée<select id="target"><option value="2027-11-07">Bordeaux · 07/11 (hypothèse)</option><option value="2027-10-24">Les Villages · 24/10</option></select></label>
+<output for="return-date target" aria-live="polite"></output>
+</div></section>
+<aside class="rules" aria-label="Repères hebdomadaires"><div><b>Fréquence</b><p>Trois sorties au Teich. Au printemps, un quatrième footing facile le mardi si la semaine et la récupération le permettent.</p></div><div><b>Qualité</b><p>Deux séances de qualité au maximum, espacées d’au moins 48 h. Une longue avec un bloc soutenu compte dans les deux.</p></div><div><b>Endurance</b><p>Longue le vendredi, endurance sous 150 bpm et travail rapide sur plat. Garder le renforcement hebdomadaire.</p></div></aside>
+<footer>Programme 2027 · v3.0<a href="#haut">Haut de page ↑</a></footer>
 </main>
-<script type="application/json" id="calendar-data">{"frequency": [["Semaines ordinaires", "Trois sorties constituent le plan complet. Viser quatre en période stable avec un footing facile le mardi (30–45 min selon la semaine, sous 150 bpm). Revenir à trois si les jambes restent lourdes à la séance suivante ou si la semaine est chargée."], ["Préparation 10 km", "Lundi, allure ou sous-seuil. Mercredi, vitesse sur plat selon la phase. Vendredi, longue en endurance. Garder le renfo EXPRESS hebdomadaire. Caler les 8 min rapides / 4 min lentes sur les séances du moment."], ["8–4 personnel · proposition pour 2027", "Sur plat, 3 × 8 min soutenues avec 4 min de trot entre les efforts, à la place de la séance d’allure du lundi. Régler le premier bloc pour reproduire son allure au troisième. Garder les quatre minutes assez faciles pour assurer cette régularité."], ["Place du 8–4 selon la course", "Le Teich : en début de bloc après récupération, puis passer aux 1 et 2 km spécifiques. Libourne : en première partie de préparation, puis prolonger l’effort avec 2 × 12 min et des blocs à allure semi. Gujan : format facultatif, éventuellement en transition après le semi. Priorité ensuite à la vitesse et à la tenue de l’allure 10 km, quatrième footing facile si bien assimilé."], ["Endurance et relief", "Entretenir la longue dès l’hiver, généralement 1h20–1h40 lorsque la durée est bien assimilée. Explorer le vallonné doux en endurance. Une longue avec un bloc soutenu remplace une qualité de la semaine. Placer les tests après récupération de la longue."], ["Mars → juin, option 1", "Reprendre après le ski puis développer la tenue sur semi. Après la course, récupérer puis orienter les séances vers Gujan. La Presqu’île laisse onze semaines pour cette transition, Cissac huit et Libourne sept. Garder la longue du vendredi."], ["Mars → juin, option 2", "Après le ski, construire d’abord un bloc général d’endurance et de vitesse puis consacrer les sept à huit dernières semaines aux Jalles. Mesurer la tenue sur des blocs progressivement prolongés."]], "races": {"Le Teich": {"name": "Le Teich", "distance": "10 km", "date": "2027-02-07", "status": "Inscrit", "url": "https://protiming.fr/events/8484-foulees-des-plaines"}, "Arcachon": {"name": "Arcachon", "distance": "Semi", "date": "2027-03-21", "status": "Candidat", "url": "https://www.arcachon.com/marathon/le-semi-marathon/"}, "Saint-Médard": {"name": "Saint-Médard", "distance": "10 km", "date": "2027-03-21", "status": "Candidat", "url": "https://10kmdesaintmedard.fr/"}, "Presqu’île": {"name": "Presqu’île", "distance": "Semi", "date": "2027-04-11", "status": "Candidat", "url": "https://www.semi-legecapferret.com/"}, "Cissac (semi)": {"name": "Cissac (semi)", "distance": "Semi", "date": "2027-05-01", "status": "Candidat", "url": "https://www.centre-medoc-athle.fr/les-foulees-cissacaises"}, "Cissac": {"name": "Cissac", "distance": "10 km", "date": "2027-05-01", "status": "Candidat", "url": "https://www.centre-medoc-athle.fr/les-foulees-cissacaises"}, "Libourne": {"name": "Libourne", "distance": "Semi", "date": "2027-05-08", "status": "Inscrit", "url": "https://protiming.fr/events/8454-semi-marathon-de-libourne"}, "Jalles": {"name": "Jalles", "distance": "Semi", "date": "2027-06-13", "status": "Candidat", "url": "https://www.protiming.fr/events/8646-10km-et-semi-marathon-des-jalles"}, "Gujan": {"name": "Gujan", "distance": "10 km", "date": "2027-06-27", "status": "Envisagé", "url": "https://protiming.fr/events/8662-10km-du-bassin"}}, "options": [{"id": "1A", "composition": "2 × 10 km + 1 semi", "races": ["Le Teich", "Presqu’île", "Gujan"], "gaps": "9 sem. → 11 sem.", "role": "Six semaines de calendrier depuis la reprise après le ski. Long bloc pour Gujan.", "current": false}, {"id": "1B", "composition": "2 × 10 km + 1 semi", "races": ["Le Teich", "Cissac (semi)", "Gujan"], "gaps": "11 sem. 6 j → 8 sem. 1 j", "role": "Près de neuf semaines course comprise après le ski, puis huit semaines pour récupérer et préparer Gujan.", "current": false}, {"id": "1C", "composition": "2 × 10 km + 1 semi", "races": ["Le Teich", "Libourne", "Gujan"], "gaps": "12 sem. 6 j → 7 sem. 1 j", "role": "Départ samedi à 19 h au pont de Pierre. Après Libourne, récupération jusqu’au dimanche 16/05. Du lundi 17/05 au dimanche 27/06, six semaines complètes pour Gujan sur la trame Decathlon, affûtage et course inclus. Priorité à la vitesse et à la tenue de l’allure 10 km sur le foncier du semi.", "current": true}, {"id": "2", "composition": "1 × 10 km + 1 semi", "races": ["Le Teich", "Jalles"], "gaps": "18 sem.", "role": "Un semestre centré sur un semi de performance, avec quinze semaines entre la reprise du 01/03 et les Jalles, semaine de course incluse.", "current": false}], "currentOption": "1C", "common": [{"period": "Après Casteljaloux → Noël", "duration": "Environ 5 semaines", "name": "Récupération et liberté utile", "content": "Récupérer puis retrouver des sorties régulières à fréquence libre, généralement 1 à 3. Réintroduire de vraies qualités dès récupération, garder endurance et renfo. Le contenu s’adapte à la continuité réelle."}, {"period": "Fin décembre → 07/02/2027", "duration": "Environ 6 semaines", "name": "Objectif 10 km du Teich", "content": "Préparer 4′20/km →43′20 : allure cible, réserve de vitesse et endurance, avec assimilation et affûtage intégrés. Début structuré proposé le 28/12, contenu à préciser après Casteljaloux."}, {"period": "Après Le Teich → fin février", "duration": "3 semaines de calendrier", "name": "Transition et ski", "content": "Récupérer du 10 km, conserver une continuité avant le départ, puis ski quotidien. Trois sorties possibles avant départ selon les disponibilités connues ; aucune course du 20 au 28/02."}], "targets": {"villages": {"date": "2027-10-24"}, "bordeaux": {"date": "2027-11-07"}}}</script>
 <script>
-'use strict';
-const data=JSON.parse(document.getElementById('calendar-data').textContent);
-let chosen=data.currentOption,target='villages';
-const $=id=>document.getElementById(id),DAY=86400000;
-const D=s=>new Date(s+'T00:00:00Z');
-const iso=d=>d.toISOString().slice(0,10);
-const add=(s,n)=>iso(new Date(D(s).getTime()+n*DAY));
-const days=(a,b)=>Math.round((D(b)-D(a))/DAY);
-const fmt=(s,year=false)=>D(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',...(year?{year:'numeric'}:{}),timeZone:'UTC'});
-const span=n=>{const w=Math.floor(n/7),d=n%7;return (w?w+' sem.':'')+(d?(w?' ':'')+d+' j':'')||'0 j';};
-const fullspan=n=>{const w=Math.floor(n/7),d=n%7;return (w?w+' semaine'+(w>1?'s':''):'')+(d?(w?' et ':'')+d+' jour'+(d>1?'s':''):'');};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function comparison(){
- $('comparison-body').innerHTML=data.options.map(o=>{const races=o.races.map(n=>data.races[n]);return `<tr class="${o.id===chosen?'selected':''}"><td><button type="button" class="compare-choice" data-option="${esc(o.id)}" aria-pressed="${o.id===chosen}">${esc(o.id)}</button></td><td>${esc(o.composition)}</td><td>${races.slice(1).map(r=>`<span class="race-inline">${esc(r.name)}<small>${fmt(r.date)} · ${esc(r.distance)}</small></span>`).join('<span class="arrow">→</span>')}</td><td>${races.slice(1).map((r,i)=>`<div class="gap-line">${span(days(races[i].date,r.date))}</div>`).join('')}</td><td class="option-role">${esc(o.role)}</td></tr>`;}).join('');
- document.querySelectorAll('[data-option]').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.option;render();}));
+const start = document.querySelector('#return-date');
+const race = document.querySelector('#target');
+function update(){
+  const days = (Date.parse(race.value) - start.valueAsNumber) / 86400000;
+  const weeks = Math.floor(days / 7), rest = days % 7;
+  const span = [weeks && weeks + (weeks === 1 ? ' semaine' : ' semaines'),
+                rest && rest + (rest === 1 ? ' jour' : ' jours')].filter(Boolean).join(' et ');
+  document.querySelector('output').textContent = !start.validity.valid || !Number.isFinite(days) || days < 1
+    ? 'Choisir une date de reprise entre juillet et la veille de la course.'
+    : span + (days < 70 ? ' · Réévaluer le temps de préparation.' : ' de préparation, affûtage compris.');
 }
-function phase(period,duration,name,content){return `<article class="phase"><div class="phase-meta"><strong>${esc(duration)}</strong>${esc(period)}</div><div class="phase-body"><h3>${esc(name)}</h3><p>${esc(content)}</p></div></article>`;}
-function spring(){
- const o=data.options.find(x=>x.id===chosen),races=o.races.map(n=>data.races[n]),semis=races.filter(r=>r.distance==='Semi'),first=semis[0],last=races[races.length-1];
- $('scenario-label').textContent=o.current?'Scénario courant':'Comparaison · option '+o.id;
- $('scenario-title').textContent=races.map(r=>r.name).join(' → ');
- $('scenario-role').textContent=o.role;
- const castel={name:'Casteljaloux',date:'2026-11-22',distance:'Semi',url:''};
- const sequence=[castel,...races];
- $('race-flow').innerHTML=sequence.map((r,i)=>(i?`<div class="race-gap">${span(days(sequence[i-1].date,r.date))}<span aria-hidden="true">→</span></div>`:'')+`<article class="race-node"><time datetime="${r.date}">${fmt(r.date)}</time><strong>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</strong><small>${esc(r.distance)}${r.status?' · '+esc(r.status.toLowerCase()):''}</small></article>`).join('');
- $('spring-heading').textContent=o.current?'02 · Le printemps':'02 · Le printemps de l’option '+o.id;
- let content=first.name==='Arcachon'?'Trois semaines de course après la fenêtre du ski : la base et le travail semi se préparent en amont. Au retour, ajuster à la fatigue réelle, puis terminer la préparation et alléger avant le dossard.':first.name==='Presqu’île'?'Reprendre après le ski, développer le maintien et le seuil, allonger les blocs d’allure semi et les sorties d’endurance, puis assimiler et affûter. Les qualités déjà travaillées avant le ski servent de point de départ.':'Construire la continuité après ski, puis développer le maintien et la tenue d’allure sur semi. Garder la longue du vendredi et apprécier la tenue sur des blocs courus avec des jambes fraîches.';
- if(first.name==='Jalles')content='Quinze semaines après le ski pour construire la vitesse et l’endurance, puis sept à huit semaines de spécifique semi comprises dans cette fenêtre.';
- let html=phase('01/03 → '+fmt(first.date),fullspan(days('2027-03-01',first.date)+1),'Vers le semi de '+first.name,content);
- if(semis.length===2){
- const second=semis[1],between=races.filter(r=>r.distance==='10 km'&&r.date>first.date&&r.date<second.date);
- content='Récupérer du premier semi, reprendre le développement, puis prolonger la tenue d’allure. Conserver les longues et le volume facile, avec assimilation et affûtage dans la période.';
- if(first.name==='Libourne')content='Deux semis dans un même bloc de forme : récupération, maintien ciblé puis nouvel affûtage. Cet espacement ne correspond pas à deux préparations complètes indépendantes.';
- if(between.length)content+=' '+between[0].name+' le '+fmt(between[0].date)+' s’intègre pour faire une course, à la place d’une qualité : pas de préparation 10 km dédiée ni d’objectif chrono autonome. Il reste '+fullspan(days(between[0].date,second.date))+' jusqu’aux Jalles.';
- html+=phase(fmt(add(first.date,1))+' → '+fmt(second.date),fullspan(days(first.date,second.date)),'Vers le semi des '+second.name,content);
- }else if(o.current && first.name==='Libourne' && last.name==='Gujan'){
- const recoveryStart=add(first.date,1),recoveryEnd=add(first.date,8),specificStart=add(recoveryEnd,1);
- html+=phase(fmt(recoveryStart)+' → '+fmt(recoveryEnd),fullspan(days(first.date,recoveryEnd)),'Récupération après Libourne','Reprendre progressivement avant la première séance de qualité.');
- html+=phase(fmt(specificStart)+' → '+fmt(last.date),fullspan(days(specificStart,last.date)+1),'Vers le 10 km de Gujan','Développer la vitesse et la tenue de l’allure 10 km sur le foncier du semi. L’affûtage et la course envisagée sont compris dans cette période.');
- }else if(last.date>first.date){html+=phase(fmt(add(first.date,1))+' → '+fmt(last.date),fullspan(days(first.date,last.date)),'Continuité et dossard sur 10 km','Après récupération du semi, garder la base d’endurance et développer la vitesse jusqu’à Gujan.');}
- html+=phase('Après le '+fmt(last.date)+' → départ en juillet','Dates à préciser','Récupérer, puis consolider','Après récupération de la dernière course, poursuivre l’endurance et le renfo. Arriver aux vacances avec plusieurs mois réguliers, sans pic de longues marathon imposé avant le départ.');
- $('spring-cycles').innerHTML=html;
-}
-function autumn(){
- const returnDate=$('return-date').value;
- if(!/^2027-\d\d-\d\d$/.test(returnDate))return;
- const end=data.targets[target].date;
- const windowDays=days(returnDate,end);
- $('window-number').innerHTML=esc(span(windowDays));
- $('window-caption').textContent='Du '+fmt(returnDate)+' au '+fmt(end)+' · '+windowDays+' jours pour le bloc complet';
- $('autumn-title').textContent=target==='villages'?'Bloc marathon · Les Villages':'Bloc marathon · Bordeaux, date de travail';
- $('autumn-note').textContent='Un bloc du retour de vacances à la course. La reprise, le développement et l’affûtage s’y enchaînent ; leur répartition sera précisée avec la coupure réelle et le marathon choisi.';
- const bars=[{css:'reset',title:'Remise en rythme',role:'Retrouver la fréquence et l’endurance régulière.'},{css:'specific',title:'Développement marathon',role:'Prolonger les longues et l’allure, assimiler, répéter le ravitaillement.'},{css:'taper',title:'Affûtage',role:'Alléger et arriver disponible le jour de la course.'}];
- $('autumn-bars').innerHTML=bars.map(b=>`<div class="autumn-bar ${b.css}" style="flex:1"><b>${b.title}</b>${b.role}</div>`).join('');
- $('autumn-footnote').textContent=(windowDays<70?'Fenêtre plus courte : la construction sera à revoir avec la reprise réelle. ':'')+'Étapes du bloc, sans durée interne figée. Les semaines indiquées couvrent le bloc entier ; dates de vacances à préciser.';
- document.querySelectorAll('[data-target]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.target===target)));
-}
-function render(){
- comparison();spring();
- $('frequency').innerHTML=data.frequency.filter(([key])=>!key.includes('option ')||key.endsWith('option '+chosen[0])).map(([key,value])=>'<p><strong>'+esc(key)+'</strong> · '+esc(value)+'</p>').join('');
-}
-$('common-cycles').innerHTML=data.common.map(c=>phase(c.period,c.duration,c.name,c.content)).join('');
-document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>{target=b.dataset.target;autumn();}));
-$('return-date').addEventListener('change',autumn);
-render();autumn();
+for (const field of [start, race]) field.addEventListener('input', update);
+update();
 </script>
 </body>
 </html>
