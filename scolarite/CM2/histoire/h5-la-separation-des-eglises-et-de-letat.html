@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H5 &middot; La s&eacute;paration des &Eacute;glises et de l&rsquo;&Eacute;tat &middot; CM2 &middot; Histoire</title>
+    <style>
+        :root { --deep: #483375; --accent: #71529d; --wash: #f4eefd; }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --dark: #203343;
+            --muted: #476074;
+            --white: #fff;
+            --purple: #674395;
+            --green: #136344;
+            --radius: 14px;
+            --shadow: 0 3px 12px rgba(27,52,84,.07);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(150deg, var(--wash), #f5f8fc 75%) fixed;
+            color: var(--dark);
+            line-height: 1.55;
+        }
+        .hero {
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(120deg, var(--deep), var(--accent));
+            padding: 1.65rem 1rem 2rem;
+        }
+        .collection { font-size: .88rem; font-weight: 700; letter-spacing: .06em; }
+        .hero-icon { font-size: 1.55rem; margin-right: .4rem; vertical-align: middle; }
+        h1 { font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.15; margin: .55rem 0; }
+        .nav {
+            display: flex;
+            justify-content: safe center;
+            gap: .45rem;
+            padding: .65rem;
+            overflow-x: auto;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            box-shadow: var(--shadow);
+        }
+        .nav a {
+            white-space: nowrap;
+            color: var(--deep);
+            background: var(--wash);
+            font-size: .9rem;
+            font-weight: 650;
+            text-decoration: none;
+            padding: .55rem .95rem;
+            border-radius: 2rem;
+        }
+        .nav a:hover, .nav a:focus-visible { background: var(--deep); color: white; }
+        :focus-visible { outline: 3px solid #9a55d4; outline-offset: 2px; }
+        .container { max-width: 820px; margin: auto; padding: 0 .85rem 2rem; }
+        section { scroll-margin-top: 5rem; margin-top: 1.6rem; }
+        .section-header {
+            font-size: 1.28rem;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: .85rem;
+            padding-bottom: .35rem;
+        }
+        .card {
+            background: white;
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            margin-bottom: .85rem;
+        }
+        .key { font-size: 1.1rem; color: var(--deep); margin-bottom: .4rem; }
+        p + p, figure, ol, .tip, .controls { margin-top: .65rem; }
+        ol { padding-left: 1.35rem; }
+        li + li { margin-top: .4rem; }
+        li::marker { font-weight: bold; color: var(--accent); }
+        .tip { padding: .75rem 1rem; border-radius: 8px; background: #fff5d8; }
+        .small, figcaption { font-size: .92em; color: var(--muted); }
+        figcaption { margin-top: .4rem; }
+        .pair { display: grid; gap: .7rem; }
+        .panel { min-width: 0; padding: .85rem; background: var(--wash); border-radius: 10px; }
+        svg { display: block; width: 100%; margin: auto; max-width: 520px; height: auto; }
+        svg text { fill: #203343; font: bold 14px Arial, sans-serif; }
+        .exercise { border-left-color: var(--purple); }
+        .exercise-item { padding: .8rem 0; border-top: 1px solid #dfe5ec; }
+        .exercise-item:first-child { padding-top: 0; border: 0; }
+        .exercise-item:last-child { padding-bottom: 0; }
+        .exercise-number {
+            display: inline-block;
+            text-align: center;
+            min-width: 1.55rem;
+            padding: .06rem .32rem;
+            margin-right: .4rem;
+            font-weight: bold;
+            color: white;
+            background: var(--purple);
+            border-radius: 8px;
+        }
+        .answer-zone {
+            margin-top: .5rem;
+            min-height: 3.2rem;
+            border: 1.5px dashed #8299ac;
+            padding: .65rem;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+        .answer-zone:empty::before { content: 'Ta r\00e9ponse...'; color: #647687; }
+        .correction { background: #edf8f2; border-radius: 8px; margin-top: .55rem; }
+        summary { padding: .62rem .8rem; color: var(--green); font-weight: 650; cursor: pointer; }
+        .correction-inner { padding: 0 .8rem .75rem; }
+        @media (min-width: 640px) {
+            .container { padding: 0 1.5rem 3rem; }
+            .card { padding: 1.35rem 1.5rem; }
+            .pair { grid-template-columns: 1fr 1fr; }
+            .section-header { font-size: 1.45rem; }
+        }
+
+        .vignette { max-width:410px; margin:.8rem auto; }
+        .vignette text { stroke:none; }
+        @media print { svg.vignette { max-width:110mm; margin:2mm auto; } }
+
+        .memory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1rem}
+        .tile {border:1px solid var(--accent);border-radius:12px;background:var(--wash);padding:.8rem;text-align:center;min-width:0}
+        .tile b,.tile span {display:block}
+        .tile b {font-size:1.04em;color:var(--deep)}
+        .tile span {font-weight:550;margin-top:.25rem}
+        .tile i {font-style:normal;font-size:2rem}
+        .tile button {font:inherit;color:inherit;background:none;border:0;width:100%;cursor:pointer;padding:.2rem}
+        .tile button:hover {text-decoration:underline}
+        .tile button[aria-expanded=false] span {visibility:hidden}
+        .tile button[aria-expanded=false]::after {content:"?";font-size:1.4em;position:absolute;bottom:.4rem;left:45%}
+        .tile button {position:relative}
+        .controls button {background:var(--deep);color:white;padding:.7rem 1rem;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+        .controls {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+        .path {display:grid;gap:.7rem;list-style:none;padding:0}
+        .path li {margin:0;padding:.6rem .8rem;border-left:4px solid var(--accent);background:var(--wash);border-radius:5px}
+        .path b {display:block;color:var(--deep)}
+        .story {margin-top:.8rem}
+        .story strong {color:var(--deep)}
+        .flag {display:inline-block;width:2.6rem;height:1.6rem;background:linear-gradient(to right,#194595 33%,white 33% 67%,#d83736 67%);border:1px solid #718094;print-color-adjust:exact}
+        .band {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:1rem 0;font-weight:bold;color:var(--deep)}
+        .band span {border:2px solid var(--accent);border-radius:1rem;padding:.5rem .85rem}
+        .band em {font-style:normal;font-size:1.35rem}
+        @media(min-width:650px),print {
+            .path {grid-template-columns:repeat(3,1fr)}
+            .timeline {grid-template-columns:repeat(4,1fr)}
+            .timeline .tile {border-top:5px solid var(--accent)}
+        }
+        @media(max-width:480px) {
+            .tile {font-size:.91rem;padding:.45rem;overflow-wrap:anywhere}
+            .band {flex-direction:column}
+            .band em {transform:rotate(90deg)}
+        }
+        @media print {
+            .tile,.path li {padding:2mm}
+            .tile button[aria-expanded=false] span {visibility:visible}
+            .tile button[aria-expanded=false]::after {display:none}
+            .tile button {padding:0}
+            .tile i {font-size:18pt}
+            .band {margin:2mm 0}
+            .band span {padding:1mm 3mm}
+            .memory {margin-top:3mm}
+            .story {margin-top:2mm}
+            #questions .answer-zone {min-height:14mm}
+            #questions .exercise-item {padding:1.4mm 0}
+        }
+        .controls[hidden] {display:none}
+
+        @page { size: A4; margin: 10mm 12mm; }
+        @media print {
+            body { background: white; font: 11pt/1.23 Arial, sans-serif; color: #152431; }
+            .nav, .correction, .controls, .screen { display: none !important; }
+            .hero { color: var(--deep); background: white; padding: 0 0 2mm; text-align: left; }
+            .collection { font-size: 10pt; }
+            .hero-icon { display: none; }
+            h1 { font-size: 19pt; margin: 1mm 0; }
+            .container { padding: 0; max-width: none; }
+            .page + .page { break-before: page; }
+            section { margin-top: 3mm; }
+            .section-header { font-size: 14pt; padding-bottom: 1mm; margin-bottom: 2mm; break-after: avoid; }
+            .card { border-radius: 0; box-shadow: none; padding: 1mm 0 1mm 3mm; margin-bottom: 3mm; }
+            .key { font-size: 12pt; margin-bottom: 1mm; }
+            .pair { grid-template-columns: 1fr 1fr; gap: 3mm; }
+            .panel, .tip { border: 1px solid #aebcc7; padding: 2mm; }
+            p + p, ol, figure, .tip, figcaption, li + li { margin-top: 1.5mm; }
+            .exercise-item, figure, .pair, .tip { break-inside: avoid; }
+            .exercise-item { padding: 1mm 0; border: 0; }
+            .exercise-number { color: var(--purple); min-width: 0; padding: 0; margin-right: 2mm; }
+            .exercise-number::after { content: '.'; }
+            .answer-zone { min-height: 8mm; padding: 0; margin-top: 0; border: 0; border-bottom: 1px dotted #738494; border-radius: 0; }
+            .answer-zone:empty::before { content: ''; }
+            .long { min-height: 16mm; }
+        }
+    </style>
+</head>
+<body>
+<header class="hero">
+    <p class="collection"><span class="hero-icon" aria-hidden="true">&#9878;&#65039;</span>CM2 &middot; Histoire</p>
+    <h1>H5 &middot; La s&eacute;paration des &Eacute;glises et de l&rsquo;&Eacute;tat</h1>
+    <p>Que change la loi de 1905 ?</p>
+</header>
+<nav class="nav" aria-label="Dans cette fiche">
+    <a href="#retenir">Je retiens</a>
+    <a href="#reperes">Rep&egrave;res</a>
+    <a href="#document">Document</a>
+    <a href="#questions">Je me teste</a>
+</nav>
+<main class="container">
+<div class="page">
+<section id="retenir">
+    <h2 class="section-header">Je retiens</h2>
+    <div class="card">
+        <p>Le <strong>9 d&eacute;cembre 1905</strong>, la loi s&eacute;pare les &Eacute;glises et l&rsquo;&Eacute;tat. Elle est un fondement de la <strong>la&iuml;cit&eacute;</strong>. L&rsquo;&Eacute;tat est neutre et ind&eacute;pendant &agrave; l&rsquo;&eacute;gard des religions. Il prot&egrave;ge la libert&eacute; de chacun.</p>
+        <div class="memory"><div class="tile"><i aria-hidden="true">&#128172;</i><b>Pourquoi cette loi ?</b><span>Une partie du clerg&eacute; catholique s&rsquo;oppose &agrave; la R&eacute;publique. Les r&eacute;publicains veulent s&eacute;parer les pouvoirs.</span></div>
+<div class="tile"><i aria-hidden="true">&#9878;&#65039;</i><b>La la&iuml;cit&eacute;</b><span>L&rsquo;&Eacute;tat ne privil&eacute;gie aucune religion. Les religions ne dirigent pas l&rsquo;&Eacute;tat.</span></div>
+<div class="tile"><i aria-hidden="true">&#128173;</i><b>La libert&eacute; de conscience</b><span>Chacun peut croire, changer de croyance ou ne pas croire.</span></div>
+<div class="tile"><i aria-hidden="true">&#128330;&#65039;</i><b>La libert&eacute; de culte</b><span>Chacun peut pratiquer sa religion.</span></div>
+</div>
+        <div class="controls" hidden><button type="button">Tout cacher</button><small>R&eacute;ponds de m&eacute;moire, puis touche une case pour v&eacute;rifier.</small></div>
+        <p class="tip"><strong>&Agrave; toi de raconter.</strong> Retiens trois verbes. Croire renvoie &agrave; la conscience, pratiquer au culte et rester neutre au r&ocirc;le de l&rsquo;&Eacute;tat.</p>
+    </div>
+</section>
+<section id="reperes">
+    <h2 class="section-header">Mes rep&egrave;res</h2>
+    <div class="card">
+<ol class="path"><li><b>Avant 1905</b>L&rsquo;&Eacute;tat paie notamment les pr&ecirc;tres catholiques et intervient dans le choix des &eacute;v&ecirc;ques.</li>
+<li><b>9 d&eacute;cembre 1905</b>La loi garantit les libert&eacute;s de conscience et de culte. En principe, l&rsquo;&Eacute;tat ne paie plus les membres du clerg&eacute;.</li>
+<li><b>11 d&eacute;cembre 1905</b>La loi para&icirc;t au Journal officiel. C&rsquo;est la date imprim&eacute;e sous le document 1.</li>
+</ol>
+    </div>
+</section>
+<section id="document">
+    <h2 class="section-header">Le m&ecirc;me livre, deux versions</h2>
+    <div class="card">
+<svg class="vignette" viewBox="0 0 360 96" role="img" aria-label="Deux pages du manuel. La pri&egrave;re pr&eacute;sente en 1877 est retir&eacute;e en 1906." xmlns="http://www.w3.org/2000/svg">
+<g stroke="#293e54" stroke-width="1.7" stroke-linejoin="round">
+<path d="M180 16Q104 -3 32 14V84Q103 70 180 89Q257 70 328 84V14Q256 -3 180 16V89" fill="#fff9e6"/>
+<text x="106" y="33" text-anchor="middle">1877</text><text x="254" y="33" text-anchor="middle">1906</text>
+<path d="M58 42h96M58 48h83M205 42h95M205 48h83" stroke="#8993a5"/>
+<text x="106" y="68" text-anchor="middle">Avec pri&egrave;re</text><text x="254" y="68" text-anchor="middle">Sans pri&egrave;re</text></g>
+            </svg><div class="band"><span>1877 &middot; Une pri&egrave;re</span><em>&rarr;</em><span>Nouvelle &eacute;dition</span><em>&rarr;</em><span>1906 &middot; Pri&egrave;re retir&eacute;e</span></div><p class="story">Dans <em>Le Tour de la France par deux enfants</em>, la pri&egrave;re pr&eacute;sente en 1877 dispara&icirc;t en 1906. Les &eacute;diteurs ont retir&eacute; des r&eacute;f&eacute;rences religieuses. Dans la <strong>caricature</strong>, Marianne repr&eacute;sente la R&eacute;publique et le pape repr&eacute;sente l&rsquo;&Eacute;glise. Le lien coup&eacute; illustre la s&eacute;paration.</p><p class="small">Le temps de la R&eacute;publique &middot; Fiche 5 &middot; Pages 14 et 15</p>
+    </div>
+</section>
+</div>
+<div class="page">
+<section id="questions">
+    <h2 class="section-header">H5 &middot; Je me teste</h2>
+    <div class="card">
+Cache la le&ccedil;on. R&eacute;ponds avec tes mots avant de regarder chaque correction.
+    </div>
+    <div class="card exercise">
+        <div class="exercise-item">
+            <p><span class="exercise-number">1</span>De quelle ann&eacute;e date la loi de s&eacute;paration ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 1"></div>
+            <details class="correction">
+                <summary>Voir la correction 1</summary>
+                <div class="correction-inner">1905. La loi est dat&eacute;e du 9 d&eacute;cembre.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">2</span>Que s&eacute;pare cette loi ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 2"></div>
+            <details class="correction">
+                <summary>Voir la correction 2</summary>
+                <div class="correction-inner">Les &Eacute;glises et l&rsquo;&Eacute;tat.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">3</span>Qui forme le clerg&eacute; catholique ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 3"></div>
+            <details class="correction">
+                <summary>Voir la correction 3</summary>
+                <div class="correction-inner">Les responsables religieux catholiques, par exemple les pr&ecirc;tres et les &eacute;v&ecirc;ques.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">4</span>Quel conflit le d&eacute;put&eacute; Aristide Briand d&eacute;crit-il en 1905 ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 4"></div>
+            <details class="correction">
+                <summary>Voir la correction 4</summary>
+                <div class="correction-inner">Il reproche &agrave; une partie du clerg&eacute; catholique de s&rsquo;opposer &agrave; la R&eacute;publique.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">5</span>Comment s&rsquo;appelle le principe de neutralit&eacute; de l&rsquo;&Eacute;tat face aux religions ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 5"></div>
+            <details class="correction">
+                <summary>Voir la correction 5</summary>
+                <div class="correction-inner">La la&iuml;cit&eacute;.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">6</span>Je peux choisir de ne pas croire. De quelle libert&eacute; s&rsquo;agit-il ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 6"></div>
+            <details class="correction">
+                <summary>Voir la correction 6</summary>
+                <div class="correction-inner">La libert&eacute; de conscience.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">7</span>Je peux pratiquer ma religion. De quelle libert&eacute; s&rsquo;agit-il ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 7"></div>
+            <details class="correction">
+                <summary>Voir la correction 7</summary>
+                <div class="correction-inner">La libert&eacute; de culte.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">8</span>Qui paie les pr&ecirc;tres catholiques dans l&rsquo;exemple du cours avant et apr&egrave;s la loi ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 8"></div>
+            <details class="correction">
+                <summary>Voir la correction 8</summary>
+                <div class="correction-inner">Avant, l&rsquo;&Eacute;tat les paie. Apr&egrave;s la s&eacute;paration, c&rsquo;est l&rsquo;&Eacute;glise catholique.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">9</span>Que signifie le lien coup&eacute; dans la caricature ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 9"></div>
+            <details class="correction">
+                <summary>Voir la correction 9</summary>
+                <div class="correction-inner">Il repr&eacute;sente la s&eacute;paration de la R&eacute;publique, symbolis&eacute;e par Marianne, et de l&rsquo;&Eacute;glise, repr&eacute;sent&eacute;e par le pape.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">10</span>Quel changement remarques-tu dans le manuel de 1906 ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 10"></div>
+            <details class="correction">
+                <summary>Voir la correction 10</summary>
+                <div class="correction-inner">La pri&egrave;re a disparu et des expressions religieuses ont &eacute;t&eacute; remplac&eacute;es par des termes neutres.</div>
+            </details>
+        </div>
+    </div>
+</section>
+</div>
+</main>
+<script>
+    const controls = document.querySelector('.controls');
+    const toggle = controls.querySelector('button');
+    const cards = [...document.querySelectorAll('.tile')].map(tile => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.append(...tile.childNodes);
+        tile.append(button);
+        button.setAttribute('aria-expanded', 'true');
+        button.addEventListener('click', () => {
+            button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+            update();
+        });
+        return button;
+    });
+    function update() {
+        const visible = cards.filter(button => button.getAttribute('aria-expanded') === 'true').length;
+        toggle.textContent = visible === cards.length ? 'Tout cacher' : 'Tout montrer';
+    }
+    toggle.addEventListener('click', () => {
+        const reveal = cards.some(button => button.getAttribute('aria-expanded') === 'false');
+        cards.forEach(button => button.setAttribute('aria-expanded', reveal));
+        update();
+    });
+    update();
+    controls.hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3 &middot; La colonisation sous la III&#7497; R&eacute;publique &middot; CM2 &middot; Histoire</title>
+    <style>
+        :root { --deep: #613213; --accent: #935025; --wash: #fff2dd; }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --dark: #203343;
+            --muted: #476074;
+            --white: #fff;
+            --purple: #674395;
+            --green: #136344;
+            --radius: 14px;
+            --shadow: 0 3px 12px rgba(27,52,84,.07);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(150deg, var(--wash), #f5f8fc 75%) fixed;
+            color: var(--dark);
+            line-height: 1.55;
+        }
+        .hero {
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(120deg, var(--deep), var(--accent));
+            padding: 1.65rem 1rem 2rem;
+        }
+        .collection { font-size: .88rem; font-weight: 700; letter-spacing: .06em; }
+        .hero-icon { font-size: 1.55rem; margin-right: .4rem; vertical-align: middle; }
+        h1 { font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.15; margin: .55rem 0; }
+        .nav {
+            display: flex;
+            justify-content: safe center;
+            gap: .45rem;
+            padding: .65rem;
+            overflow-x: auto;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            box-shadow: var(--shadow);
+        }
+        .nav a {
+            white-space: nowrap;
+            color: var(--deep);
+            background: var(--wash);
+            font-size: .9rem;
+            font-weight: 650;
+            text-decoration: none;
+            padding: .55rem .95rem;
+            border-radius: 2rem;
+        }
+        .nav a:hover, .nav a:focus-visible { background: var(--deep); color: white; }
+        :focus-visible { outline: 3px solid #9a55d4; outline-offset: 2px; }
+        .container { max-width: 820px; margin: auto; padding: 0 .85rem 2rem; }
+        section { scroll-margin-top: 5rem; margin-top: 1.6rem; }
+        .section-header {
+            font-size: 1.28rem;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: .85rem;
+            padding-bottom: .35rem;
+        }
+        .card {
+            background: white;
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            margin-bottom: .85rem;
+        }
+        .key { font-size: 1.1rem; color: var(--deep); margin-bottom: .4rem; }
+        p + p, figure, ol, .tip, .controls { margin-top: .65rem; }
+        ol { padding-left: 1.35rem; }
+        li + li { margin-top: .4rem; }
+        li::marker { font-weight: bold; color: var(--accent); }
+        .tip { padding: .75rem 1rem; border-radius: 8px; background: #fff5d8; }
+        .small, figcaption { font-size: .92em; color: var(--muted); }
+        figcaption { margin-top: .4rem; }
+        .pair { display: grid; gap: .7rem; }
+        .panel { min-width: 0; padding: .85rem; background: var(--wash); border-radius: 10px; }
+        svg { display: block; width: 100%; margin: auto; max-width: 520px; height: auto; }
+        svg text { fill: #203343; font: bold 14px Arial, sans-serif; }
+        .exercise { border-left-color: var(--purple); }
+        .exercise-item { padding: .8rem 0; border-top: 1px solid #dfe5ec; }
+        .exercise-item:first-child { padding-top: 0; border: 0; }
+        .exercise-item:last-child { padding-bottom: 0; }
+        .exercise-number {
+            display: inline-block;
+            text-align: center;
+            min-width: 1.55rem;
+            padding: .06rem .32rem;
+            margin-right: .4rem;
+            font-weight: bold;
+            color: white;
+            background: var(--purple);
+            border-radius: 8px;
+        }
+        .answer-zone {
+            margin-top: .5rem;
+            min-height: 3.2rem;
+            border: 1.5px dashed #8299ac;
+            padding: .65rem;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+        .answer-zone:empty::before { content: 'Ta r\00e9ponse...'; color: #647687; }
+        .correction { background: #edf8f2; border-radius: 8px; margin-top: .55rem; }
+        summary { padding: .62rem .8rem; color: var(--green); font-weight: 650; cursor: pointer; }
+        .correction-inner { padding: 0 .8rem .75rem; }
+        @media (min-width: 640px) {
+            .container { padding: 0 1.5rem 3rem; }
+            .card { padding: 1.35rem 1.5rem; }
+            .pair { grid-template-columns: 1fr 1fr; }
+            .section-header { font-size: 1.45rem; }
+        }
+
+        .vignette { max-width:410px; margin:.8rem auto; }
+        .vignette text { stroke:none; }
+        @media print { svg.vignette { max-width:110mm; margin:2mm auto; } }
+
+        .memory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1rem}
+        .tile {border:1px solid var(--accent);border-radius:12px;background:var(--wash);padding:.8rem;text-align:center;min-width:0}
+        .tile b,.tile span {display:block}
+        .tile b {font-size:1.04em;color:var(--deep)}
+        .tile span {font-weight:550;margin-top:.25rem}
+        .tile i {font-style:normal;font-size:2rem}
+        .tile button {font:inherit;color:inherit;background:none;border:0;width:100%;cursor:pointer;padding:.2rem}
+        .tile button:hover {text-decoration:underline}
+        .tile button[aria-expanded=false] span {visibility:hidden}
+        .tile button[aria-expanded=false]::after {content:"?";font-size:1.4em;position:absolute;bottom:.4rem;left:45%}
+        .tile button {position:relative}
+        .controls button {background:var(--deep);color:white;padding:.7rem 1rem;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+        .controls {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+        .path {display:grid;gap:.7rem;list-style:none;padding:0}
+        .path li {margin:0;padding:.6rem .8rem;border-left:4px solid var(--accent);background:var(--wash);border-radius:5px}
+        .path b {display:block;color:var(--deep)}
+        .story {margin-top:.8rem}
+        .story strong {color:var(--deep)}
+        .flag {display:inline-block;width:2.6rem;height:1.6rem;background:linear-gradient(to right,#194595 33%,white 33% 67%,#d83736 67%);border:1px solid #718094;print-color-adjust:exact}
+        .band {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:1rem 0;font-weight:bold;color:var(--deep)}
+        .band span {border:2px solid var(--accent);border-radius:1rem;padding:.5rem .85rem}
+        .band em {font-style:normal;font-size:1.35rem}
+        @media(min-width:650px),print {
+            .path {grid-template-columns:repeat(3,1fr)}
+            .timeline {grid-template-columns:repeat(4,1fr)}
+            .timeline .tile {border-top:5px solid var(--accent)}
+        }
+        @media(max-width:480px) {
+            .tile {font-size:.91rem;padding:.45rem;overflow-wrap:anywhere}
+            .band {flex-direction:column}
+            .band em {transform:rotate(90deg)}
+        }
+        @media print {
+            .tile,.path li {padding:2mm}
+            .tile button[aria-expanded=false] span {visibility:visible}
+            .tile button[aria-expanded=false]::after {display:none}
+            .tile button {padding:0}
+            .tile i {font-size:18pt}
+            .band {margin:2mm 0}
+            .band span {padding:1mm 3mm}
+            .memory {margin-top:3mm}
+            .story {margin-top:2mm}
+            #questions .answer-zone {min-height:14mm}
+            #questions .exercise-item {padding:1.4mm 0}
+        }
+        .controls[hidden] {display:none}
+
+        @page { size: A4; margin: 10mm 12mm; }
+        @media print {
+            body { background: white; font: 11pt/1.23 Arial, sans-serif; color: #152431; }
+            .nav, .correction, .controls, .screen { display: none !important; }
+            .hero { color: var(--deep); background: white; padding: 0 0 2mm; text-align: left; }
+            .collection { font-size: 10pt; }
+            .hero-icon { display: none; }
+            h1 { font-size: 19pt; margin: 1mm 0; }
+            .container { padding: 0; max-width: none; }
+            .page + .page { break-before: page; }
+            section { margin-top: 3mm; }
+            .section-header { font-size: 14pt; padding-bottom: 1mm; margin-bottom: 2mm; break-after: avoid; }
+            .card { border-radius: 0; box-shadow: none; padding: 1mm 0 1mm 3mm; margin-bottom: 3mm; }
+            .key { font-size: 12pt; margin-bottom: 1mm; }
+            .pair { grid-template-columns: 1fr 1fr; gap: 3mm; }
+            .panel, .tip { border: 1px solid #aebcc7; padding: 2mm; }
+            p + p, ol, figure, .tip, figcaption, li + li { margin-top: 1.5mm; }
+            .exercise-item, figure, .pair, .tip { break-inside: avoid; }
+            .exercise-item { padding: 1mm 0; border: 0; }
+            .exercise-number { color: var(--purple); min-width: 0; padding: 0; margin-right: 2mm; }
+            .exercise-number::after { content: '.'; }
+            .answer-zone { min-height: 8mm; padding: 0; margin-top: 0; border: 0; border-bottom: 1px dotted #738494; border-radius: 0; }
+            .answer-zone:empty::before { content: ''; }
+            .long { min-height: 16mm; }
+        }
+    </style>
+</head>
+<body>
+<header class="hero">
+    <p class="collection"><span class="hero-icon" aria-hidden="true">&#127757;</span>CM2 &middot; Histoire</p>
+    <h1>H3 &middot; La colonisation sous la III&#7497; R&eacute;publique</h1>
+    <p>Pourquoi la France agrandit-elle son empire colonial ?</p>
+</header>
+<nav class="nav" aria-label="Dans cette fiche">
+    <a href="#retenir">Je retiens</a>
+    <a href="#reperes">Rep&egrave;res</a>
+    <a href="#document">Document</a>
+    <a href="#questions">Je me teste</a>
+</nav>
+<main class="container">
+<div class="page">
+<section id="retenir">
+    <h2 class="section-header">Je retiens</h2>
+    <div class="card">
+        <p>D&egrave;s le milieu du XIX&#7497; si&egrave;cle, la France devient une grande <strong>puissance coloniale</strong>. Elle conquiert, occupe et domine des territoires &eacute;trangers. Ce sont des <strong>colonies</strong>. Ensemble, elles forment son <strong>empire colonial</strong>.</p>
+        <div class="memory"><div class="tile"><i aria-hidden="true">&#127963;&#65039;</i><b>La puissance recherch&eacute;e</b><span>Un vaste empire donne du prestige &agrave; la France.</span></div>
+<div class="tile"><i aria-hidden="true">&#127793;</i><b>Les ressources recherch&eacute;es</b><span>Des mati&egrave;res premi&egrave;res comme le coton, le cacao et le caoutchouc.</span></div>
+<div class="tile"><i aria-hidden="true">&#128736;&#65039;</i><b>Le travail recherch&eacute;</b><span>Une main-d&rsquo;&oelig;uvre bon march&eacute;, parfois contrainte au travail forc&eacute;.</span></div>
+<div class="tile"><i aria-hidden="true">&#9878;&#65039;</i><b>Le bilan humain</b><span>Une catastrophe humaine qui bafoue la libert&eacute; et l&rsquo;&eacute;galit&eacute;.</span></div>
+</div>
+        <div class="controls" hidden><button type="button">Tout cacher</button><small>R&eacute;ponds de m&eacute;moire, puis touche une case pour v&eacute;rifier.</small></div>
+        <p class="tip"><strong>&Agrave; toi de raconter.</strong> Explique ce que la France cherchait &agrave; obtenir, puis ce que subissaient les populations colonis&eacute;es.</p>
+    </div>
+</section>
+<section id="reperes">
+    <h2 class="section-header">Mes rep&egrave;res</h2>
+    <div class="card">
+<ol class="path"><li><b>Apr&egrave;s 1870</b>La France cherche &agrave; retrouver du prestige apr&egrave;s sa d&eacute;faite. Son arm&eacute;e conquiert de nouveaux territoires.</li>
+<li><b>En 1914</b>L&rsquo;empire s&rsquo;&eacute;tend notamment en Afrique et en Asie. La carte montre aussi des territoires en Am&eacute;rique et en Oc&eacute;anie.</li>
+<li><b>En 1931</b>Un ministre justifie la domination par une pr&eacute;tendue sup&eacute;riorit&eacute; des Europ&eacute;ens. Cette id&eacute;e raciste est fausse.</li>
+</ol>
+    </div>
+</section>
+<section id="document">
+    <h2 class="section-header">Que racontent les documents sur la vie des colonis&eacute;s ?</h2>
+    <div class="card">
+<svg class="vignette" viewBox="0 0 360 96" role="img" aria-label="Exemple de circuit commercial colonial. Du coton arrive en France et des tissus sont vendus dans les colonies." xmlns="http://www.w3.org/2000/svg">
+<g stroke="#293e54" stroke-width="1.7" stroke-linejoin="round">
+<path d="M44 70V33M44 59L26 42M44 53L64 34" stroke="#477339" stroke-width="4"/>
+<g fill="white"><circle cx="25" cy="36" r="13"/><circle cx="63" cy="30" r="12"/><circle cx="43" cy="19" r="14"/></g>
+<path d="M85 22H270l-10-7m10 7-10 7M270 65H85l10-7m-10 7 10 7" fill="none" stroke="#9e421d" stroke-width="3"/>
+<text x="178" y="15" text-anchor="middle">Coton</text><text x="178" y="58" text-anchor="middle">Tissus vendus</text>
+<path d="M284 70V33l18 11V33l17 11V13h13v38h10v19Z" fill="#ffd392"/>
+<path d="M291 54h9v9h-9zm17 0h9v9h-9z" fill="#fff"/>
+<text x="43" y="89" text-anchor="middle">Colonies</text><text x="314" y="89" text-anchor="middle">France</text></g>
+            </svg><div class="band"><span>Travail forc&eacute;</span><em>&rarr;</em><span>&Eacute;puisement</span><em>&rarr;</em><span>Nombreux d&eacute;c&egrave;s</span></div><p class="story">&Agrave; <strong>Madagascar</strong>, un rapport de 1900 d&eacute;crit des travailleurs &eacute;puis&eacute;s par les corv&eacute;es. Au <strong>Vietnam</strong>, Phan Boi Chau d&eacute;nonce les imp&ocirc;ts impos&eacute;s et l&rsquo;acc&egrave;s limit&eacute; aux &eacute;tudes. Ces t&eacute;moignages montrent ce que la domination co&ucirc;te aux populations.</p><p class="small">Le temps de la R&eacute;publique &middot; Fiche 3 &middot; Pages 10 et 11</p>
+    </div>
+</section>
+</div>
+<div class="page">
+<section id="questions">
+    <h2 class="section-header">H3 &middot; Je me teste</h2>
+    <div class="card">
+Cache la le&ccedil;on. R&eacute;ponds avec tes mots avant de regarder chaque correction.
+    </div>
+    <div class="card exercise">
+        <div class="exercise-item">
+            <p><span class="exercise-number">1</span>Qu&rsquo;est-ce qu&rsquo;une colonie ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 1"></div>
+            <details class="correction">
+                <summary>Voir la correction 1</summary>
+                <div class="correction-inner">Un territoire conquis, occup&eacute; et domin&eacute; par un autre pays.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">2</span>Comment appelle-t-on l&rsquo;ensemble des colonies d&rsquo;un pays ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 2"></div>
+            <details class="correction">
+                <summary>Voir la correction 2</summary>
+                <div class="correction-inner">Son empire colonial.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">3</span>Comment la France agrandit-elle son empire ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 3"></div>
+            <details class="correction">
+                <summary>Voir la correction 3</summary>
+                <div class="correction-inner">Par des conqu&ecirc;tes militaires.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">4</span>Cite deux continents o&ugrave; la France domine des territoires en 1914.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 4"></div>
+            <details class="correction">
+                <summary>Voir la correction 4</summary>
+                <div class="correction-inner">Par exemple, l&rsquo;Afrique et l&rsquo;Asie.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">5</span>Apr&egrave;s 1870, pourquoi les dirigeants veulent-ils un vaste empire ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 5"></div>
+            <details class="correction">
+                <summary>Voir la correction 5</summary>
+                <div class="correction-inner">Ils veulent retrouver du prestige et montrer la puissance de la France.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">6</span>Cite deux mati&egrave;res premi&egrave;res recherch&eacute;es.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 6"></div>
+            <details class="correction">
+                <summary>Voir la correction 6</summary>
+                <div class="correction-inner">Par exemple, le coton et le cacao. Les colonies servent aussi de march&eacute;s pour les produits fran&ccedil;ais.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">7</span>Que signifie &laquo; main-d&rsquo;&oelig;uvre bon march&eacute; &raquo; ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 7"></div>
+            <details class="correction">
+                <summary>Voir la correction 7</summary>
+                <div class="correction-inner">Ce sont des travailleurs que les employeurs paient tr&egrave;s peu.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">8</span>Pourquoi le travail forc&eacute; est-il contraire &agrave; la libert&eacute; ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 8"></div>
+            <details class="correction">
+                <summary>Voir la correction 8</summary>
+                <div class="correction-inner">On oblige des personnes &agrave; travailler sans leur laisser le choix.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">9</span>Que d&eacute;nonce Phan Boi Chau au Vietnam ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 9"></div>
+            <details class="correction">
+                <summary>Voir la correction 9</summary>
+                <div class="correction-inner">Il d&eacute;nonce les imp&ocirc;ts et le fait que les Vietnamiens n&rsquo;ont pas acc&egrave;s &agrave; certaines &eacute;tudes.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">10</span>Pourquoi parle-t-on de catastrophe humaine ? Cite deux principes bafou&eacute;s.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 10"></div>
+            <details class="correction">
+                <summary>Voir la correction 10</summary>
+                <div class="correction-inner">Des populations sont domin&eacute;es et des travailleurs meurent d&rsquo;&eacute;puisement. La libert&eacute; et l&rsquo;&eacute;galit&eacute; sont bafou&eacute;es.</div>
+            </details>
+        </div>
+    </div>
+</section>
+</div>
+</main>
+<script>
+    const controls = document.querySelector('.controls');
+    const toggle = controls.querySelector('button');
+    const cards = [...document.querySelectorAll('.tile')].map(tile => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.append(...tile.childNodes);
+        tile.append(button);
+        button.setAttribute('aria-expanded', 'true');
+        button.addEventListener('click', () => {
+            button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+            update();
+        });
+        return button;
+    });
+    function update() {
+        const visible = cards.filter(button => button.getAttribute('aria-expanded') === 'true').length;
+        toggle.textContent = visible === cards.length ? 'Tout cacher' : 'Tout montrer';
+    }
+    toggle.addEventListener('click', () => {
+        const reveal = cards.some(button => button.getAttribute('aria-expanded') === 'false');
+        cards.forEach(button => button.setAttribute('aria-expanded', reveal));
+        update();
+    });
+    update();
+    controls.hidden = false;
+</script>
+</body>
+</html>
