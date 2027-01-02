@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification p&eacute;riodique et stabilit&eacute; &middot; Physique-chimie &middot; Seconde</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --ink: #20232a;
+            --muted: #424a55;
+            --line: #c9cdd4;
+            --paper: #fff;
+            --background: #f4f5f7;
+            --blue: #174f99;
+            --blue-bg: #edf4ff;
+            --social: #125c55;
+            --social-bg: #edf7f4;
+        }
+
+        html { scroll-padding-top: 96px; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--background);
+            font: 18px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        h1, h2, h3, p, figure, dl, dd, blockquote { margin: 0; }
+        h1, h2, h3 { line-height: 1.17; }
+        h1 { font-size: clamp(1.9rem, 5vw, 2.85rem); }
+        h2 { font-size: 1.65rem; }
+        h3 { font-size: 1.23rem; }
+        ul, ol { margin: 0; padding-inline-start: 1.35em; }
+        li + li { margin-top: .22em; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+        .hero { border-bottom: 1px solid var(--line); background: #e5efff; }
+        .shell { max-width: 900px; margin-inline: auto; padding-inline: clamp(12px, 3vw, 24px); }
+        .hero .shell { padding-block: 26px; }
+        .hero h1 { margin-block: 8px; }
+        .hero-icon { filter: grayscale(1); margin-inline-end: .3em; }
+        .context, .reference { color: var(--muted); font-size: .89rem; }
+
+        .navigation {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+        .navigation .shell {
+            display: grid;
+            grid-template-columns: 1.2fr 1.65fr 1.6fr 1fr 1fr;
+            gap: 8px;
+            padding-block: 8px;
+        }
+        .navigation a {
+            display: grid;
+            align-items: center;
+            min-height: 46px;
+            padding: 5px 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            background: var(--background);
+            font-weight: 650;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+        }
+        .navigation a[href="#ch4"] { color: var(--blue); background: var(--blue-bg); }
+        .navigation a[href="#ch5"] { color: var(--social); background: var(--social-bg); }
+        .navigation a:hover { text-decoration: underline; }
+
+        main.shell { padding-block: 20px 34px; }
+        main > section + section { margin-top: 30px; }
+        section > h2 { margin-bottom: 12px; }
+        .card {
+            padding: clamp(12px, 2.4vw, 20px);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--paper);
+        }
+        .card + .card { margin-top: 12px; }
+        .card > * + * { margin-top: 10px; }
+
+        .navigation a { font-size:17px; padding:5px 3px }
+        .navigation a[href="#lewis"] { color:var(--social); background:var(--social-bg) }
+        section { --tone:var(--social); --wash:var(--social-bg) }
+        #ch4 { --tone:var(--blue); --wash:var(--blue-bg) }
+        h1 {color:var(--blue)}
+        h2,h3,summary,.links a {color:var(--tone)}
+        h2 small {display:block; font-size:15px; letter-spacing:.09em; text-transform:uppercase; margin-bottom:6px}
+        mark {color:inherit; background:#ffe29b; font-weight:750; padding:1px 4px; border-radius:4px; white-space:nowrap}
+        .note,blockquote,.demo {background:var(--wash); padding:12px 15px; border-radius:9px}
+        svg {display:block; width:100%; height:auto; margin-inline:auto; max-width:680px}
+        text {text-anchor:middle; font-size:19px; fill:var(--ink)}
+        rect {fill:var(--wash);stroke:var(--line)}
+        .key {fill:var(--tone);font-weight:750}
+        path {stroke:var(--tone);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+        .bond {stroke:var(--ink)}
+        .pair {stroke-width:4}
+        table {width:100%; border-collapse:collapse; text-align:center; font-variant-numeric:tabular-nums}
+        th,td {padding:8px 4px; border-bottom:1px solid var(--line)}
+        th {background:var(--wash);color:var(--tone)}
+        .period tr>* {padding:5px 1px}
+        .period td:first-child {text-align:left}
+        .period .hit {outline:2px solid var(--tone); outline-offset:-2px; font-weight:bold}
+        .methane {max-width:230px}
+        .atom {max-width:84px;min-width:57px}
+        .examples,.links {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+        figure {text-align:center; border:1px solid var(--line);border-radius:10px;padding:10px}
+        figure svg {max-width:210px}
+        .links a,summary {font-weight:700; padding:12px;cursor:pointer;background:var(--wash);border-radius:8px}
+        .links a {text-align:center}
+        .links a:first-child {background:var(--blue-bg);color:var(--blue)}
+        label {display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer;padding:9px 0}
+        label+label {border-top:1px solid var(--line);margin:0!important}
+        input {accent-color:var(--tone)}
+        input[type=checkbox] {flex:none;width:25px;height:25px}
+        input[type=range] {width:100%;min-width:0;height:44px}
+        output {display:block}
+        textarea {width:100%;font:inherit;border:1px solid #8794a1;border-radius:6px;padding:6px;display:block}
+        details p {margin:10px}
+        .quiz {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+        .quiz .card {margin:0}
+        .mini {display:none}
+        @media(max-width:700px){
+            html {scroll-padding-top:155px}
+            .navigation .shell {grid-template-columns:repeat(6,1fr);gap:4px;padding-block:4px}
+            .navigation a {grid-column:span 2;font-size:15px}
+            .navigation a:nth-child(n+4){grid-column:span 3}
+            .examples,.quiz,.links {grid-template-columns:1fr}
+            .wide {display:none}
+            .mini {display:inline}
+            th,td {font-size:clamp(14px,3.8vw,17px);padding:5px 2px}
+            .period {table-layout:fixed}
+            .period tr>*:first-child {width:17%}
+            .stack {display:grid;gap:8px}
+            .stack svg {max-width:350px}
+        }
+        @page {size:A4;margin:10mm}
+        blockquote { -webkit-user-select:all; user-select:all }
+        .copy-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+        .copy-row button {
+            min-height:44px;padding:8px 14px;border:0;border-radius:8px;
+            font:inherit;font-weight:650;color:white;background:var(--tone);cursor:pointer
+        }
+        .copy-row button:active {opacity:.8}
+        .prompts details {margin-top:8px}
+        .prompts blockquote {margin-top:5px;background:var(--background)}
+        @media print {
+            #check label {min-height:34px;padding:4px 0}
+            #check blockquote {font-size:10pt;padding:6px}
+            .prompts, #save-status, .copy-row {display:none}
+            body {background:white;font:11pt/1.32 sans-serif}
+            .navigation,.correction,.demo,.links,.mini {display:none!important}
+            .wide {display:inline}
+            .shell,main.shell,.hero .shell {padding:0}
+            .hero {padding-bottom:8px;margin-bottom:12px}
+            h1 {font-size:20pt}
+            h2 {font-size:17pt}
+            h3 {font-size:14pt}
+            main>section+section {break-before:page;margin:0}
+            .card {padding:9px;break-inside:avoid}
+            .card>*+* {margin-top:6px}
+            svg {max-width:475px}
+            #ch4,#ch5 {font-size:10.5pt;line-height:1.24}
+            #ch4 .note,#ch5 .note {padding:6px}
+            #ch4 th,#ch4 td,#ch5 th,#ch5 td {padding:3px}
+            #ch4 svg,#ch5 svg {max-width:443px}
+            #ch4 .card,#ch5 .card {padding:6px}
+            #ch4 h2,#ch5 h2 {margin-bottom:6px}
+            .period .hit {outline:none}
+            .period tbody tr:nth-child(3) td:nth-child(5) {outline:2px solid var(--tone);outline-offset:-2px}
+            .atom {max-width:67px}
+            th,td {padding:5px}
+            label {min-height:40px;padding:7px}
+            textarea {height:95px}
+            mark {border-bottom:2px solid}
+            .quiz {grid-template-columns:1fr 1fr}
+            .examples {grid-template-columns:repeat(3,1fr)}
+        }
+    </style>
+</head>
+<body>
+<header class="hero"><div class="shell">
+<p class="context">⚛️ &nbsp; Seconde g&eacute;n&eacute;rale et technologique &middot; Physique-chimie &middot; Chapitres 4 et 5</p>
+<h1>Du tableau p&eacute;riodique aux mol&eacute;cules</h1>
+<p>Rep&egrave;re les &eacute;lectrons de valence pour pr&eacute;voir la charge d&rsquo;un ion ou tracer un sch&eacute;ma de Lewis.</p>
+</div></header>
+<nav class="navigation" aria-label="Sommaire"><div class="shell">
+<a href="#ch4">Ch4 : Tableau</a><a href="#ch5">Ch5 : Stabilit&eacute; &amp; Ions</a><a href="#lewis">Lewis &amp; Mol&eacute;cules</a><a href="#methodes">M&eacute;thodes</a><a href="#check">Check-list</a>
+</div></nav>
+<main class="shell">
+<section id="ch4">
+<h2><small>Chapitre 4</small>Classification p&eacute;riodique</h2>
+<article class="card">
+<h3>Comment r&eacute;partir les &eacute;lectrons ?</h3>
+<p>Un atome neutre de num&eacute;ro atomique <b>Z</b> poss&egrave;de <b>Z &eacute;lectrons</b>. Ils occupent des couches autour du noyau. Chaque couche contient une ou plusieurs sous-couches.</p>
+<svg class="" viewBox="0 0 600 120" role="img" aria-label="Dans l&rsquo;ordre, 1s puis 2s et 2p puis 3s et 3p. Une sous-couche s contient au plus 2 &eacute;lectrons, p au plus 6.">
+<rect x="1" y="2" width="135" height="114" rx="10"/>
+<text x="68.5" y="30" class="key">n = 1</text>
+<text x="68.5" y="61" class="key">1s</text>
+<text x="68.5" y="94" class="">2 e⁻ max</text>
+<path class="" d="M141 59h22m-6 -6 6 6-6 6"/>
+<rect x="169" y="2" width="199" height="114" rx="10"/>
+<text x="268.5" y="30" class="key">n = 2</text>
+<text x="221" y="61" class="key">2s</text>
+<text x="221" y="94" class="">2 e⁻ max</text>
+<text x="316" y="61" class="key">2p</text>
+<text x="316" y="94" class="">6 e⁻ max</text>
+<path class="" d="M373 59h22m-6 -6 6 6-6 6"/>
+<rect x="400" y="2" width="199" height="114" rx="10"/>
+<text x="499.5" y="30" class="key">n = 3</text>
+<text x="452" y="61" class="key">3s</text>
+<text x="452" y="94" class="">2 e⁻ max</text>
+<text x="547" y="61" class="key">3p</text>
+<text x="547" y="94" class="">6 e⁻ max</text>
+</svg>
+
+<p>Pour les 18 premiers &eacute;l&eacute;ments, remplis dans cet ordre. Passe &agrave; la sous-couche suivante quand la pr&eacute;c&eacute;dente est satur&eacute;e (pleine). L&rsquo;exposant indique le nombre d&rsquo;&eacute;lectrons plac&eacute;s.</p>
+<p class="note"><b>Oxyg&egrave;ne &middot; Z = 8</b> &nbsp; 1s&sup2; <mark>2s&sup2; 2p⁴</mark><br>Apr&egrave;s 2 e⁻ dans 1s et 2 dans 2s, il reste 4 e⁻ pour 2p. La derni&egrave;re couche occup&eacute;e est la <b>couche de valence</b>. En jaune, compte 2 + 4 = <b>6 &eacute;lectrons de valence</b>.</p>
+</article>
+<article class="card" id="m1">
+<h3>M&eacute;thode 1 &middot; De la configuration au tableau</h3>
+<svg class="" viewBox="0 0 600 338" role="img" aria-label="Les quatre &eacute;tapes pour placer le silicium">
+<rect x="1" y="1" width="598" height="62" rx="10"/>
+<text x="300" y="26" class="key">1 &middot; Num&eacute;ro atomique Z</text>
+<text x="300" y="50" class="">Silicium Si &middot; Z = 14 &rarr; 14 e⁻ &agrave; placer</text>
+<path class="" d="M300 66v21m-6 -6 6 6 6 -6"/>
+<rect x="1" y="92" width="598" height="62" rx="10"/>
+<text x="300" y="117" class="key">2 &middot; Remplir dans l&rsquo;ordre</text>
+<text x="300" y="141" class="">Capacit&eacute;s : 1s&sup2; &rarr; 2s&sup2; &rarr; 2p⁶ &rarr; 3s&sup2; &rarr; 3p⁶</text>
+<path class="" d="M300 157v21m-6 -6 6 6 6 -6"/>
+<rect x="1" y="183" width="598" height="62" rx="10"/>
+<text x="300" y="208" class="key">3 &middot; Rep&eacute;rer la derni&egrave;re couche occup&eacute;e</text>
+<text x="300" y="232" class="">1s&sup2; 2s&sup2; 2p⁶ 3s&sup2; 3p&sup2; &rarr; n = 3 et 2 + 2 = 4 e⁻ de valence</text>
+<path class="" d="M300 248v21m-6 -6 6 6 6 -6"/>
+<rect x="1" y="274" width="598" height="62" rx="10"/>
+<text x="300" y="299" class="key">4 &middot; Trouver la p&eacute;riode et la famille</text>
+<text x="300" y="323" class="">3 couches &rarr; ligne 3       &bull;       4 + 10 &rarr; colonne 14</text>
+</svg>
+
+<p>Le tableau classe les &eacute;l&eacute;ments par Z croissant. Il compte 7 lignes et 18 colonnes. Voici les trois premi&egrave;res p&eacute;riodes, sans les colonnes 3 &agrave; 12.</p>
+<table class="period" aria-label="Extrait du tableau p&eacute;riodique"><thead><tr><th>Col.</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr></thead>
+<tbody>
+<tr><th>Ligne 1</th><td>H</td><td></td><td></td><td></td><td></td><td></td><td></td><td>He</td></tr>
+<tr><th>Ligne 2</th><td>Li</td><td>Be</td><td>B</td><td>C</td><td>N</td><td>O</td><td>F</td><td>Ne</td></tr>
+<tr><th>Ligne 3</th><td>Na</td><td>Mg</td><td>Al</td><td class="hit">Si</td><td>P</td><td>S</td><td>Cl</td><td>Ar</td></tr>
+
+<tr><th>e⁻<span class="wide"> de valence</span></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8*</td></tr></tbody></table>
+<p><b>Ligne (p&eacute;riode)</b> &rarr; compte les couches occup&eacute;es.<br><b>Colonne (famille)</b> &rarr; pour 1 ou 2 e⁻ de valence, garde ce nombre. De 3 &agrave; 8, ajoute 10. <b>* Exception</b> &rarr; He a 2 e⁻ et se trouve en colonne 18.</p>
+<div class="demo" hidden>
+<label> <b style="white-space:nowrap">Z = <span id="z">14</span></b><input type="range" min="1" max="18" value="14" aria-label="Num&eacute;ro atomique" id="range"></label>
+<output for="range" id="result"></output>
+<p>D&eacute;place le curseur de 10 &agrave; 11. Quelle nouvelle couche commence &agrave; se remplir ?</p></div>
+</article></section>
+<section id="ch5">
+<h2><small>Chapitre 5</small>Vers des entit&eacute;s plus stables</h2>
+<article class="card">
+<h3>Pourquoi les gaz nobles sont-ils stables ?</h3>
+<p>Les gaz nobles de la <b>colonne 18</b> ont une couche de valence satur&eacute;e. Ils forment tr&egrave;s rarement des ions ou des mol&eacute;cules.</p>
+<table><tr><th>Gaz noble</th><th>Z</th><th>Configuration</th><th>Valence</th></tr>
+<tr><td>H&eacute;lium He</td><td>2</td><td><mark>1s&sup2;</mark></td><td>2 e⁻</td></tr>
+<tr><td>N&eacute;on Ne</td><td>10</td><td>1s&sup2; <mark>2s&sup2; 2p⁶</mark></td><td>8 e⁻</td></tr>
+<tr><td>Argon Ar</td><td>18</td><td>1s&sup2; 2s&sup2; 2p⁶ <mark>3s&sup2; 3p⁶</mark></td><td>8 e⁻</td></tr></table>
+<p class="note"><b>Duet</b> &middot; 2 e⁻ sur la premi&egrave;re couche, comme He.<br><b>Octet</b> &middot; 8 e⁻ sur la couche de valence, comme Ne ou Ar.</p>
+</article>
+<article class="card" id="m2">
+<h3>M&eacute;thode 2 &middot; Comment un atome devient-il stable ?</h3>
+<svg class="" viewBox="0 0 600 353" role="img" aria-label="Deux possibilit&eacute;s pour se stabiliser : perdre ou gagner des &eacute;lectrons pour former un ion, ou en partager pour former une mol&eacute;cule.">
+<rect x="70" y="1" width="460" height="65" rx="10"/>
+<text x="300" y="27" class="key">Atome non stable</text>
+<text x="300" y="52" class="">Couche de valence non satur&eacute;e</text>
+<path class="" d="M300 66v13H148 M300 79H452"/>
+<path class="" d="M148 79v21m-6 -6 6 6 6 -6"/>
+<rect x="2" y="104" width="292" height="146" rx="10"/>
+<path class="" d="M148 254v21m-6 -6 6 6 6 -6"/>
+<rect x="2" y="280" width="292" height="70" rx="10"/>
+<text x="148" y="134" class="key">A &middot; Former un ion</text>
+<text x="148" y="162" class="">Perdre ou gagner des e⁻</text>
+<text x="148" y="186" class="">pour atteindre le duet</text>
+<text x="148" y="210" class="">ou l&rsquo;octet du gaz noble</text>
+<text x="148" y="234" class="">le plus proche.</text>
+<text x="148" y="307" class="key">Calculer la charge</text>
+<text x="148" y="334" class="">Na perd 1 e⁻ &rarr; Na⁺</text>
+<path class="" d="M452 79v21m-6 -6 6 6 6 -6"/>
+<rect x="306" y="104" width="292" height="146" rx="10"/>
+<path class="" d="M452 254v21m-6 -6 6 6 6 -6"/>
+<rect x="306" y="280" width="292" height="70" rx="10"/>
+<text x="452" y="134" class="key">B &middot; Former une mol&eacute;cule</text>
+<text x="452" y="162" class="">Partager des &eacute;lectrons</text>
+<text x="452" y="186" class="">avec d&rsquo;autres atomes</text>
+<text x="452" y="210" class="">gr&acirc;ce &agrave; des liaisons</text>
+<text x="452" y="234" class="">covalentes.</text>
+<text x="452" y="307" class="key">Relier les atomes</text>
+<text x="452" y="334" class="">Exemple : H &mdash; O &mdash; H</text>
+</svg>
+
+<p>Par exemple, le carbone a 4 e⁻ de valence. Il compl&egrave;te son octet en formant quatre liaisons.</p>
+</article>
+<article class="card">
+<h3>Calculer la charge d&rsquo;un ion monoatomique</h3>
+<p>Un seul atome perd ou gagne des &eacute;lectrons. Son noyau reste inchang&eacute;. Chaque &eacute;lectron porte une charge n&eacute;gative.</p>
+<p class="note"><b>Perte &rarr; signe +</b> &nbsp; &middot; &nbsp; <b>Gain &rarr; signe &minus;</b><br>Le nombre d&rsquo;&eacute;lectrons &eacute;chang&eacute;s donne le chiffre de la charge. On omet le chiffre 1.</p>
+<table><tr><th>Atome</th><th>&Eacute;change</th><th>e⁻ apr&egrave;s &eacute;change</th><th>Ion</th></tr>
+<tr><td>Na</td><td>perd 1 e⁻</td><td>11 &minus; 1 = 10 (Ne)</td><td>Na⁺</td></tr>
+<tr><td>Cl</td><td>gagne 1 e⁻</td><td>17 + 1 = 18 (Ar)</td><td>Cl⁻</td></tr>
+<tr><td>O</td><td>gagne 2 e⁻</td><td>8 + 2 = 10 (Ne)</td><td>O&sup2;⁻</td></tr></table>
+<p>O a 6 e⁻ de valence. Il lui en manque 2 pour l&rsquo;octet. Il les gagne, donc sa charge vaut 2&minus;. Dans la m&ecirc;me colonne, le soufre forme aussi un ion de charge 2&minus;, S&sup2;⁻.</p>
+</article></section>
+
+<section id="lewis"><h2><small>Chapitre 5</small>Lewis et mol&eacute;cules</h2>
+<article class="card"><h3>Lire une formule chimique</h3>
+<p>Une <b>mol&eacute;cule</b> est un assemblage d&rsquo;atomes li&eacute;s entre eux. La formule brute donne leurs symboles et leur nombre.</p>
+<p class="note"><b>CH₄ &middot; M&eacute;thane</b> &nbsp; C sans indice &rarr; 1 atome de carbone. H₄ &rarr; 4 atomes d&rsquo;hydrog&egrave;ne.</p>
+<p>Une <b>liaison covalente</b> est le partage de deux &eacute;lectrons de valence entre deux atomes. Chacun apporte un &eacute;lectron. Les deux &eacute;lectrons comptent pour chacun des deux atomes.</p>
+<p>Les &eacute;lectrons de valence qui ne participent pas aux liaisons se regroupent par paires. Chaque paire forme un <b>doublet non liant</b>.</p></article>
+<article class="card"><h3>Les cinq atomes &agrave; conna&icirc;tre</h3>
+<p>Dans ces mod&egrave;les, un trait noir part vers un autre atome. Un trait vert le long du symbole repr&eacute;sente un doublet non liant.</p>
+<table><tr><th>Atome</th><th><span class="wide">&Eacute;lectrons de valence</span><span class="mini">e⁻ de<br>valence</span></th><th>Liaisons<span class="wide"> covalentes</span></th><th>Doublets<br>non liants</th><th>Lewis</th></tr>
+<tr><th><span class="wide">Hydrog&egrave;ne </span>H</th><td><mark>1</mark></td><td>1</td><td>0</td><td><svg class="atom" viewBox="0 0 76 68" role="img" aria-label="Hydrog&egrave;ne">
+<text x="38" y="41" class="">H</text>
+<path class="bond" d="M38 34m14 0h16"/>
+</svg>
+</td></tr>
+<tr><th><span class="wide">Oxyg&egrave;ne </span>O</th><td><mark>6</mark></td><td>2</td><td>2</td><td><svg class="atom" viewBox="0 0 76 68" role="img" aria-label="Oxyg&egrave;ne">
+<text x="38" y="41" class="">O</text>
+<path class="pair" d="M38 34m-9 -17h18"/>
+<path class="pair" d="M38 34m-9 17h18"/>
+<path class="bond" d="M38 34m-14 0h-16"/>
+<path class="bond" d="M38 34m14 0h16"/>
+</svg>
+</td></tr>
+<tr><th><span class="wide">Azote </span>N</th><td><mark>5</mark></td><td>3</td><td>1</td><td><svg class="atom" viewBox="0 0 76 68" role="img" aria-label="Azote">
+<text x="38" y="41" class="">N</text>
+<path class="pair" d="M38 34m-9 -17h18"/>
+<path class="bond" d="M38 34m-14 0h-16"/>
+<path class="bond" d="M38 34m14 0h16"/>
+<path class="bond" d="M38 34m0 13v16"/>
+</svg>
+</td></tr>
+<tr><th><span class="wide">Carbone </span>C</th><td><mark>4</mark></td><td>4</td><td>0</td><td><svg class="atom" viewBox="0 0 76 68" role="img" aria-label="Carbone">
+<text x="38" y="41" class="">C</text>
+<path class="bond" d="M38 34m-14 0h-16"/>
+<path class="bond" d="M38 34m14 0h16"/>
+<path class="bond" d="M38 34m0 -13v-16"/>
+<path class="bond" d="M38 34m0 13v16"/>
+</svg>
+</td></tr>
+<tr><th><span class="wide">Chlore </span>Cl</th><td><mark>7</mark></td><td>1</td><td>3</td><td><svg class="atom" viewBox="0 0 76 68" role="img" aria-label="Chlore">
+<text x="38" y="41" class="">Cl</text>
+<path class="pair" d="M38 34m-9 -17h18"/>
+<path class="pair" d="M38 34m-9 17h18"/>
+<path class="pair" d="M38 34m-18 -9v18"/>
+<path class="bond" d="M38 34m14 0h16"/>
+</svg>
+</td></tr>
+
+</table></article>
+<article class="card"><h3>Retrouver les nombres sans apprendre le tableau par c&oelig;ur</h3>
+<p><b>1 &middot; Liaisons</b> = &eacute;lectrons manquants pour atteindre 2 (H) ou 8 (O, N, C, Cl).</p>
+<p><b>2 &middot; Doublets non liants</b> = (&eacute;lectrons de valence &minus; nombre de liaisons) &divide; 2.</p>
+<p class="note"><b>Exemple avec l&rsquo;azote N</b><br>5 e⁻ de valence &rarr; 8 &minus; 5 = <b>3 liaisons</b>.<br>Il reste 5 &minus; 3 = 2 e⁻ &rarr; 2 &divide; 2 = <b>1 doublet non liant</b>.</p>
+</article></section>
+<section id="methodes"><h2>M&eacute;thodes</h2>
+<div class="links"><a href="#m1">1 &middot; Placer un &eacute;l&eacute;ment</a><a href="#m2">2 &middot; Stabiliser un atome</a><a href="#m3">3 &middot; Tracer Lewis</a></div>
+<article class="card" id="m3"><h3>M&eacute;thode 3 &middot; Tracer et v&eacute;rifier un sch&eacute;ma de Lewis</h3>
+<p>Le sch&eacute;ma montre les symboles de tous les atomes, les liaisons entre eux et tous les doublets non liants. Suis l&rsquo;exemple de l&rsquo;eau.</p>
+<svg class="" viewBox="0 0 600 338" role="img" aria-label="Construction du sch&eacute;ma de Lewis de l&rsquo;eau">
+<rect x="1" y="1" width="598" height="62" rx="10"/>
+<text x="300" y="26" class="key">1 &middot; Lire la formule brute</text>
+<text x="300" y="50" class="">H₂O &rarr; deux H et un O</text>
+<path class="" d="M300 66v21m-6 -6 6 6 6 -6"/>
+<rect x="1" y="92" width="598" height="62" rx="10"/>
+<text x="300" y="117" class="key">2 &middot; Compter les liaisons et les doublets non liants</text>
+<text x="300" y="141" class="">H : 1 liaison, 0 doublet &bull; O : 2 liaisons, 2 doublets</text>
+<path class="" d="M300 157v21m-6 -6 6 6 6 -6"/>
+<rect x="1" y="183" width="598" height="62" rx="10"/>
+<text x="300" y="208" class="key">3 &middot; Relier puis ajouter les doublets non liants</text>
+<text x="300" y="232" class="">H &mdash; O &mdash; H &rarr; placer les deux doublets sur O</text>
+<path class="" d="M300 248v21m-6 -6 6 6 6 -6"/>
+<rect x="1" y="274" width="598" height="62" rx="10"/>
+<text x="300" y="299" class="key">4 &middot; V&eacute;rifier chaque atome</text>
+<text x="300" y="323" class="">Chaque H : 1 &times; 2 = 2 e⁻ &bull; O : (2 + 2) &times; 2 = 8 e⁻</text>
+</svg>
+
+<p><b>Entre deux atomes</b>, un trait indique une liaison simple, deux traits une double, trois traits une triple.</p>
+<p class="note">Pour chaque atome, compte les traits de liaison qui le touchent et ses doublets non liants. Multiplie le total par 2. V&eacute;rifie le <b>duet pour H</b> et l&rsquo;<b>octet pour C, N, O et Cl</b>.</p>
+</article><article class="card"><h3>Trois sch&eacute;mas &agrave; comparer</h3><div class="examples">
+<figure><b>H₂O &middot; Eau</b><svg class="" viewBox="0 0 200 105" role="img" aria-label="Deux liaisons simples et deux doublets non liants sur O">
+<text x="29" y="57" class="">H</text>
+<text x="100" y="57" class="">O</text>
+<path class="pair" d="M100 50m-9 -17h18"/>
+<path class="pair" d="M100 50m-9 17h18"/>
+<text x="171" y="57" class="">H</text>
+<path class="bond" d="M42 50H86 M114 50H158"/>
+</svg>
+<figcaption>O &rarr; 2 liaisons et 2 doublets, soit 8 e⁻. Chaque H a 2 e⁻.</figcaption></figure>
+<figure><b>CO₂ &middot; Dioxyde de carbone</b><svg class="" viewBox="0 0 200 105" role="img" aria-label="Deux liaisons doubles et deux doublets non liants par O">
+<text x="29" y="57" class="">O</text>
+<path class="pair" d="M29 50m-9 -17h18"/>
+<path class="pair" d="M29 50m-9 17h18"/>
+<text x="100" y="57" class="">C</text>
+<text x="171" y="57" class="">O</text>
+<path class="pair" d="M171 50m-9 -17h18"/>
+<path class="pair" d="M171 50m-9 17h18"/>
+<path class="bond" d="M42 46H86 M42 54H86 M114 46H158 M114 54H158"/>
+</svg>
+<figcaption>C &rarr; 4 traits, soit 8 e⁻. Chaque O a 2 traits de liaison et 2 doublets, soit 8 e⁻.</figcaption></figure>
+<figure><b>NH₃ &middot; Ammoniac</b><svg class="" viewBox="0 0 200 105" role="img" aria-label="Trois liaisons simples et un doublet non liant sur N">
+<text x="29" y="39" class="">H</text>
+<text x="100" y="39" class="">N</text>
+<path class="pair" d="M100 32m-9 -17h18"/>
+<text x="171" y="39" class="">H</text>
+<text x="100" y="94" class="">H</text>
+<path class="bond" d="M42 32H86 M114 32H158 M100 46V73"/>
+</svg>
+<figcaption>N &rarr; 3 liaisons et 1 doublet, soit 8 e⁻. Chaque H a 2 e⁻.</figcaption></figure>
+</div><p>Dans le diazote N₂, chaque N compte trois traits de liaison et un doublet non liant. Il est donc entour&eacute; de 8 e⁻.</p><svg class="" viewBox="0 0 600 68" role="img" aria-label="Diazote, liaison triple et un doublet non liant par azote">
+<text x="252" y="41" class="">N</text>
+<path class="pair" d="M252 34m-18 -9v18"/>
+<text x="348" y="41" class="">N</text>
+<path class="pair" d="M348 34m18 -9v18"/>
+<path class="bond" d="M267 28H333 M267 34H333 M267 40H333"/>
+</svg>
+</article></section>
+<section id="essai"><h2>&Agrave; toi de jouer</h2><div class="quiz">
+<article class="card"><h3>1 &middot; R&eacute;partir</h3><p>Pour C (Z = 6), &eacute;cris la configuration &eacute;lectronique. V&eacute;rifie la somme des exposants.</p><textarea aria-label="R&eacute;ponse 1" rows="2"></textarea><details class="correction"><summary>Voir le corrig&eacute; 1</summary><p>1s&sup2; 2s&sup2; 2p&sup2;. On a bien 2 + 2 + 2 = 6.</p></details></article>
+<article class="card"><h3>2 &middot; Placer</h3><p>Cl (Z = 17) finit par 3s&sup2; 3p⁵. Quelle est sa p&eacute;riode ? Sa colonne ? Justifie.</p><textarea aria-label="R&eacute;ponse 2" rows="2"></textarea><details class="correction"><summary>Voir le corrig&eacute; 2</summary><p>n = 3 &rarr; p&eacute;riode 3. Il a 2 + 5 = 7 e⁻ de valence &rarr; colonne 17.</p></details></article>
+<article class="card"><h3>3 &middot; Reconna&icirc;tre</h3><p>Un atome a pour configuration 1s&sup2;. Qui est-il ? Pourquoi est-il stable ?</p><textarea aria-label="R&eacute;ponse 3" rows="2"></textarea><details class="correction"><summary>Voir le corrig&eacute; 3</summary><p>He a une premi&egrave;re couche satur&eacute;e avec 2 e⁻. Il respecte le duet.</p></details></article>
+<article class="card"><h3>4 &middot; Former un ion</h3><p>Mg poss&egrave;de 12 e⁻. Quel gaz noble est le plus proche ? D&eacute;duis l&rsquo;ion form&eacute;.</p><textarea aria-label="R&eacute;ponse 4" rows="2"></textarea><details class="correction"><summary>Voir le corrig&eacute; 4</summary><p>Mg perd 2 e⁻ pour avoir 10 e⁻ comme Ne. L&rsquo;ion est Mg&sup2;⁺.</p></details></article>
+<article class="card"><h3>5 &middot; Compter</h3><p>Cl a 7 e⁻ de valence. Combien de liaisons et de doublets non liants pr&eacute;voit-on ?</p><textarea aria-label="R&eacute;ponse 5" rows="2"></textarea><details class="correction"><summary>Voir le corrig&eacute; 5</summary><p>8 &minus; 7 = 1 liaison. (7 &minus; 1) &divide; 2 = 3 doublets non liants.</p></details></article>
+<article class="card"><h3>6 &middot; V&eacute;rifier</h3><p>Dans O₂, on propose O&mdash;O avec deux doublets non liants par O. Corrige et explique.</p><textarea aria-label="R&eacute;ponse 6" rows="2"></textarea><details class="correction"><summary>Voir le corrig&eacute; 6</summary><p>Chaque O ne compte que 6 e⁻. Il faut une liaison double. Chaque O compte alors (2 + 2) &times; 2 = 8 e⁻.<svg class="methane" viewBox="0 0 200 60" role="img" aria-label="O double liaison O avec deux doublets non liants chacun">
+<text x="62" y="37" class="">O</text>
+<path class="pair" d="M62 30m-9 -17h18"/>
+<path class="pair" d="M62 30m-9 17h18"/>
+<text x="138" y="37" class="">O</text>
+<path class="pair" d="M138 30m-9 -17h18"/>
+<path class="pair" d="M138 30m-9 17h18"/>
+<path class="bond" d="M76 26H124 M76 34H124"/>
+</svg>
+</p></details></article>
+
+</div><article class="card" style="margin-top:12px"><h3>7 &middot; D&eacute;fi sur papier</h3>
+<p>Trace le sch&eacute;ma de Lewis du m&eacute;thane CH₄. Explique comment tu v&eacute;rifies la stabilit&eacute; de chaque atome.</p>
+<textarea rows="2" aria-label="Justification du d&eacute;fi"></textarea>
+<details class="correction"><summary>Voir le corrig&eacute; 7</summary>
+<svg class="methane" viewBox="0 0 200 132" role="img" aria-label="Carbone au centre avec quatre liaisons simples vers quatre H">
+<text x="100" y="73" class="">C</text>
+<text x="43" y="73" class="">H</text>
+<text x="157" y="73" class="">H</text>
+<text x="100" y="21" class="">H</text>
+<text x="100" y="125" class="">H</text>
+<path class="bond" d="M56 66H87 M113 66H144 M100 27V53 M100 79V105"/>
+</svg>
+
+<p>C forme 4 liaisons simples, sans doublet non liant. Il compte 4 &times; 2 = 8 e⁻. Chaque H compte 2 e⁻ gr&acirc;ce &agrave; sa liaison.</p></details></article>
+</section>
+<section id="check"><h2>Check-list de r&eacute;vision <span id="score" aria-live="polite"></span></h2>
+<p>Coche chaque comp&eacute;tence que tu peux expliquer sans regarder le cours.</p>
+<p id="save-status" class="context" role="status"></p>
+<article class="card"><h3>Je connais&hellip;</h3>
+<label><input type="checkbox">&eacute;tablir la configuration &eacute;lectronique d&rsquo;un atome</label>
+<label><input type="checkbox">la raison qui explique la grande stabilit&eacute; chimique des gaz nobles</label>
+<label><input type="checkbox">la r&egrave;gle de l&rsquo;octet (et celle du duet)</label>
+<label><input type="checkbox">la d&eacute;finition d&rsquo;une mol&eacute;cule et la signification de sa formule chimique</label>
+<label><input type="checkbox">la d&eacute;finition de la liaison covalente</label>
+<label><input type="checkbox">le nombre de liaisons et de doublets non liants que peuvent former les atomes les plus courants (H, O, N, C et Cl)</label>
+</article>
+<article class="card"><h3>Je sais&hellip;</h3>
+<label><input type="checkbox">expliquer le lien entre configuration &eacute;lectronique d&rsquo;un &eacute;l&eacute;ment et sa place (ligne/colonne) dans la classification p&eacute;riodique</label>
+<label><input type="checkbox">expliquer la formation des ions (en ob&eacute;issant &agrave; la r&egrave;gle de l&rsquo;octet/duet) et d&eacute;terminer leur charge</label>
+<label><input type="checkbox">expliquer combien de liaisons covalentes va former un atome</label>
+<label><input type="checkbox">expliquer combien de doublets non liants poss&egrave;de un atome</label>
+<label><input type="checkbox">&eacute;tablir le sch&eacute;ma de Lewis d&rsquo;une mol&eacute;cule</label>
+<label><input type="checkbox">v&eacute;rifier la stabilit&eacute; des atomes d&rsquo;une mol&eacute;cule &agrave; partir du sch&eacute;ma de Lewis</label>
+</article>
+
+<article class="card"><h3>Continuer avec ChatGPT</h3>
+<blockquote>Je suis &eacute;l&egrave;ve en seconde g&eacute;n&eacute;rale et technologique en France. Respecte strictement le programme fran&ccedil;ais de physique-chimie de seconde. Si je joins une photo de mon cours, privil&eacute;gie les m&eacute;thodes et le vocabulaire de mon professeur.<br><br>Je joins mon &eacute;nonc&eacute; et mon sch&eacute;ma de Lewis. Aide-moi &agrave; v&eacute;rifier le duet ou l&rsquo;octet, un atome &agrave; la fois. Puis propose une mol&eacute;cule similaire et demande-moi de justifier mes choix.<br><br>Explique simplement, &eacute;tape par &eacute;tape. Si je bloque, v&eacute;rifie avec moi les notions de troisi&egrave;me dont j&rsquo;ai besoin. Donne-moi un seul indice &agrave; la fois et attends ma r&eacute;ponse avant de continuer.</blockquote>
+<div class="prompts"><p>Choisis un autre exercice et copie le texte dans un nouveau chat.</p>
+<details><summary>Retrouver ma premi&egrave;re erreur de configuration</summary><blockquote>Je suis &eacute;l&egrave;ve en seconde g&eacute;n&eacute;rale et technologique en France. Respecte strictement le programme fran&ccedil;ais de physique-chimie de seconde. Si je joins une photo de mon cours, privil&eacute;gie les m&eacute;thodes et le vocabulaire de mon professeur.<br><br>Voici ma configuration &eacute;lectronique pour le silicium (Z = 14). Demande-moi de v&eacute;rifier la somme des exposants, puis l&rsquo;ordre de remplissage. Propose ensuite un autre atome de Z inf&eacute;rieur &agrave; 19.<br><br>Explique simplement, &eacute;tape par &eacute;tape. Si je bloque, v&eacute;rifie avec moi les notions de troisi&egrave;me dont j&rsquo;ai besoin. Donne-moi un seul indice &agrave; la fois et attends ma r&eacute;ponse avant de continuer.</blockquote></details>
+<details><summary>Jouer &agrave; l&rsquo;atome myst&egrave;re</summary><blockquote>Je suis &eacute;l&egrave;ve en seconde g&eacute;n&eacute;rale et technologique en France. Respecte strictement le programme fran&ccedil;ais de physique-chimie de seconde. Si je joins une photo de mon cours, privil&eacute;gie les m&eacute;thodes et le vocabulaire de mon professeur.<br><br>Choisis en secret un des 18 premiers &eacute;l&eacute;ments du tableau p&eacute;riodique. Donne-moi sa p&eacute;riode et sa colonne. Laisse-moi retrouver son nombre d&rsquo;&eacute;lectrons de valence, sa configuration et son symbole. Demande-moi de justifier chaque &eacute;tape avant de r&eacute;v&eacute;ler la r&eacute;ponse.<br><br>Explique simplement, &eacute;tape par &eacute;tape. Si je bloque, v&eacute;rifie avec moi les notions de troisi&egrave;me dont j&rsquo;ai besoin. Donne-moi un seul indice &agrave; la fois et attends ma r&eacute;ponse avant de continuer.</blockquote></details>
+<details><summary>Comprendre le signe de la charge</summary><blockquote>Je suis &eacute;l&egrave;ve en seconde g&eacute;n&eacute;rale et technologique en France. Respecte strictement le programme fran&ccedil;ais de physique-chimie de seconde. Si je joins une photo de mon cours, privil&eacute;gie les m&eacute;thodes et le vocabulaire de mon professeur.<br><br>Je confonds le signe de la charge et le sens de l&rsquo;&eacute;change d&rsquo;&eacute;lectrons. Fais-moi comparer Na (Z = 11) et Cl (Z = 17). Pour chaque atome, demande-moi quel gaz noble est le plus proche, puis combien d&rsquo;&eacute;lectrons il gagne ou perd. Laisse-moi &eacute;crire les deux ions.<br><br>Explique simplement, &eacute;tape par &eacute;tape. Si je bloque, v&eacute;rifie avec moi les notions de troisi&egrave;me dont j&rsquo;ai besoin. Donne-moi un seul indice &agrave; la fois et attends ma r&eacute;ponse avant de continuer.</blockquote></details>
+<details><summary>Distinguer liaisons et doublets non liants</summary><blockquote>Je suis &eacute;l&egrave;ve en seconde g&eacute;n&eacute;rale et technologique en France. Respecte strictement le programme fran&ccedil;ais de physique-chimie de seconde. Si je joins une photo de mon cours, privil&eacute;gie les m&eacute;thodes et le vocabulaire de mon professeur.<br><br>Aide-moi &agrave; retrouver le nombre de liaisons et de doublets non liants pour H, O, N, C et Cl. Commence par O. Demande-moi combien d&rsquo;&eacute;lectrons lui manquent pour l&rsquo;octet, puis combien lui restent &agrave; regrouper par paires. Laisse-moi essayer seule pour les autres atomes.<br><br>Explique simplement, &eacute;tape par &eacute;tape. Si je bloque, v&eacute;rifie avec moi les notions de troisi&egrave;me dont j&rsquo;ai besoin. Donne-moi un seul indice &agrave; la fois et attends ma r&eacute;ponse avant de continuer.</blockquote></details>
+<details><summary>Simuler un contr&ocirc;le de cinq questions</summary><blockquote>Je suis &eacute;l&egrave;ve en seconde g&eacute;n&eacute;rale et technologique en France. Respecte strictement le programme fran&ccedil;ais de physique-chimie de seconde. Si je joins une photo de mon cours, privil&eacute;gie les m&eacute;thodes et le vocabulaire de mon professeur.<br><br>Pose-moi cinq questions courtes, une &agrave; la fois, sur la configuration &eacute;lectronique, la place dans le tableau p&eacute;riodique, les gaz nobles, les ions et les sch&eacute;mas de Lewis. Limite-toi aux 18 premiers &eacute;l&eacute;ments. Attends mes cinq r&eacute;ponses avant de corriger.<br><br>Si je fais des erreurs, commence par la premi&egrave;re lors de la correction. Explique simplement, &eacute;tape par &eacute;tape. Si je bloque, v&eacute;rifie avec moi les notions de troisi&egrave;me dont j&rsquo;ai besoin. Donne-moi un seul indice &agrave; la fois et attends ma r&eacute;ponse avant de continuer. Laisse-moi r&eacute;essayer avant de donner la solution.</blockquote></details>
+</div>
+<p>Compare ensuite ta r&eacute;ponse aux exemples corrig&eacute;s du cahier.</p></article>
+</section></main>
+
+<script>
+const range = document.querySelector('#range');
+const cells = [...document.querySelectorAll('.period tbody tr:not(:last-child) td')].filter(cell => cell.textContent);
+function place() {
+    const z = Number(range.value);
+    const n = z <= 2 ? 1 : z <= 10 ? 2 : 3;
+    const valence = z - [0,0,2,10][n];
+    const column = z === 2 ? 18 : valence > 2 ? valence + 10 : valence;
+    let left = z, inner = [], outer = [];
+    for (const sub of ['1s','2s','2p','3s','3p']) {
+        const count = Math.min(left, sub.endsWith('s') ? 2 : 6);
+        (Number(sub[0]) === n ? outer : inner).push(sub + '⁰¹²³⁴⁵⁶'[count]);
+        left -= count;
+        if (!left) break;
+    }
+    cells.forEach((cell,i) => cell.classList.toggle('hit', i === z-1));
+    document.querySelector('#z').textContent = z;
+    document.querySelector('#result').innerHTML = '<b>' + cells[z-1].textContent + '</b> · ' +
+        inner.join(' ') + ' <mark>' + outer.join(' ') + '</mark> · ' + valence +
+        ' e⁻ de valence<br>Ligne ' + n + ' · Colonne ' + column;
+}
+range.addEventListener('input', place);
+document.querySelector('.demo').hidden = false;
+place();
+const checks = [...document.querySelectorAll('#check input')];
+function score() {
+    document.querySelector('#score').textContent = ' · ' + checks.filter(c => c.checked).length + ' / ' + checks.length;
+}
+const key = 'scolarite:2nde:physique:ch4-ch5:competences:v1';
+const saveStatus = document.querySelector('#save-status');
+function saveChecks() {
+    score();
+    try {
+        localStorage.setItem(key, JSON.stringify(checks.map(c => c.checked)));
+        saveStatus.textContent = 'Cases enregistrées dans ce navigateur.';
+    } catch {
+        saveStatus.textContent = 'Sauvegarde indisponible. Les cases restent utilisables dans cet onglet.';
+    }
+}
+function restoreChecks() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved) && saved.length === checks.length) {
+            checks.forEach((c,i) => c.checked = saved[i] === true);
+            saveStatus.textContent = 'Cases restaurées dans ce navigateur.';
+        }
+    } catch {
+        saveStatus.textContent = 'Impossible de relire la progression dans ce navigateur.';
+    }
+    score();
+}
+checks.forEach(c => c.addEventListener('change',saveChecks));
+window.addEventListener('pageshow', restoreChecks);
+
+document.querySelectorAll('#check blockquote').forEach(quote => {
+    const row = document.createElement('div');
+    row.className = 'copy-row';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copier le prompt';
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    row.append(button, status);
+    quote.after(row);
+
+    let timer;
+    button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        status.textContent = '';
+        try {
+            await navigator.clipboard.writeText(quote.innerText.trim());
+        } catch {
+            // Les fichiers locaux peuvent avoir un accès limité au presse-papiers.
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(quote);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            let copied = false;
+            try { copied = document.execCommand('copy'); } catch {}
+            if (!copied) {
+                status.textContent = 'Fais un appui long sur le texte, puis choisis « Copier ».';
+                return;
+            }
+            selection.removeAllRanges();
+        }
+        status.textContent = 'Prompt copié !';
+        timer = setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+});
+</script>
+</body>
+</html>

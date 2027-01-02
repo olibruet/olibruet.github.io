@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La socialisation diff&eacute;renci&eacute;e &middot; SES, seconde</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --ink: #20232a;
+            --muted: #424a55;
+            --line: #c9cdd4;
+            --paper: #fff;
+            --background: #f4f5f7;
+            --gender: #633581;
+            --gender-bg: #f7f1fa;
+            --social: #125c55;
+            --social-bg: #edf7f4;
+        }
+
+        html { scroll-padding-top: 85px; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--background);
+            font: 18px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        h1, h2, h3, p, figure, dl, dd, blockquote { margin: 0; }
+        h1, h2, h3 { line-height: 1.17; }
+        h1 { font-size: clamp(1.9rem, 5vw, 2.85rem); }
+        h2 { font-size: 1.65rem; }
+        h3 { font-size: 1.23rem; }
+        ul, ol { margin: 0; padding-inline-start: 1.35em; }
+        li + li { margin-top: .22em; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+        .hero { border-bottom: 1px solid var(--line); background: #e9ebef; }
+        .shell { max-width: 900px; margin-inline: auto; padding-inline: clamp(12px, 3vw, 24px); }
+        .hero .shell { padding-block: 26px; }
+        .hero h1 { margin-block: 8px; }
+        .hero-icon { filter: grayscale(1); margin-inline-end: .3em; }
+        .context, .reference { color: var(--muted); font-size: .89rem; }
+
+        .navigation {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+        .navigation .shell {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            padding-block: 8px;
+        }
+        .navigation a {
+            display: grid;
+            align-items: center;
+            min-height: 46px;
+            padding: 5px 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            background: var(--background);
+            font-weight: 650;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+        }
+        .navigation a[href="#genre"] { color: var(--gender); background: var(--gender-bg); }
+        .navigation a[href="#milieu"] { color: var(--social); background: var(--social-bg); }
+        .navigation a:hover { text-decoration: underline; }
+
+        main.shell { padding-block: 20px 34px; }
+        main > section + section { margin-top: 30px; }
+        section > h2 { margin-bottom: 12px; }
+        .card {
+            padding: clamp(12px, 2.4vw, 20px);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--paper);
+        }
+        .card + .card { margin-top: 12px; }
+        .card > * + * { margin-top: 10px; }
+        .intro-grid, .resources { display: grid; gap: 12px; }
+        .intro-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+        .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+        .resources > .card { margin-top: 0; }
+        .glossary > div + div { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+        .glossary dt { font-weight: 750; }
+        .glossary dd { margin-top: 2px; }
+
+        svg { display: block; width: 100%; height: auto; }
+        .svg-defs { position: absolute; width: 0; height: 0; }
+        .overview { max-width: 418px; margin-inline: auto; }
+        .diagram-box { fill: var(--background); stroke: var(--line); stroke-width: 1.2; }
+        .diagram-text { fill: var(--ink); text-anchor: middle; font-size: 20px; }
+        .diagram-heading { font-size: 19px; font-weight: 750; }
+        .overview .diagram-heading { font-size: 20px; }
+        .connector { color: var(--muted); }
+        .gender { --accent: var(--gender); --tint: var(--gender-bg); }
+        .social { --accent: var(--social); --tint: var(--social-bg); }
+        .gender > h2, .social > h2 { color: var(--accent); }
+        .chain {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 21px minmax(0, 1fr) 21px minmax(0, 1fr);
+            gap: 4px;
+            align-items: center;
+        }
+        .chain .diagram-box { fill: var(--tint); stroke: var(--accent); }
+        .chain .diagram-heading { fill: var(--accent); }
+        .chain .connector { color: var(--accent); }
+        .gender-text { fill: var(--gender); }
+        .social-text { fill: var(--social); }
+        .reference { display: inline-block; font-weight: 500; white-space: nowrap; }
+        .example { border-inline-start: 3px solid var(--accent, var(--line)); padding-inline-start: .7em; }
+        figcaption { margin-top: 8px; }
+        caption { padding-bottom: 10px; text-align: left; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 12px; text-align: left; vertical-align: top; }
+        thead { background: var(--background); }
+        tbody tr { border-top: 1px solid var(--line); }
+        tbody th { width: 23%; }
+        tbody td:last-child { width: 34%; }
+
+        .response-lines { margin-block: 8px 12px; }
+        .response-lines span { display: block; height: 1.6em; border-bottom: 1px solid var(--line); }
+        .correction { border: 1px solid var(--line); border-radius: 8px; padding-inline: 12px; }
+        .correction summary { min-height: 46px; padding-block: 10px; font-weight: 650; cursor: pointer; }
+        .correction[open] { padding-bottom: 12px; }
+        .prompt { padding: 12px; background: var(--background); border-inline-start: 3px solid var(--line); }
+        footer { margin-top: 16px; }
+
+        @media screen and (min-width: 711px) and (max-width: 780px) {
+            .gender > .card, .social > .card { padding-inline: 14px; }
+            .chain { grid-template-columns: minmax(0, 1fr) 17px minmax(0, 1fr) 17px minmax(0, 1fr); gap: 3px; }
+        }
+
+        @media screen and (max-width: 710px) {
+            .intro-grid, .resources { grid-template-columns: minmax(0, 1fr); }
+            .chain { grid-template-columns: minmax(0, 280px); justify-content: center; gap: 5px; }
+            .chain .connector { width: 22px; justify-self: center; transform: rotate(90deg); }
+            .chain > .step { max-height: 149px; }
+        }
+
+        @media screen and (max-width: 540px) {
+            html { scroll-padding-top: 126px; }
+            .navigation .shell { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            table, tbody, tr, tbody th, tbody td { display: block; }
+            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            tbody th, tbody td, tbody td:last-child { width: auto; padding: 3px 0; }
+            tbody tr { padding-block: 8px; }
+        }
+
+        @page { size: A4; margin: 12mm; }
+        @media print {
+            html { scroll-padding: 0; }
+            body { color: #000; background: #fff; font-size: 11pt; line-height: 1.35; }
+            .shell, main.shell { max-width: none; padding: 0; }
+            .hero, .hero .shell { background: #fff; padding: 0 0 8px; }
+            .hero-icon, .navigation, .correction { display: none; }
+            h1 { font-size: 24pt; }
+            h2 { font-size: 17pt; }
+            h3 { font-size: 13pt; }
+            main > section, main > section + section { margin-top: 14px; }
+            #notions, #genre, #milieu, #essai { break-before: page; }
+            .card { padding: 10px; }
+            .card, tr { break-inside: avoid; }
+            .card > * + *, .card + .card { margin-top: 7px; }
+            .intro-grid, .resources { display: flex; align-items: flex-start; }
+            .intro-grid > *, .resources > * { flex: 1; min-width: 0; }
+            #intro { font-size: 10.5pt; line-height: 1.3; }
+            .overview { max-width: 285px; }
+            .chain { grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr); }
+            .chain .connector { width: 100%; transform: none; }
+            .chain > .step { max-height: none; }
+            th, td { padding: 7px 8px; }
+            .reference, .context { font-size: 10pt; }
+            .diagram-box { fill: #fff; }
+        }
+    </style>
+</head>
+<body>
+    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+            <path id="arrow" d="M2 12h19m-6-6 6 6-6 6" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </defs>
+    </svg>
+
+    <header class="hero">
+        <div class="shell">
+            <p class="context"><span class="hero-icon" aria-hidden="true">&#x1F4D6;</span> Seconde g&eacute;n&eacute;rale et technologique &middot; Sciences &eacute;conomiques et sociales &middot; Chapitre&nbsp;3</p>
+            <h1>La socialisation diff&eacute;renci&eacute;e</h1>
+            <p>Pourquoi la socialisation ne construit-elle pas des individus identiques&nbsp;?</p>
+        </div>
+    </header>
+
+    <nav class="navigation" aria-label="Sommaire">
+        <div class="shell">
+            <a href="#intro">Intro</a>
+            <a href="#notions">Notions</a>
+            <a href="#genre">I. Genre</a>
+            <a href="#milieu">II. Milieu social</a>
+        </div>
+    </nav>
+
+    <main class="shell">
+        <section id="intro" aria-labelledby="titre-intro">
+            <h2 id="titre-intro">Introduction</h2>
+            <div class="intro-grid">
+                <figure class="card">
+                    <svg class="overview" viewBox="0 0 400 488" role="img" aria-labelledby="vue-titre vue-desc">
+                        <title id="vue-titre">Des instances de socialisation &agrave; la naturalisation</title>
+                        <desc id="vue-desc">La famille, l&rsquo;&eacute;cole, les pairs et les m&eacute;dias transmettent des mani&egrave;res d&rsquo;agir, de penser et des go&ucirc;ts diff&eacute;rents selon le genre et le milieu social. Ces apprentissages installent des dispositions durables qui peuvent produire des in&eacute;galit&eacute;s dans les &eacute;tudes, les m&eacute;tiers et la sant&eacute;. La naturalisation consiste &agrave; attribuer &agrave; la nature ce qui a &eacute;t&eacute; appris. Ces diff&eacute;rences peuvent aussi sembler relever de simples go&ucirc;ts personnels.</desc>
+                        <g class="diagram-box">
+                            <rect x="1" y="1" width="398" height="72" rx="9"/>
+                            <rect x="1" y="103" width="398" height="72" rx="9"/>
+                            <rect x="1" y="205" width="398" height="72" rx="9"/>
+                            <rect x="1" y="307" width="398" height="72" rx="9"/>
+                            <rect x="1" y="409" width="398" height="78" rx="9"/>
+                        </g>
+                        <g class="connector">
+                            <use href="#arrow" transform="translate(212 76) rotate(90)"/>
+                            <use href="#arrow" transform="translate(212 178) rotate(90)"/>
+                            <use href="#arrow" transform="translate(212 280) rotate(90)"/>
+                            <use href="#arrow" transform="translate(212 382) rotate(90)"/>
+                        </g>
+                        <g class="diagram-text">
+                            <text class="diagram-heading" x="200" y="31">Instances de socialisation</text>
+                            <text x="200" y="55">Famille, &eacute;cole, pairs, m&eacute;dias</text>
+                            <text class="diagram-heading" x="200" y="133">Socialisation diff&eacute;renci&eacute;e</text>
+                            <text x="200" y="157"><tspan class="gender-text">Genre</tspan> et <tspan class="social-text">milieu social</tspan></text>
+                            <text class="diagram-heading" x="200" y="235">Dispositions durables</text>
+                            <text x="200" y="259">Mani&egrave;res d&rsquo;agir et de penser</text>
+                            <text class="diagram-heading" x="200" y="337">In&eacute;galit&eacute;s</text>
+                            <text x="200" y="361">&Eacute;tudes, m&eacute;tiers, sant&eacute;</text>
+                            <text class="diagram-heading" x="200" y="433">Naturalisation</text>
+                            <text x="200" y="456">On croit que c&rsquo;est biologique</text>
+                            <text x="200" y="478">ou que c&rsquo;est une affaire de go&ucirc;t.</text>
+                        </g>
+                    </svg>
+                    <figcaption class="context">Lis de haut en bas. Rep&egrave;re ce qui est appris dans l&rsquo;enfance et les in&eacute;galit&eacute;s qui peuvent en d&eacute;couler. <span class="reference">Doc.&nbsp;1 et 9, synth&egrave;se</span></figcaption>
+                </figure>
+
+                <div>
+                    <article class="card">
+                        <h3>Le point de d&eacute;part</h3>
+                        <p>La socialisation transmet des <strong>normes et des valeurs communes</strong>, comme dire bonjour ou respecter la loi.</p>
+                        <p>Comme le montre Muriel Darmon, les enfants apprennent aussi des comportements et des go&ucirc;ts diff&eacute;rents.</p>
+                        <p>Pour Bernard Lahire, les enfants &laquo;&nbsp;vivent au m&ecirc;me moment dans la m&ecirc;me soci&eacute;t&eacute;, mais pas dans le m&ecirc;me monde&nbsp;&raquo;. <span class="reference">Doc.&nbsp;1</span></p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Sexe et genre</h3>
+                        <dl class="glossary">
+                            <div>
+                                <dt>Sexe</dt>
+                                <dd>Caract&eacute;ristiques biologiques (anatomiques, g&eacute;n&eacute;tiques).</dd>
+                            </div>
+                            <div>
+                                <dt>Genre</dt>
+                                <dd>Attentes li&eacute;es aux femmes et aux hommes (r&ocirc;les, comportements, go&ucirc;ts, apparences). Elles varient selon les &eacute;poques et les cultures.</dd>
+                            </div>
+                        </dl>
+                        <p class="example">Au XVII<sup>e</sup>&nbsp;si&egrave;cle, Louis&nbsp;XIV porte des talons hauts, signe de pouvoir masculin. <span class="reference">Doc.&nbsp;2</span></p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="resources">
+                <article class="card">
+                    <h3>Les trois capitaux selon Bourdieu</h3>
+                    <ul>
+                        <li><strong>&Eacute;conomique</strong> &mdash; revenus, patrimoine immobilier ou financier</li>
+                        <li><strong>Culturel</strong> &mdash; dipl&ocirc;me, ma&icirc;trise du langage, pratiques culturelles</li>
+                        <li><strong>Social</strong> &mdash; r&eacute;seau de relations</li>
+                    </ul>
+                    <p class="example">Un professeur &agrave; bac&nbsp;+5 et un artisan install&eacute; &agrave; son compte avec un CAP peuvent avoir le m&ecirc;me revenu et appartenir &agrave; des milieux sociaux diff&eacute;rents. <span class="reference">Doc.&nbsp;3</span></p>
+                </article>
+
+                <article class="card">
+                    <h3>Les six groupes de PCS de l&rsquo;INSEE</h3>
+                    <p>Pour classer les actifs, l&rsquo;INSEE tient compte du <strong>m&eacute;tier</strong>, de la <strong>qualification</strong> et du <strong>statut</strong> (salari&eacute; ou ind&eacute;pendant).</p>
+                    <ol>
+                        <li>Agriculteurs exploitants</li>
+                        <li>Artisans, commer&ccedil;ants et chefs d&rsquo;entreprise</li>
+                        <li>Cadres et professions intellectuelles sup&eacute;rieures</li>
+                        <li>Professions interm&eacute;diaires</li>
+                        <li>Employ&eacute;s</li>
+                        <li>Ouvriers</li>
+                    </ol>
+                    <p class="context">PCS signifie &laquo;&nbsp;Professions et Cat&eacute;gories Socioprofessionnelles&nbsp;&raquo;. Le dossier distingue aussi classes populaires, moyennes et sup&eacute;rieures. <span class="reference">Doc.&nbsp;3</span></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="notions" aria-labelledby="titre-notions">
+            <h2 id="titre-notions">Les huit notions cl&eacute;s</h2>
+            <div class="card">
+                <table aria-labelledby="titre-notions">
+                    <thead>
+                        <tr>
+                            <th scope="col">Notion</th>
+                            <th scope="col">D&eacute;finition exacte</th>
+                            <th scope="col">Exemple du cours</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Socialisation diff&eacute;renci&eacute;e</th>
+                            <td>Processus par lequel les instances de socialisation transmettent aux individus des normes et des valeurs diff&eacute;rentes produisant des diff&eacute;rences de comportements selon certaines de leurs caract&eacute;ristiques, comme leur genre ou leur milieu social.</td>
+                            <td>Les adultes tol&egrave;rent davantage l&rsquo;agitation chez les gar&ccedil;ons. <span class="reference">Doc.&nbsp;1 et 5</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Genre</th>
+                            <td>Construction par la soci&eacute;t&eacute; (construction sociale) des r&ocirc;les, des comportements et des qualit&eacute;s attendus des femmes et des hommes dans une soci&eacute;t&eacute; donn&eacute;e. La notion de genre est donc &agrave; distinguer de la notion de sexe, qui fait r&eacute;f&eacute;rence aux caract&eacute;ristiques biologiques.</td>
+                            <td>Louis&nbsp;XIV porte des talons hauts, signe de pouvoir masculin au XVII<sup>e</sup>&nbsp;si&egrave;cle. <span class="reference">Doc.&nbsp;2</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Milieu social</th>
+                            <td>Position occup&eacute;e par un individu dans la soci&eacute;t&eacute;, d&eacute;termin&eacute;e par un ensemble de ressources &eacute;conomiques et culturelles telles que la profession, le niveau de dipl&ocirc;me et les revenus.</td>
+                            <td>Un professeur et un artisan peuvent gagner autant et avoir des dipl&ocirc;mes et des pratiques culturelles diff&eacute;rents. <span class="reference">Doc.&nbsp;3</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Socialisation corporelle</th>
+                            <td>Apprentissage des gestes, des postures et des usages du corps attendus selon son genre ou son milieu social.</td>
+                            <td>Les adultes peuvent apprendre &agrave; une fille &agrave; lancer le ballon &agrave; la main et &agrave; un gar&ccedil;on &agrave; tirer au pied. <span class="reference">Doc.&nbsp;4</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Retenue corporelle</th>
+                            <td>Contr&ocirc;le strict du corps, du poids et de l&rsquo;apparence physique.</td>
+                            <td>Les classes sup&eacute;rieures valorisent davantage le contr&ocirc;le alimentaire. <span class="reference">Doc.&nbsp;5 et 9</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Dimension instrumentale</th>
+                            <td>Utilisation d&rsquo;une activit&eacute; comme moyen d&rsquo;atteindre un objectif (ici, la r&eacute;ussite scolaire ou professionnelle), et non pour le seul plaisir imm&eacute;diat.</td>
+                            <td>Un s&eacute;jour linguistique vise &agrave; d&eacute;velopper la ma&icirc;trise d&rsquo;une langue &eacute;trang&egrave;re. <span class="reference">Doc.&nbsp;7</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Capital culturel</th>
+                            <td>Ensemble des connaissances, des ressources culturelles et scolaires valoris&eacute;es par la soci&eacute;t&eacute;.</td>
+                            <td>Des parents lisent des histoires, discutent de livres et emm&egrave;nent leurs enfants au mus&eacute;e. <span class="reference">Doc.&nbsp;7</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Corps de classe</th>
+                            <td>Apparence physique, habitudes alimentaires et fa&ccedil;ons de se tenir fa&ccedil;onn&eacute;es par le milieu social d&rsquo;origine.</td>
+                            <td>Dans les classes sup&eacute;rieures, l&rsquo;&eacute;quilibre nutritionnel et la retenue corporelle sont davantage valoris&eacute;s. <span class="reference">Doc.&nbsp;9</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="gender" id="genre" aria-labelledby="titre-genre">
+            <h2 id="titre-genre">I. Genre</h2>
+
+            <article class="card">
+                <h3>Sport <span class="reference">&middot; Doc.&nbsp;4</span></h3>
+                <figure>
+                    <div class="chain">
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="sport-entree sport-exemples">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="sport-entree" x="115" y="32">V&ecirc;tements et gestes</text>
+                                <text id="sport-exemples" x="115" y="60">Jupe ou pantalon<tspan x="115" dy="24">Ballon, main ou pied</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="sport-mecanisme sport-court">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="sport-mecanisme" x="115" y="24">Socialisation corporelle</text>
+                                <text id="sport-court" x="115" y="50">&laquo;&nbsp;Corps de filles&nbsp;&raquo;,<tspan x="115" dy="23">&laquo;&nbsp;corps de gar&ccedil;ons&nbsp;&raquo;</tspan><tspan x="115" dy="23">Martine Court</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="sport-effet sport-chiffres">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="sport-effet" x="115" y="21">Choix sportifs genr&eacute;s</text>
+                                <text id="sport-chiffres" x="115" y="43">Femmes en club<tspan x="115" dy="21">Danse 85,9&nbsp;%</tspan><tspan x="115" dy="21">Football 10,5&nbsp;%</tspan><tspan x="115" dy="21">Sanctions si &eacute;cart</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>Martine Court souligne l&rsquo;apprentissage de la gr&acirc;ce et de la souplesse chez les filles, de la force et de la comp&eacute;tition chez les gar&ccedil;ons. Christine Mennesson observe des <strong>sanctions sociales</strong>, comme les moqueries, quand on s&rsquo;&eacute;carte de ces attentes.</figcaption>
+                </figure>
+            </article>
+
+            <article class="card">
+                <h3>&Eacute;cole et orientation <span class="reference">&middot; Doc.&nbsp;5</span></h3>
+                <figure>
+                    <div class="chain">
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="ecole-entree ecole-exemples">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="ecole-entree" x="115" y="32">Exigences diff&eacute;rentes</text>
+                                <text id="ecole-exemples" x="115" y="60">Cris moins tol&eacute;r&eacute;s<tspan x="115" dy="24">chez les filles</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="ecole-mecanisme ecole-habitudes">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="ecole-mecanisme" x="115" y="24">Habitudes apprises</text>
+                                <text id="ecole-habitudes" x="115" y="44">Filles, retenue et calme<tspan x="115" dy="21">Gar&ccedil;ons, agitation</tspan><tspan x="115" dy="21">davantage tol&eacute;r&eacute;e</tspan><tspan x="115" dy="21">et pression des pairs</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="ecole-effet ecole-chiffres">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="ecole-effet" x="115" y="24">Brevet et orientation</text>
+                                <text id="ecole-chiffres" x="115" y="44">Brevet 89&nbsp;% F &middot; 83&nbsp;% G<tspan x="115" dy="21">Part de filles en CPGE</tspan><tspan x="115" dy="21">Litt&eacute;raire 70&nbsp;%</tspan><tspan x="115" dy="21">Scientifique 30&nbsp;%</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>Les loisirs calmes (lecture, musique) et la retenue des filles sont proches des attentes de l&rsquo;&eacute;cole. Leur meilleur taux de r&eacute;ussite au brevet (session&nbsp;2025) coexiste avec une orientation genr&eacute;e en classes pr&eacute;paratoires aux grandes &eacute;coles (CPGE).</figcaption>
+                </figure>
+            </article>
+
+            <article class="card">
+                <h3>M&eacute;tiers <span class="reference">&middot; Doc.&nbsp;6</span></h3>
+                <figure>
+                    <div class="chain">
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="metiers-entree metiers-exemples">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="metiers-entree" x="115" y="24">Jouets et &eacute;motions</text>
+                                <text id="metiers-exemples" x="115" y="50">Bricolage, poup&eacute;es<tspan x="115" dy="23">Attention apprise</tspan><tspan x="115" dy="23">au bien-&ecirc;tre d&rsquo;autrui</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="metiers-mecanisme metiers-dispositions">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="metiers-mecanisme" x="115" y="32">Dispositions durables</text>
+                                <text id="metiers-dispositions" x="115" y="60">Manipuler, inventer<tspan x="115" dy="24">Prendre soin des autres</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="metiers-effet metiers-chiffres">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="metiers-effet" x="115" y="21">Division sexu&eacute;e</text>
+                                <text id="metiers-chiffres" x="115" y="43">Part de femmes<tspan x="115" dy="21">Assistants maternels</tspan><tspan x="115" dy="21">99,3&nbsp;%</tspan><tspan x="115" dy="21">Conducteurs BTP 0,6&nbsp;%</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>Sylvie Cromer et Mona Zega&iuml; &eacute;tudient les jouets. Arlie Hochschild souligne l&rsquo;apprentissage de l&rsquo;attention aux autres chez les filles. Les femmes forment 0,6&nbsp;% des conducteurs d&rsquo;engins du BTP. Cette division sexu&eacute;e du travail contribue aux in&eacute;galit&eacute;s de salaire et d&rsquo;acc&egrave;s aux responsabilit&eacute;s.</figcaption>
+                </figure>
+            </article>
+
+            <article class="card">
+                <h3>Exemple r&eacute;solu &middot; Comparer deux sports</h3>
+                <ol>
+                    <li><strong>Rep&egrave;re l&rsquo;indicateur.</strong> Le tableau donne la part de femmes dans les licences de chaque sport en club.</li>
+                    <li><strong>Compare les chiffres.</strong> En France en 2024, les femmes repr&eacute;sentent 85,9&nbsp;% des licences de danse et 10,5&nbsp;% de celles de football. <span class="reference">INJEP, doc.&nbsp;4</span></li>
+                    <li><strong>Relie au cours.</strong> D&egrave;s l&rsquo;enfance, les adultes peuvent enseigner des gestes diff&eacute;rents selon le genre, comme lancer un ballon &agrave; la main ou tirer au pied. Cette socialisation corporelle contribue &agrave; orienter les choix sportifs.</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="social" id="milieu" aria-labelledby="titre-milieu">
+            <h2 id="titre-milieu">II. Milieu social</h2>
+
+            <article class="card">
+                <h3>Culture <span class="reference">&middot; Doc.&nbsp;7</span></h3>
+                <figure>
+                    <div class="chain">
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="culture-entree culture-exemples">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="culture-entree" x="115" y="32">Loisirs et &eacute;tudes</text>
+                                <text id="culture-exemples" x="115" y="60">Lecture, mus&eacute;es<tspan x="115" dy="24">S&eacute;jours linguistiques</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="culture-mecanisme culture-ressources">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="culture-mecanisme" x="115" y="32">Capital culturel</text>
+                                <text id="culture-ressources" x="115" y="60">Aisance avec les livres<tspan x="115" dy="24">et les langues</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="culture-effet culture-chiffres">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="culture-effet" x="115" y="21">&Eacute;carts de lecture</text>
+                                <text id="culture-chiffres" x="115" y="43">1 livre ou plus en un an<tspan x="115" dy="21">82,9&nbsp;% des cadres</tspan><tspan x="115" dy="21">36,7&nbsp;% des ouvriers</tspan><tspan x="115" dy="21">Et des atouts scolaires</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>Dans les classes sup&eacute;rieures, les loisirs ont souvent une <strong>dimension instrumentale</strong>. Les ressources transmises (Pierre Bourdieu) et la <strong>socialisation internationale</strong> (Anne-Catherine Wagner) donnent des atouts valoris&eacute;s dans les &eacute;tudes.</figcaption>
+                </figure>
+            </article>
+
+            <article class="card">
+                <h3>&Eacute;cole et autorit&eacute; <span class="reference">&middot; Doc.&nbsp;8</span></h3>
+                <figure>
+                    <div class="chain">
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="autorite-entree autorite-exemples">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="autorite-entree" x="115" y="24">Jeux et temps</text>
+                                <text id="autorite-exemples" x="115" y="44">Jeux &eacute;ducatifs,<tspan x="115" dy="21">plannings</tspan><tspan x="115" dy="21">ou s&eacute;paration</tspan><tspan x="115" dy="21">du loisir et du travail</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="autorite-mecanisme autorite-controles">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="autorite-mecanisme" x="115" y="24">Rapport &agrave; l&rsquo;autorit&eacute;</text>
+                                <text id="autorite-controles" x="115" y="44">Milieux favoris&eacute;s<tspan x="115" dy="21">Autocontrainte</tspan><tspan x="115" dy="21">Milieux populaires</tspan><tspan x="115" dy="21">Contr&ocirc;le ext&eacute;rieur</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="autorite-effet autorite-chiffres">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="autorite-effet" x="115" y="24">&Eacute;cart de dipl&ocirc;mes</text>
+                                <text id="autorite-chiffres" x="115" y="50">Post-bac (25&ndash;34 ans)<tspan x="115" dy="23">Favoris&eacute;s 83&nbsp;%</tspan><tspan x="115" dy="23">Populaires 37&nbsp;%</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>L&rsquo;<strong>autocontrainte</strong> est la capacit&eacute; &agrave; se contr&ocirc;ler soi-m&ecirc;me. Cette habitude et l&rsquo;anticipation sont proches des attentes de l&rsquo;&eacute;cole. Avec le contr&ocirc;le ext&eacute;rieur, les adultes interviennent quand l&rsquo;enfant d&eacute;passe les limites fix&eacute;es.</figcaption>
+                </figure>
+            </article>
+
+            <article class="card">
+                <h3>Alimentation et corps <span class="reference">&middot; Doc.&nbsp;9</span></h3>
+                <figure>
+                    <div class="chain">
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="corps-entree corps-conditions">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="corps-entree" x="115" y="32">Conditions mat&eacute;rielles</text>
+                                <text id="corps-conditions" x="115" y="60">Co&ucirc;t des aliments<tspan x="115" dy="24">et valeurs &eacute;ducatives</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="corps-mecanisme corps-repas">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="corps-mecanisme" x="115" y="24">Fa&ccedil;ons de se nourrir</text>
+                                <text id="corps-repas" x="115" y="50">Plaisir, repas copieux<tspan x="115" dy="23">ou &eacute;quilibre, bio</tspan><tspan x="115" dy="23">et retenue corporelle</tspan></text>
+                            </g>
+                        </svg>
+                        <svg class="connector" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+                        <svg class="step" viewBox="0 0 230 120" role="img" aria-labelledby="corps-effet corps-chiffres">
+                            <rect class="diagram-box" x="1" y="1" width="228" height="118" rx="9"/>
+                            <g class="diagram-text">
+                                <text class="diagram-heading" id="corps-effet" x="115" y="24">&laquo;&nbsp;Corps de classe&nbsp;&raquo;</text>
+                                <text id="corps-chiffres" x="115" y="44">Surcharge en 3&#x1D49;<tspan x="115" dy="21">Enfants d&rsquo;ouvriers 24&nbsp;%</tspan><tspan x="115" dy="21">Enfants de cadres 12&nbsp;%</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>Richard Hoggart relie les repas g&eacute;n&eacute;reux en milieu populaire au plaisir de l&rsquo;enfance. Le dossier souligne que les classes sup&eacute;rieures valorisent davantage l&rsquo;&eacute;quilibre alimentaire et la retenue. La surcharge pond&eacute;rale inclut le surpoids et l&rsquo;ob&eacute;sit&eacute;.</figcaption>
+                </figure>
+            </article>
+        </section>
+
+        <section id="essai" aria-labelledby="titre-essai">
+            <h2 id="titre-essai">&Agrave; toi de jouer</h2>
+            <article class="card">
+                <h3>R&eacute;utilise la m&eacute;thode avec la lecture</h3>
+                <p>D&rsquo;apr&egrave;s le tableau du doc.&nbsp;7 (INSEE, France, 2022), 82,9&nbsp;% des cadres et 36,7&nbsp;% des ouvriers ont lu au moins un livre au cours des 12 derniers mois.</p>
+                <ol>
+                    <li>R&eacute;dige une phrase qui compare les deux pourcentages en pr&eacute;cisant ce qui a &eacute;t&eacute; mesur&eacute;.</li>
+                    <li>Explique comment la transmission du capital culturel dans la famille aide &agrave; comprendre cet &eacute;cart. Utilise un exemple de la partie&nbsp;II.</li>
+                </ol>
+                <div class="response-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <details class="correction">
+                    <summary>Voir le corrig&eacute; de l&rsquo;exercice</summary>
+                    <ol>
+                        <li>En France, d&rsquo;apr&egrave;s l&rsquo;INSEE (2022), 82,9&nbsp;% des cadres ont lu au moins un livre au cours des 12 derniers mois, contre 36,7&nbsp;% des ouvriers.</li>
+                        <li>Quand des parents lisent des histoires, discutent de livres ou emm&egrave;nent leurs enfants &agrave; la biblioth&egrave;que, ils leur transmettent une aisance avec les livres. Cette ressource fait partie du capital culturel. Le doc.&nbsp;7 indique que les classes sup&eacute;rieures con&ccedil;oivent plus souvent ces loisirs comme un investissement scolaire ou professionnel.</li>
+                    </ol>
+                </details>
+            </article>
+
+            <article class="card">
+                <h3>Continuer avec ChatGPT</h3>
+                <blockquote class="prompt">Je suis en seconde et j&rsquo;&eacute;tudie en SES la socialisation diff&eacute;renci&eacute;e selon le milieu social. Voici mon &eacute;nonc&eacute; et ma tentative. Aide-moi &agrave; comprendre pourquoi le revenu seul ne suffit pas &agrave; d&eacute;finir un milieu social. Donne-moi un indice et attends que j&rsquo;essaie. Ensuite, demande-moi de v&eacute;rifier ma r&eacute;ponse dans mon cours.</blockquote>
+            </article>
+        </section>
+
+        <footer class="context">
+            <p>Source de la fiche &middot; Dossier documentaire sur le caract&egrave;re diff&eacute;renci&eacute; de la socialisation, chapitre&nbsp;3, ann&eacute;e 2026&ndash;2027.</p>
+        </footer>
+    </main>
+</body>
+</html>

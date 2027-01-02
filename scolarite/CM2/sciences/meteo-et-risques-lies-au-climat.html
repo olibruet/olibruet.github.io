@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La m&eacute;t&eacute;o et les risques li&eacute;s au climat &middot; CM2 &middot; Sciences</title>
+    <style>
+        :root { --deep: #104259; --accent: #07685f; --wash: #e3f5ef; }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --dark: #203343;
+            --muted: #476074;
+            --white: #fff;
+            --purple: #674395;
+            --green: #136344;
+            --radius: 14px;
+            --shadow: 0 3px 12px rgba(27,52,84,.07);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(150deg, var(--wash), #f5f8fc 75%) fixed;
+            color: var(--dark);
+            line-height: 1.55;
+        }
+        .hero {
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(120deg, var(--deep), var(--accent));
+            padding: 1.65rem 1rem 2rem;
+        }
+        .collection { font-size: .88rem; font-weight: 700; letter-spacing: .06em; }
+        .hero-icon { font-size: 1.55rem; margin-right: .4rem; vertical-align: middle; }
+        h1 { font-size: clamp(1.65rem, 5vw, 2.2rem); line-height: 1.15; margin: .55rem 0; }
+        .nav {
+            display: flex;
+            justify-content: safe center;
+            gap: .45rem;
+            padding: .65rem;
+            overflow-x: auto;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            box-shadow: var(--shadow);
+        }
+        .nav a {
+            white-space: nowrap;
+            color: var(--deep);
+            background: var(--wash);
+            font-size: .9rem;
+            font-weight: 650;
+            text-decoration: none;
+            padding: .55rem .95rem;
+            border-radius: 2rem;
+        }
+        .nav a:hover, .nav a:focus-visible { background: var(--deep); color: white; }
+        :focus-visible { outline: 3px solid #9a55d4; outline-offset: 2px; }
+        .container { max-width: 820px; margin: auto; padding: 0 .85rem 2rem; }
+        section { scroll-margin-top: 5rem; margin-top: 1.6rem; }
+        .section-header {
+            font-size: 1.28rem;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: .85rem;
+            padding-bottom: .35rem;
+        }
+        .card {
+            background: white;
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            margin-bottom: .85rem;
+        }
+        .key { font-size: 1.1rem; color: var(--deep); margin-bottom: .4rem; }
+        p + p, figure, ol, .tip, .controls { margin-top: .65rem; }
+        ol { padding-left: 1.35rem; }
+        li + li { margin-top: .4rem; }
+        li::marker { font-weight: bold; color: var(--accent); }
+        .tip { padding: .75rem 1rem; border-radius: 8px; background: #fff5d8; }
+        .small, figcaption { font-size: .92em; color: var(--muted); }
+        figcaption { margin-top: .4rem; }
+        .pair { display: grid; gap: .7rem; }
+        .panel { min-width: 0; padding: .85rem; background: var(--wash); border-radius: 10px; }
+        svg { display: block; width: 100%; margin: auto; max-width: 520px; height: auto; }
+        svg text { fill: #203343; font: bold 14px Arial, sans-serif; }
+        .exercise { border-left-color: var(--purple); }
+        .exercise-item { padding: .8rem 0; border-top: 1px solid #dfe5ec; }
+        .exercise-item:first-child { padding-top: 0; border: 0; }
+        .exercise-item:last-child { padding-bottom: 0; }
+        .exercise-number {
+            display: inline-block;
+            text-align: center;
+            min-width: 1.55rem;
+            padding: .06rem .32rem;
+            margin-right: .4rem;
+            font-weight: bold;
+            color: white;
+            background: var(--purple);
+            border-radius: 8px;
+        }
+        .answer-zone {
+            margin-top: .5rem;
+            min-height: 3.2rem;
+            border: 1.5px dashed #8299ac;
+            padding: .65rem;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+        .answer-zone:empty::before { content: 'Ta r\00e9ponse...'; color: #647687; }
+        .correction { background: #edf8f2; border-radius: 8px; margin-top: .55rem; }
+        summary { padding: .62rem .8rem; color: var(--green); font-weight: 650; cursor: pointer; }
+        .correction-inner { padding: 0 .8rem .75rem; }
+        @media (min-width: 640px) {
+            .container { padding: 0 1.5rem 3rem; }
+            .card { padding: 1.35rem 1.5rem; }
+            .pair { grid-template-columns: 1fr 1fr; }
+            .section-header { font-size: 1.45rem; }
+        }
+
+        .levels { display: grid; gap: .4rem; margin: .7rem 0; list-style: none; font-size: .94em; }
+        .levels li { margin: 0; border-left: .55rem solid #218455; padding-left: .55rem; }
+        .levels li:nth-child(2) { border-color: #efc212; }
+        .levels li:nth-child(3) { border-color: #f27b22; }
+        .levels li:last-child { border-color: #ca313b; }
+        .river { max-width: 430px; }
+        p + .key { margin-top: .6rem; }
+        @media (min-width: 650px), print { .levels { grid-template-columns: 1.25fr 1fr; } }
+        @media print {
+            .levels { margin: 1.5mm 0; gap: 1mm; }
+            figure svg { max-width: 94mm; }
+            figure .river { max-width: 91mm; }
+            p + .key { margin-top: 2mm; }
+        }
+
+        @page { size: A4; margin: 10mm 12mm; }
+        @media print {
+            body { background: white; font: 11pt/1.23 Arial, sans-serif; color: #152431; }
+            .nav, .correction, .controls, .screen { display: none !important; }
+            .hero { color: var(--deep); background: white; padding: 0 0 2mm; text-align: left; }
+            .collection { font-size: 10pt; }
+            .hero-icon { display: none; }
+            h1 { font-size: 19pt; margin: 1mm 0; }
+            .container { padding: 0; max-width: none; }
+            .page + .page { break-before: page; }
+            section { margin-top: 3mm; }
+            .section-header { font-size: 14pt; padding-bottom: 1mm; margin-bottom: 2mm; break-after: avoid; }
+            .card { border-radius: 0; box-shadow: none; padding: 1mm 0 1mm 3mm; margin-bottom: 3mm; }
+            .key { font-size: 12pt; margin-bottom: 1mm; }
+            .pair { grid-template-columns: 1fr 1fr; gap: 3mm; }
+            .panel, .tip { border: 1px solid #aebcc7; padding: 2mm; }
+            p + p, ol, figure, .tip, figcaption, li + li { margin-top: 1.5mm; }
+            .exercise-item, figure, .pair, .tip { break-inside: avoid; }
+            .exercise-item { padding: 1mm 0; border: 0; }
+            .exercise-number { color: var(--purple); min-width: 0; padding: 0; margin-right: 2mm; }
+            .exercise-number::after { content: '.'; }
+            .answer-zone { min-height: 8mm; padding: 0; margin-top: 0; border: 0; border-bottom: 1px dotted #738494; border-radius: 0; }
+            .answer-zone:empty::before { content: ''; }
+            .long { min-height: 16mm; }
+        }
+
+        .sequence { scroll-margin-top: 5rem; }
+        .sequence[hidden], .animation-link[hidden] { display: none; }
+        .sequence {
+            margin: 1rem 0;
+            border: 1px solid #c5d6e0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f7fbff;
+        }
+        .sequence h4 { padding: .8rem 1rem .3rem; color: var(--deep); font-size: 1.05rem; }
+        .scene { padding: .3rem; }
+        .scene svg { max-width: 500px; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 .6rem; }
+        .sequence button {
+            cursor: pointer;
+            line-height: 1.2;
+            font-family: inherit;
+            font-size: .92rem;
+            font-weight: 650;
+            color: var(--deep);
+            background: var(--wash);
+            padding: .55rem .25rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            min-height: 44px;
+        }
+        .sequence button:hover { border-color: var(--accent); }
+        .steps [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); background: white; }
+        .sequence .comment { padding: .8rem 1rem; line-height: 1.4; min-height: 4.5em; }
+        .transport { display: flex; padding: .75rem; align-items: center; gap: .65rem; background: white; }
+        .transport .play { min-width: 7.3rem; background: var(--deep); color: white; }
+        .transport input { min-width: 0; width: 100%; height: 2rem; accent-color: var(--accent); cursor: pointer; }
+        .transport .reset { font-size: 1.4rem; width: 44px; flex: none; }
+        .sequence :focus-visible { outline-offset: -3px; outline: 3px solid #bd5a13; }
+        .nav .animation-link { color: white; background: var(--deep); }
+        @media (max-width: 480px) {
+            .sequence { margin-inline: -.65rem; }
+            .sequence .comment { min-height: 7.2em; }
+            .steps button { font-size: .82rem; }
+            .transport { gap: .4rem; padding: .5rem; }
+            .transport .play { min-width: 6rem; }
+        }
+        @media screen {
+            .animated .paper-figure, .animated .example svg { display: none; }
+        }
+        @media print {
+            .sequence { display: none; }
+        }
+    </style>
+</head>
+<body>
+<header class="hero">
+    <p class="collection"><span class="hero-icon" aria-hidden="true">&#127780;&#65039;</span>CM2 &middot; Sciences</p>
+    <h1>La m&eacute;t&eacute;o et les risques li&eacute;s au climat</h1>
+    <p>Deux le&ccedil;ons &agrave; apprendre &middot; Manuel, pages 46 &agrave; 49</p>
+</header>
+<nav class="nav" aria-label="Dans cette fiche">
+    <a class="animation-link" hidden href="#bulletin">&#9654; Bulletin</a>
+    <a class="animation-link" hidden href="#crue">&#9654; Crue</a>
+    <a href="#meteo">M&eacute;t&eacute;o</a>
+    <a href="#test1">Questions 1 &agrave; 6</a>
+    <a href="#risques">Risques</a>
+    <a href="#test2">Questions 7 &agrave; 12</a>
+</nav>
+<main class="container">
+<div class="page">
+<section id="meteo">
+    <h2 class="section-header">1 &middot; &Agrave; quoi sert la m&eacute;t&eacute;o ?</h2>
+    <div class="card">
+        <h3 class="key">De la mesure au bulletin m&eacute;t&eacute;o</h3>
+        <ol>
+            <li>Les <strong>stations m&eacute;t&eacute;o</strong> sur terre et en mer, ainsi que les satellites dans l&rsquo;espace, transmettent leurs mesures en continu.</li>
+            <li>Les <strong>m&eacute;t&eacute;orologistes</strong> &eacute;tudient la temp&eacute;rature, la <strong>pluviom&eacute;trie</strong> (quantit&eacute; de pluie), la force et la direction du vent. Ils pr&eacute;voient le temps qu&rsquo;il va faire.</li>
+            <li>Le <strong>bulletin m&eacute;t&eacute;o</strong> annonce le temps pr&eacute;vu pour une <strong>date</strong> et un <strong>lieu</strong> donn&eacute;s. Il aide, par exemple, une agricultrice &agrave; choisir le jour de la r&eacute;colte.</li>
+        </ol>
+        <div class="sequence" hidden id="bulletin" role="group" aria-labelledby="bulletin-title">
+            <h4 id="bulletin-title">Comment pr&eacute;pare-t-on le bulletin m&eacute;t&eacute;o ?</h4>
+            <div class="scene">
+                <svg viewBox="0 0 360 209" role="img" aria-label="Une station envoie ses mesures aux m&eacute;t&eacute;orologistes, qui pr&eacute;parent le bulletin pour Brest." xmlns="http://www.w3.org/2000/svg">
+
+                    <g stroke="#91b7c8" stroke-width="1.8" fill="none" stroke-dasharray="4 4">
+                        <path d="M92 52H143M218 52H269"/>
+                    </g>
+                    <g class="station">
+                        <circle cx="53" cy="51" r="39" fill="#d7effb"/>
+                        <path d="M54 31V77M31 77H78" stroke="#305473" stroke-width="3"/>
+                        <g class="rotor" fill="#146d76" stroke="#146d76" stroke-width="2">
+                            <path d="M54 33L54 16M54 33L69 42M54 33L39 42"/>
+                            <circle cx="54" cy="16" r="4.3"/><circle cx="69" cy="42" r="4.3"/><circle cx="39" cy="42" r="4.3"/>
+                        </g>
+                        <rect x="34" y="52" width="40" height="19" rx="3" fill="white" stroke="#305473"/>
+                        <path d="M39 58H69M39 64H69" stroke="#305473" stroke-width="2"/>
+                        <text x="53" y="107" text-anchor="middle">Station</text>
+                    </g>
+                    <g class="analysis">
+                        <circle cx="180" cy="51" r="39" fill="#d2eee9"/>
+                        <rect x="150" y="28" width="60" height="39" rx="5" fill="#194760"/>
+                        <path d="M180 65V75M166 75H194" fill="none" stroke="#194760" stroke-width="4"/>
+                        <path class="graph" d="M157 57L165 48L175 53L189 37L202 45" stroke="#88efcf" stroke-width="3" fill="none" pathLength="1"/>
+                        <text x="180" y="107" text-anchor="middle">Pr&eacute;visions</text>
+                    </g>
+                    <g class="news">
+                        <circle cx="307" cy="51" r="39" fill="#ffeac1"/>
+                        <path d="M303 23l11-12m-5 12-10-10" stroke="#815128" stroke-width="2"/>
+                        <rect x="279" y="27" width="56" height="47" rx="6" fill="#fff" stroke="#815128" stroke-width="2.5"/>
+                        <rect x="286" y="34" width="29" height="25" rx="3" fill="#ffda86"/>
+                        <path d="M290 53l7-9 5 5 5-7 6 11" fill="#8d632f"/>
+                        <path d="M321 38h9m-9 7h9m-9 7h9m-44 13h44" stroke="#815128" stroke-width="2"/>
+                        <text x="307" y="107" text-anchor="middle">Bulletin</text>
+                    </g>
+                    <circle class="data" r="5" cy="52" fill="#095885"/>
+                    <g transform="translate(0 115)">
+                        <g class="forecast">
+
+                <rect x="1" y="1" width="358" height="89" rx="12" fill="#ecf7fb" stroke="#90b5c7"/>
+                <g transform="translate(15 8)">
+                    <path d="M17 45a13 13 0 0 1-1-26a21 21 0 0 1 40 4a11 11 0 0 1 1 22Z" fill="#fff" stroke="#46738b" stroke-width="2.5"/>
+                    <path class="drops" d="M21 53l-5 10m21-10-5 10m21-10-5 10" stroke="#157ab4" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <text x="100" y="29">Brest &middot; Mardi &agrave; 10 h</text>
+                <text x="100" y="61" style="font-size:21px">12 &deg;C</text>
+                <path d="M179 48h32a6 6 0 1 0-6-6m-20 13h39a6 6 0 1 0-6-6m-41 13h24a6 6 0 1 1-6 6" fill="none" stroke="#14736d" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="244" y="61" style="font-size:18px">25 km/h</text>
+
+                        </g>
+                        <text class="hint" x="180" y="50" text-anchor="middle">Quel temps fera-t-il &agrave; Brest ?</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="steps">
+                <button type="button" data-explanation="Le vent fait tourner les coupelles. Cet instrument mesure sa vitesse. La station transmet cette mesure et bien d&rsquo;autres.">1 &middot; Mesurer</button>
+                <button type="button" data-explanation="Les m&eacute;t&eacute;orologistes &eacute;tudient les mesures de nombreuses stations. Ils pr&eacute;voient le temps des prochains jours.">2 &middot; Pr&eacute;voir</button>
+                <button type="button" data-explanation="&Agrave; toi de pr&eacute;senter le bulletin invent&eacute; de Brest. Annonce le jour, l&rsquo;heure, le temps, la temp&eacute;rature et le vent.">3 &middot; Annoncer</button>
+            </div>
+            <p class="comment" aria-live="polite"></p>
+            <div class="transport">
+                <button type="button" class="play">&#9654; Lire</button>
+                <input type="range" min="0" max="300" step="1" value="0" aria-label="Avancer ou reculer dans l&rsquo;animation">
+                <button type="button" class="reset" title="Retour au d&eacute;but" aria-label="Retour au d&eacute;but">&#8634;</button>
+            </div>
+        </div>
+        <figure class="example">
+            <svg class="" viewBox="0 0 360 92" role="img" aria-label="Exemple invent&eacute; pour mardi &agrave; 10 h &agrave; Brest. Pluie, 12 degr&eacute;s, vent de 25 kilom&egrave;tres par heure." xmlns="http://www.w3.org/2000/svg">
+
+                <rect x="1" y="1" width="358" height="89" rx="12" fill="#ecf7fb" stroke="#90b5c7"/>
+                <g transform="translate(15 8)">
+                    <path d="M17 45a13 13 0 0 1-1-26a21 21 0 0 1 40 4a11 11 0 0 1 1 22Z" fill="#fff" stroke="#46738b" stroke-width="2.5"/>
+                    <path d="M21 53l-5 10m21-10-5 10m21-10-5 10" stroke="#157ab4" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <text x="100" y="29">Brest &middot; Mardi &agrave; 10 h</text>
+                <text x="100" y="61" style="font-size:21px">12 &deg;C</text>
+                <path d="M179 48h32a6 6 0 1 0-6-6m-20 13h39a6 6 0 1 0-6-6m-41 13h24a6 6 0 1 1-6 6" fill="none" stroke="#14736d" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="244" y="61" style="font-size:18px">25 km/h</text>
+            </svg>
+            <figcaption>Exemple invent&eacute;. Lis d&rsquo;abord le lieu et l&rsquo;heure, puis le symbole et les unit&eacute;s. &laquo; Mardi &agrave; 10 h, &agrave; Brest, il devrait pleuvoir. Il fera 12 degr&eacute;s et le vent soufflera &agrave; 25 km/h. &raquo;</figcaption>
+        </figure>
+        <p class="tip">La <strong>m&eacute;t&eacute;orologie</strong> &eacute;tudie le temps qu&rsquo;il fait. La <strong>climatologie</strong> &eacute;tudie les conditions habituelles d&rsquo;une r&eacute;gion sur de nombreuses ann&eacute;es.</p>
+    </div>
+    <div class="card">
+        <h3 class="key">Pr&eacute;venir d&rsquo;un danger</h3>
+        <p>M&eacute;t&eacute;o-France publie des <strong>cartes de vigilance</strong> pour signaler les dangers, comme le vent violent ou les avalanches. Le <strong>bulletin d&rsquo;alerte</strong> indique la conduite &agrave; tenir.</p>
+        <ul class="levels">
+            <li>Vert &middot; Pas de vigilance particuli&egrave;re</li>
+            <li>Jaune &middot; Sois attentive</li>
+            <li>Orange &middot; Sois tr&egrave;s vigilante</li>
+            <li>Rouge &middot; Vigilance absolue</li>
+        </ul>
+        <p class="small">V&eacute;rifie la l&eacute;gende. Les couleurs peuvent changer, par exemple sur la carte des Antilles.</p>
+    </div>
+</section>
+<section id="test1">
+    <h2 class="section-header">Je cache la le&ccedil;on et je r&eacute;ponds</h2>
+    <div class="card exercise">
+        <div class="exercise-item">
+            <p><span class="exercise-number">1</span>Qui envoie les mesures ? Qui les &eacute;tudie ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 1"></div>
+            <details class="correction">
+                <summary>Voir la correction 1</summary>
+                <div class="correction-inner">Les stations m&eacute;t&eacute;o et les satellites envoient les mesures aux m&eacute;t&eacute;orologistes.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">2</span>Cite trois mesures. Laquelle renseigne sur la quantit&eacute; de pluie ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 2"></div>
+            <details class="correction">
+                <summary>Voir la correction 2</summary>
+                <div class="correction-inner">La temp&eacute;rature, la pluviom&eacute;trie et la force du vent. La pluviom&eacute;trie indique la quantit&eacute; de pluie tomb&eacute;e.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">3</span>Quels deux rep&egrave;res dois-tu donner avant d&rsquo;annoncer le temps pr&eacute;vu ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 3"></div>
+            <details class="correction">
+                <summary>Voir la correction 3</summary>
+                <div class="correction-inner">Le lieu et la date. On peut aussi pr&eacute;ciser l&rsquo;heure.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">4</span>Dans le bulletin de Brest, que signifient 12 et 25 ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 4"></div>
+            <details class="correction">
+                <summary>Voir la correction 4</summary>
+                <div class="correction-inner">12 &deg;C est la temp&eacute;rature pr&eacute;vue. 25 km/h est la vitesse du vent.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">5</span>Sur la carte de m&eacute;tropole, que signifie l&rsquo;orange ? O&ugrave; lire les consignes ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 5"></div>
+            <details class="correction">
+                <summary>Voir la correction 5</summary>
+                <div class="correction-inner">Il faut &ecirc;tre tr&egrave;s vigilant. Le bulletin d&rsquo;alerte donne les consignes.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">6</span>Activit&eacute; sur la carte de France. &laquo; Soleil en Bretagne, neige dans les Alpes d&egrave;s 800 m. &raquo; Quels symboles dessines-tu en Bretagne et &agrave; 900 m dans les Alpes ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 6"></div>
+            <details class="correction">
+                <summary>Voir la correction 6</summary>
+                <div class="correction-inner">Un soleil en Bretagne et un nuage avec des flocons dans les Alpes. 900 m est au-dessus de 800 m. Sur la c&ocirc;te atlantique hors de Bretagne, le bulletin de cette activit&eacute; pr&eacute;voit des nuages et des &eacute;claircies.</div>
+            </details>
+        </div>
+    </div>
+</section>
+</div>
+<div class="page">
+<section id="risques">
+    <h2 class="section-header">2 &middot; Quels sont les risques li&eacute;s au climat ?</h2>
+    <div class="card">
+        <p>Les fortes <strong>pr&eacute;cipitations</strong> (pluie, gr&ecirc;le, neige), les vents violents, les orages, les fortes chaleurs et les grands froids peuvent &ecirc;tre dangereux. Dans le cahier, le principal risque &agrave; retenir est l&rsquo;<strong>inondation</strong>.</p>
+        <p class="small">Le cours cite aussi le brouillard. Ses fines gouttes restent en suspension dans l&rsquo;air, alors que les pr&eacute;cipitations tombent au sol.</p>
+        <h3 class="key">Quand la rivi&egrave;re monte</h3>
+        <div class="sequence" hidden id="crue" role="group" aria-labelledby="crue-title">
+            <h4 id="crue-title">&Agrave; quel moment la maison est-elle inond&eacute;e ?</h4>
+            <div class="scene">
+                <svg viewBox="0 0 360 193" role="img" aria-label="L&rsquo;eau monte entre les berges puis d&eacute;borde dans le lit majeur et atteint la maison." xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <clipPath id="valley"><path d="M39 68L64 99H142L156 135H204L218 99H296L321 68Z"/></clipPath>
+                        <clipPath id="sky"><rect y="8" width="360" height="62"/></clipPath>
+                    </defs>
+                    <rect width="360" height="145" rx="9" fill="#e1f3fc"/>
+                    <g clip-path="url(#sky)">
+                        <g class="rain" stroke="#2682bb" stroke-width="2" stroke-linecap="round">
+                            <path d="M20 5l-3 7"/><path d="M52 42l-3 7"/><path d="M84 22l-3 7"/><path d="M116 59l-3 7"/><path d="M148 39l-3 7"/><path d="M180 19l-3 7"/><path d="M212 56l-3 7"/><path d="M244 36l-3 7"/><path d="M276 16l-3 7"/><path d="M308 53l-3 7"/><path d="M340 33l-3 7"/>
+                            <g transform="translate(4 -62)"><path d="M20 5l-3 7"/><path d="M52 42l-3 7"/><path d="M84 22l-3 7"/><path d="M116 59l-3 7"/><path d="M148 39l-3 7"/><path d="M180 19l-3 7"/><path d="M212 56l-3 7"/><path d="M244 36l-3 7"/><path d="M276 16l-3 7"/><path d="M308 53l-3 7"/><path d="M340 33l-3 7"/></g>
+                        </g>
+                    </g>
+                    <path d="M0 68H39L64 99H142L156 135H204L218 99H296L321 68H360V145H0Z" fill="#edd4ae"/>
+                    <path d="M0 68H39L64 99H142M218 99H296L321 68H360" stroke="#618438" stroke-width="3" fill="none"/>
+                    <path d="M87 99V74H113V99Z" fill="#fffaf4" stroke="#735440"/>
+                    <path d="M81 75L100 59L119 75Z" fill="#b35036"/>
+                    <path d="M96 99V87H104V99" fill="#9d7059"/>
+                    <path d="M238 98V72" stroke="#785535" stroke-width="5"/>
+                    <path d="M238 43L220 84H256Z" fill="#267058"/>
+                    <g clip-path="url(#valley)">
+                        <rect class="water" width="360" height="74" fill="#258dc6" fill-opacity=".72"/>
+                        <path class="surface" d="M0 0H360" stroke="#0a6598" stroke-width="3"/>
+                        <path d="M142 115H218" stroke="#fff" stroke-width="1.8" stroke-dasharray="4 3"/>
+                    </g>
+                    <path d="M49 53V40H311V53 M142 141V151H218V141" fill="none" stroke="#263c49" stroke-width="1.6"/>
+                    <rect x="132" y="15" width="96" height="23" rx="6" fill="#fff"/>
+                    <text x="180" y="31" text-anchor="middle">Lit majeur</text>
+                    <text x="180" y="170" text-anchor="middle">Lit mineur</text>
+                    <text x="180" y="189" text-anchor="middle" style="font-size:12px">Les pointill&eacute;s marquent le niveau habituel.</text>
+                </svg>
+            </div>
+            <div class="steps">
+                <button type="button" data-explanation="D&rsquo;habitude, l&rsquo;eau coule entre les berges, dans le lit mineur. Regarde o&ugrave; se trouve la porte de la maison.">1 &middot; Rivi&egrave;re</button>
+                <button type="button" data-explanation="La pluie fait monter la rivi&egrave;re. C&rsquo;est une crue. L&rsquo;eau reste encore entre les berges et la maison est au sec.">2 &middot; Crue</button>
+                <button type="button" data-explanation="La rivi&egrave;re d&eacute;borde et recouvre des terrains habituellement secs. C&rsquo;est une inondation. Regarde le bas de la porte.">3 &middot; Inondation</button>
+            </div>
+            <p class="comment" aria-live="polite"></p>
+            <div class="transport">
+                <button type="button" class="play">&#9654; Lire</button>
+                <input type="range" min="0" max="300" step="1" value="0" aria-label="Avancer ou reculer dans l&rsquo;animation">
+                <button type="button" class="reset" title="Retour au d&eacute;but" aria-label="Retour au d&eacute;but">&#8634;</button>
+            </div>
+        </div>
+        <figure class="paper-figure">
+            <svg class="river" viewBox="0 0 360 158" role="img" aria-label="Coupe d&rsquo;une rivi&egrave;re. Le lit mineur entre les berges est inclus dans le lit majeur qui s&rsquo;&eacute;tend jusqu&rsquo;aux terrains plus hauts." xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M1 53H39L64 84H142L156 120H204L218 84H296L321 53H359V131H1Z" fill="#e1cfad" stroke="#725039" stroke-width="1.5"/>
+                <path d="M49 66H311L296 84H218L204 120H156L142 84H64Z" fill="#a5daea"/>
+                <path d="M148 99H212L204 120H156Z" fill="#1377ab"/>
+                <path d="M49 66H311" stroke="#126896" stroke-width="2" stroke-dasharray="5 3"/>
+                <path d="M49 44V32H311V44 M142 128V136H218V128" fill="none" stroke="#263c49" stroke-width="1.6"/>
+                <text x="180" y="23" text-anchor="middle">Lit majeur</text>
+                <text x="180" y="153" text-anchor="middle">Lit mineur</text>
+                <path d="M87 84V60H113V84Z" fill="#fffaf4" stroke="#735440"/>
+                <path d="M82 61L100 46L118 61Z" fill="#b35036"/>
+                <path d="M96 84V72H104V84" fill="#9d7059"/>
+                <path d="M87 66H113V84H87Z" fill="#67bddf" opacity=".7"/>
+                <text x="146" y="59">En cas de d&eacute;bordement</text>
+            </svg>
+            <figcaption>Observe la maison. Elle est au sec quand l&rsquo;eau reste dans le lit mineur. Si l&rsquo;eau atteint les pointill&eacute;s, le bas de la maison est inond&eacute;.</figcaption>
+        </figure>
+        <p>La rivi&egrave;re coule d&rsquo;habitude dans son <strong>lit mineur</strong>, entre les berges. Quand il pleut beaucoup ou longtemps, son niveau monte. C&rsquo;est une <strong>crue</strong>.</p>
+        <p>Si l&rsquo;eau d&eacute;borde sur des terrains habituellement secs, c&rsquo;est une <strong>inondation</strong>. Le <strong>lit majeur</strong> est toute la zone que la rivi&egrave;re a d&eacute;j&agrave; recouverte lors de grandes crues.</p>
+        <p>Sur la c&ocirc;te, les vagues d&rsquo;une temp&ecirc;te peuvent aussi envahir la terre. C&rsquo;est une <strong>submersion marine</strong>.</p>
+    </div>
+    <div class="card">
+        <h3 class="key">Quand la chaleur dure</h3>
+        <p>Une <strong>canicule</strong> est une p&eacute;riode de tr&egrave;s forte chaleur qui dure plusieurs jours et plusieurs nuits. Les personnes fragiles risquent notamment de manquer d&rsquo;eau dans leur corps. C&rsquo;est la <strong>d&eacute;shydratation</strong>.</p>
+        <p class="tip">Bois r&eacute;guli&egrave;rement de l&rsquo;eau, rafra&icirc;chis-toi, ferme les volets le jour et &eacute;vite les efforts physiques. En cas de vertiges, de maux de t&ecirc;te ou de grande fatigue, pr&eacute;viens un adulte.</p>
+    </div>
+</section>
+<section id="test2">
+    <h2 class="section-header">Je v&eacute;rifie ce que j&rsquo;ai retenu</h2>
+    <div class="card exercise">
+        <div class="exercise-item">
+            <p><span class="exercise-number">7</span>Cite trois ph&eacute;nom&egrave;nes dangereux du cours.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 7"></div>
+            <details class="correction">
+                <summary>Voir la correction 7</summary>
+                <div class="correction-inner">Par exemple, de fortes pluies, un vent violent et une canicule.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">8</span>La rivi&egrave;re monte, mais reste entre ses berges. Y a-t-il d&eacute;j&agrave; une inondation ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 8"></div>
+            <details class="correction">
+                <summary>Voir la correction 8</summary>
+                <div class="correction-inner">Non. Il y a une crue. Dans cet exemple, il faut que l&rsquo;eau d&eacute;borde et recouvre des terrains habituellement secs pour qu&rsquo;il y ait une inondation.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">9</span>Pourquoi la maison du dessin risque-t-elle d&rsquo;&ecirc;tre inond&eacute;e ? Utilise les mots &laquo; lit majeur &raquo;.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 9"></div>
+            <details class="correction">
+                <summary>Voir la correction 9</summary>
+                <div class="correction-inner">Elle se trouve dans le lit majeur. Lors d&rsquo;une forte crue, l&rsquo;eau peut atteindre la maison.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">10</span>Sur une &icirc;le sans rivi&egrave;re, comment la mer peut-elle inonder un port ?</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 10"></div>
+            <details class="correction">
+                <summary>Voir la correction 10</summary>
+                <div class="correction-inner">Lors d&rsquo;une temp&ecirc;te, de grosses vagues peuvent franchir le quai. C&rsquo;est une submersion marine.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">11</span>Une seule apr&egrave;s-midi tr&egrave;s chaude suffit-elle pour parler de canicule ? Explique.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 11"></div>
+            <details class="correction">
+                <summary>Voir la correction 11</summary>
+                <div class="correction-inner">Non. La chaleur doit durer plusieurs jours et rester forte la nuit aussi.</div>
+            </details>
+        </div>
+        <div class="exercise-item">
+            <p><span class="exercise-number">12</span>Cite deux gestes utiles en p&eacute;riode de canicule et un signe de malaise.</p>
+            <div class="answer-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-label="R&eacute;ponse 12"></div>
+            <details class="correction">
+                <summary>Voir la correction 12</summary>
+                <div class="correction-inner">Par exemple, boire de l&rsquo;eau et se rafra&icirc;chir. Des vertiges peuvent signaler un malaise. Il faut pr&eacute;venir un adulte.</div>
+            </details>
+        </div>
+    </div>
+</section>
+</div>
+</main>
+<script>
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const limit = value => Math.max(0, Math.min(1, value));
+    const ease = value => {
+        const t = limit(value);
+        return t * t * (3 - 2 * t);
+    };
+    let pauseCurrent;
+
+    // Trois étapes de même durée, avec un arrêt sur image à la fin de chacune.
+    function sequence(id, paint) {
+        const box = document.getElementById(id);
+        const get = selector => box.querySelector(selector);
+        const steps = [...box.querySelectorAll('.steps button')];
+        const note = get('.comment');
+        const slider = get('input');
+        const play = get('.play');
+        let position = 0, frame = 0, previousStep = -1;
+        const attr = (selector, name, value) => get(selector).setAttribute(name, value);
+
+        function display(value) {
+            position = Math.min(3, Math.max(0, value));
+            const step = Math.max(0, Math.ceil(position) - 1);
+            slider.value = Math.round(position * 100);
+            if (previousStep !== step) {
+                steps.forEach((button, i) => button.setAttribute('aria-pressed', i === step));
+                note.textContent = steps[step].dataset.explanation;
+                slider.setAttribute('aria-valuetext', steps[step].textContent);
+                previousStep = step;
+            }
+            paint(position, attr, get);
+            if (reduced.matches) play.textContent = position === 3 ? 'Revoir' : 'Suivant ›';
+            else play.textContent = frame ? 'Ⅱ Pause' : position === 3 ? '↻ Rejouer' : position ? '▶ Suite' : '▶ Lire';
+        }
+        function pause() {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            display(position);
+        }
+        function seek(value) {
+            pause();
+            display(value);
+        }
+        play.addEventListener('click', () => {
+            if (frame) return pause();
+            if (reduced.matches) return seek(position === 3 ? 0 : Math.floor(position) + 1);
+            if (pauseCurrent) pauseCurrent();
+            pauseCurrent = pause;
+            if (position === 3) display(0);
+            const start = performance.now() - position * 3800;
+            function tick(now) {
+                display((now - start) / 3800);
+                if (position === 3) return pause();
+                frame = requestAnimationFrame(tick);
+            }
+            frame = requestAnimationFrame(tick);
+            display(position);
+        });
+        steps.forEach((button, i) => button.addEventListener('click', () => seek(i + 1)));
+        get('.reset').addEventListener('click', () => seek(0));
+        slider.addEventListener('input', () => seek(slider.valueAsNumber / 100));
+        reduced.addEventListener('change', pause);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+        display(0);
+        box.hidden = false;
+        box.closest('.card').classList.add('animated');
+        document.querySelector('a[href="#' + id + '"]').hidden = false;
+    }
+
+    sequence('bulletin', (t, set) => {
+        set('.rotor', 'transform', 'rotate(' + 540 * Math.min(t, 1) + ' 54 33)');
+        set('.analysis', 'opacity', .35 + .65 * ease((t - .85) / .2));
+        set('.graph', 'stroke-dasharray', ease((t - 1) / .7) + ' 1');
+        set('.news', 'opacity', .35 + .65 * ease((t - 1.85) / .2));
+        const first = t <= 1;
+        const travel = first ? (t - .45) / .55 : (t - 1.55) / .45;
+        set('.data', 'cx', (first ? 92 : 218) + ease(travel) * 51);
+        set('.data', 'opacity', travel > 0 && travel < 1 ? 1 : 0);
+        set('.forecast', 'opacity', ease((t - 2) / .25));
+        set('.hint', 'opacity', 1 - ease((t - 2) / .15));
+        set('.drops', 'transform', 'translate(0 ' + (5 * Math.sin(6 * Math.PI * t)) + ')');
+    });
+
+    sequence('crue', (t, set) => {
+        const height = 115 - 13 * ease(t - 1) - 21 * ease(t - 2);
+        set('.water', 'y', height);
+        set('.surface', 'transform', 'translate(0 ' + height + ')');
+        set('.surface', 'd', height >= 99 ? 'M142 0H218' : 'M0 0H360');
+        set('.rain', 'opacity', .68 * ease((t - .6) / .45));
+        set('.rain', 'transform', 'translate(0 ' + ((t * 186) % 62) + ')');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La production de richesses &middot; SES, seconde</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --ink: #20232a;
+            --muted: #424a55;
+            --line: #c9cdd4;
+            --paper: #fff;
+            --background: #f4f5f7;
+            --blue: #204e7c;
+            --blue-bg: #edf4fb;
+            --teal: #125c55;
+            --teal-bg: #edf7f4;
+        }
+
+        html { scroll-padding-top: 85px; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--background);
+            font: 18px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        h1, h2, h3, p, figure, dl, dd, blockquote { margin: 0; }
+        h1, h2, h3 { line-height: 1.17; }
+        h1 { font-size: clamp(1.9rem, 5vw, 2.85rem); }
+        h2 { font-size: 1.65rem; }
+        h3 { font-size: 1.23rem; }
+        ul, ol { margin: 0; padding-inline-start: 1.35em; }
+        li + li { margin-top: .24em; }
+        :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+        .shell { max-width: 900px; margin-inline: auto; padding-inline: clamp(12px, 3vw, 24px); }
+        .hero { border-bottom: 1px solid var(--line); background: var(--blue-bg); }
+        .hero .shell { padding-block: 26px; }
+        .hero h1 { margin-block: 8px; }
+        .context, .reference { color: var(--muted); font-size: .89rem; }
+        .reference { display: inline-block; white-space: nowrap; }
+
+        .navigation {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+        .navigation .shell {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            padding-block: 8px;
+        }
+        .navigation a {
+            display: grid;
+            align-items: center;
+            min-height: 46px;
+            padding: 5px 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            background: var(--background);
+            font-weight: 650;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+        }
+        .navigation a[href="#production"], .navigation a[href="#producteurs"] { color: var(--blue); background: var(--blue-bg); }
+        .navigation a[href="#combinaison"] { color: var(--teal); background: var(--teal-bg); }
+        .navigation a:hover { text-decoration: underline; }
+
+        main.shell { padding-block: 20px 34px; }
+        main > section + section { margin-top: 30px; }
+        section > h2 { margin-bottom: 12px; }
+        .card {
+            padding: clamp(12px, 2.4vw, 20px);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--paper);
+        }
+        .card + .card { margin-top: 12px; }
+        .card > * + * { margin-top: 10px; }
+        .pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        .pair .card { margin-top: 0; }
+        .production { --accent: var(--blue); --tint: var(--blue-bg); }
+        .combination { --accent: var(--teal); --tint: var(--teal-bg); }
+        .production > h2, .combination > h2 { color: var(--accent); }
+        .glossary > div + div { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+        .glossary dt { font-weight: 750; }
+        .glossary dd { margin-top: 2px; }
+        .example { border-inline-start: 3px solid var(--accent, var(--line)); padding-inline-start: .7em; }
+        .rule { font-weight: 700; color: var(--accent); }
+
+        svg { display: block; width: 100%; height: auto; margin-inline: auto; max-width: 410px; }
+        .diagram-box { fill: var(--tint); stroke: var(--accent); stroke-width: 1.2; }
+        .diagram-neutral { fill: var(--background); stroke: var(--line); stroke-width: 1.2; }
+        .diagram-text { fill: var(--ink); text-anchor: middle; font-size: 20px; }
+        .diagram-heading { fill: var(--accent); font-weight: 750; }
+        .connector { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        figcaption { margin-top: 8px; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 10px; text-align: left; vertical-align: top; }
+        th[scope="row"] { width: 25%; }
+        thead { background: var(--background); }
+        tbody tr { border-top: 1px solid var(--line); }
+
+        .response-lines { margin-block: 8px 12px; }
+        .response-lines span { display: block; height: 1.6em; border-bottom: 1px solid var(--line); }
+        .correction { border: 1px solid var(--line); border-radius: 8px; padding-inline: 12px; }
+        .correction summary { min-height: 46px; padding-block: 10px; font-weight: 650; cursor: pointer; }
+        .correction[open] { padding-bottom: 12px; }
+        .prompt { padding: 12px; background: var(--background); border-inline-start: 3px solid var(--line); }
+        .copy-prompt {
+            min-height: 46px;
+            padding: 5px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--blue-bg);
+            color: var(--blue);
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+        }
+        .copy-status { margin-inline-start: 6px; }
+        footer { margin-top: 16px; }
+
+        @media screen and (max-width: 700px) {
+            .pair { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media screen and (max-width: 620px) {
+            html { scroll-padding-top: 130px; }
+            .navigation .shell { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .navigation a { grid-column: span 2; padding-inline: 3px; }
+            .navigation a:nth-last-child(-n+2) { grid-column: span 3; }
+        }
+
+        @media screen and (max-width: 520px) {
+            table, tbody, tr, tbody th, tbody td { display: block; }
+            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            tbody th[scope="row"], tbody td { width: auto; padding: 3px 0; }
+            tbody tr { padding-block: 8px; }
+        }
+
+        @page { size: A4; margin: 12mm; }
+        @media print {
+            html { scroll-padding: 0; }
+            body { color: #000; background: #fff; font-size: 11pt; line-height: 1.3; }
+            .shell, main.shell { max-width: none; padding: 0; }
+            .hero, .hero .shell { background: #fff; padding: 0 0 8px; }
+            .hero-icon, .navigation, .correction, .copy-prompt, .copy-status { display: none; }
+            h1 { font-size: 24pt; }
+            h2 { font-size: 17pt; }
+            h3 { font-size: 13pt; }
+            main > section, main > section + section { margin-top: 14px; }
+            #producteurs, #combinaison, #exercices, #chatgpt { break-before: page; }
+            .card { padding: 10px; }
+            .card, tr { break-inside: avoid; }
+            .card > * + *, .card + .card { margin-top: 7px; }
+            .pair { display: flex; align-items: flex-start; }
+            .pair > * { flex: 1; min-width: 0; }
+            .pair > .card { margin-top: 0; }
+            svg { max-width: 285px; }
+            #producteurs svg { max-width: 325px; }
+            .diagram-box { fill: #fff; }
+            .reference, .context { font-size: 10pt; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="shell">
+            <p class="context"><span class="hero-icon" aria-hidden="true">&#x1F4D6;</span> Seconde g&eacute;n&eacute;rale et technologique &middot; Sciences &eacute;conomiques et sociales &middot; Chapitre&nbsp;2</p>
+            <h1>La production de richesses</h1>
+            <p>Comment cr&eacute;e-t-on des richesses&nbsp;?</p>
+        </div>
+    </header>
+
+    <nav class="navigation" aria-label="Sommaire">
+        <div class="shell">
+            <a href="#production">Production</a>
+            <a href="#producteurs">Producteurs</a>
+            <a href="#combinaison">Comment&nbsp;?</a>
+            <a href="#exercices">Exercices</a>
+            <a href="#chatgpt">ChatGPT</a>
+        </div>
+    </nav>
+
+    <main class="shell">
+        <section class="production" id="production" aria-labelledby="titre-production">
+            <h2 id="titre-production">I. A. Que produit-on&nbsp;?</h2>
+            <div class="pair">
+                <article class="card">
+                    <h3>Production, bien et service</h3>
+                    <dl class="glossary">
+                        <div>
+                            <dt>Production</dt>
+                            <dd>Activit&eacute; humaine de transformation des mati&egrave;res premi&egrave;res en vue de cr&eacute;er des biens et des services et qui d&eacute;bouche sur une r&eacute;mun&eacute;ration.</dd>
+                        </div>
+                        <div>
+                            <dt>Bien</dt>
+                            <dd>Production mat&eacute;rielle que l&rsquo;on peut saisir et stocker. Exemple&nbsp;: le v&eacute;hicule que l&rsquo;on ach&egrave;te.</dd>
+                        </div>
+                        <div>
+                            <dt>Service</dt>
+                            <dd>Production immat&eacute;rielle que l&rsquo;on ne peut pas stocker. Elle est consomm&eacute;e en m&ecirc;me temps qu&rsquo;elle est produite. Exemple&nbsp;: la location du v&eacute;hicule.</dd>
+                        </div>
+                    </dl>
+                    <p class="example">Pour Denis Clerc, laver ses propres vitres rel&egrave;ve du travail domestique. Les laver chez quelqu&rsquo;un contre paiement compte comme une production. <span class="reference">Doc.&nbsp;1 et 2</span></p>
+                </article>
+
+                <figure class="card">
+                    <h3>Marchande ou non marchande&nbsp;?</h3>
+                    <svg viewBox="0 0 360 232" role="img" aria-labelledby="prix-titre prix-desc">
+                        <title id="prix-titre">Le seuil de la moiti&eacute; des co&ucirc;ts de production</title>
+                        <desc id="prix-desc">Lorsqu&rsquo;une production est gratuite ou que son prix couvre moins de 50 pour cent des co&ucirc;ts, elle est non marchande. Si son prix couvre au moins 50 pour cent des co&ucirc;ts, elle est marchande.</desc>
+                        <rect class="diagram-neutral" x="1" y="1" width="358" height="56" rx="8"/>
+                        <path class="connector" d="M180 57v22m-90 14V79h180v14m-186-6 6 6 6-6m168 0 6 6 6-6"/>
+                        <rect class="diagram-box" x="1" y="98" width="174" height="129" rx="8"/>
+                        <rect class="diagram-box" x="185" y="98" width="174" height="129" rx="8"/>
+                        <g class="diagram-text">
+                            <text x="180" y="35" class="diagram-heading">Compare le prix et les co&ucirc;ts</text>
+                            <text x="88" y="129">Gratuit ou</text>
+                            <text x="88" y="155">moins de 50&nbsp;%</text>
+                            <text x="88" y="193" class="diagram-heading">Non marchande</text>
+                            <text x="272" y="129">Au moins 50&nbsp;%</text>
+                            <text x="272" y="155">des co&ucirc;ts</text>
+                            <text x="272" y="193" class="diagram-heading">Marchande</text>
+                        </g>
+                    </svg>
+                    <figcaption>Les <strong>co&ucirc;ts de production</strong> sont l&rsquo;ensemble des d&eacute;penses n&eacute;cessaires pour produire un bien ou un service. Rep&egrave;re de quel c&ocirc;t&eacute; se trouve <strong>50&nbsp;% exactement</strong>. <span class="reference">Doc.&nbsp;3</span></figcaption>
+                </figure>
+            </div>
+
+            <article class="card">
+                <h3>Exemple r&eacute;solu &middot; Classer une production</h3>
+                <ol>
+                    <li><strong>Y a-t-il production&nbsp;?</strong> Le taxi du doc.&nbsp;3 transporte ses clients contre paiement.</li>
+                    <li><strong>Bien ou service&nbsp;?</strong> Le trajet est une prestation consomm&eacute;e au moment du transport. C&rsquo;est un service.</li>
+                    <li><strong>Marchande ou non marchande&nbsp;?</strong> Le dossier illustre la production marchande avec le taxi. Le crit&egrave;re &agrave; citer est le prix qui couvre au moins la moiti&eacute; des co&ucirc;ts. Aucun tarif n&rsquo;est indiqu&eacute; pour ce trajet.</li>
+                </ol>
+                <p class="example">Un cours dans une &eacute;cole publique est un service non marchand. Le personnel peut &ecirc;tre r&eacute;mun&eacute;r&eacute; m&ecirc;me si le service est gratuit pour l&rsquo;usager. <span class="reference">Doc.&nbsp;3 et 6</span></p>
+                <p class="context">Pour le cas limite de 50&nbsp;%, applique la d&eacute;finition du doc.&nbsp;3, p.&nbsp;2. Le sch&eacute;ma bilan p.&nbsp;4 formule ce seuil diff&eacute;remment.</p>
+            </article>
+        </section>
+
+        <section class="production" id="producteurs" aria-labelledby="titre-producteurs">
+            <h2 id="titre-producteurs">I. B. Qui produit&nbsp;?</h2>
+
+            <figure class="card">
+                <h3>Un m&ecirc;me service de restauration</h3>
+                <svg viewBox="0 0 420 258" role="img" aria-labelledby="producteurs-svg-titre producteurs-svg-desc">
+                    <title id="producteurs-svg-titre">Trois producteurs pour un m&ecirc;me service</title>
+                    <desc id="producteurs-svg-desc">Le document 4 illustre la restauration par un restaurant, une cantine scolaire et une distribution des Restos du C&oelig;ur. Ces exemples renvoient respectivement aux entreprises, aux administrations publiques et &agrave; l&rsquo;&eacute;conomie sociale et solidaire.</desc>
+                    <rect class="diagram-neutral" x="1" y="1" width="212" height="256" rx="8"/>
+                    <g class="diagram-box">
+                        <rect x="243" y="1" width="176" height="74" rx="8"/>
+                        <rect x="243" y="91" width="176" height="74" rx="8"/>
+                        <rect x="243" y="181" width="176" height="76" rx="8"/>
+                    </g>
+                    <path class="connector" d="M218 38h20m-6-6 6 6-6 6M218 128h20m-6-6 6 6-6 6M218 219h20m-6-6 6 6-6 6"/>
+                    <g class="diagram-text">
+                        <text x="107" y="45">Restaurant</text>
+                        <text x="107" y="135">Cantine scolaire</text>
+                        <text x="107" y="225">Restos du C&oelig;ur</text>
+                        <text x="331" y="45" class="diagram-heading">Entreprise</text>
+                        <text x="331" y="123" class="diagram-heading">Administration</text>
+                        <text x="331" y="147" class="diagram-heading">publique</text>
+                        <text x="331" y="214" class="diagram-heading">&Eacute;conomie sociale</text>
+                        <text x="331" y="238" class="diagram-heading">et solidaire (ESS)</text>
+                    </g>
+                </svg>
+                <figcaption>Le service est le m&ecirc;me. Pour classer le producteur, regarde son objectif, son statut et le type de production. <span class="reference">Doc.&nbsp;4</span></figcaption>
+            </figure>
+
+            <article class="card">
+                <h3>Les trois cat&eacute;gories du dossier</h3>
+                <table role="table" aria-label="Producteurs, crit&egrave;res et exemples">
+                    <thead role="rowgroup">
+                        <tr role="row"><th scope="col" role="columnheader">Cat&eacute;gorie</th><th scope="col" role="columnheader">Rep&egrave;res et exemples du dossier</th></tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Entreprise</th>
+                            <td role="cell">Combine travail et capital pour vendre des biens ou des services sur un march&eacute;. Le cours oppose entreprises &agrave; but lucratif et organisations de l&rsquo;ESS. Une entreprise peut aussi &ecirc;tre publique (ex.&nbsp;SNCF dans le dossier). Les tailles du doc.&nbsp;5 vont de la microentreprise &agrave; la grande entreprise.</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Administrations publiques (APu)</th>
+                            <td role="cell">Cr&eacute;&eacute;es par les pouvoirs publics, elles produisent surtout des services non marchands d&rsquo;int&eacute;r&ecirc;t g&eacute;n&eacute;ral. Le doc.&nbsp;6 distingue administrations centrales, locales et de s&eacute;curit&eacute; sociale. Leurs ressources proviennent surtout d&rsquo;imp&ocirc;ts, de taxes et de cotisations sociales.</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">&Eacute;conomie sociale et solidaire (ESS)</th>
+                            <td role="cell">Organisations priv&eacute;es dont l&rsquo;objectif est fix&eacute; par leurs statuts et ne repose pas sur le profit individuel. Elles peuvent produire des biens et services marchands (ex.&nbsp;Biocoop) ou non marchands (ex.&nbsp;Restos du C&oelig;ur). <span class="reference">Doc.&nbsp;7, bilan p.&nbsp;4</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <dl class="glossary">
+                    <div>
+                        <dt>Lucrativit&eacute;</dt>
+                        <dd>Recherche d&rsquo;un gain financier ou d&rsquo;un profit individuel.</dd>
+                    </div>
+                    <div>
+                        <dt>Association</dt>
+                        <dd>Des personnes se r&eacute;unissent volontairement pour un projet ou un int&eacute;r&ecirc;t commun, sans but lucratif.</dd>
+                    </div>
+                    <div>
+                        <dt>Coop&eacute;rative</dt>
+                        <dd>Dans l&rsquo;exemple du dossier, les salari&eacute;s d&eacute;tiennent une part de l&rsquo;entreprise, votent pour &eacute;lire les dirigeants et se partagent le profit r&eacute;alis&eacute;.</dd>
+                    </div>
+                </dl>
+                <p class="example">Pour lire le graphique du doc.&nbsp;7, pr&eacute;cise l&rsquo;ensemble de r&eacute;f&eacute;rence. Le secteur associatif repr&eacute;sente <strong>79&nbsp;% des emplois de l&rsquo;ESS en 2022</strong>.</p>
+            </article>
+        </section>
+
+        <section class="combination" id="combinaison" aria-labelledby="titre-combinaison">
+            <h2 id="titre-combinaison">II. Comment produit-on&nbsp;?</h2>
+            <div class="pair">
+                <figure class="card">
+                    <h3>La combinaison productive</h3>
+                    <svg viewBox="0 0 360 305" role="img" aria-labelledby="facteurs-titre facteurs-desc">
+                        <title id="facteurs-titre">Le travail et le capital se combinent pour produire un bien ou un service</title>
+                        <desc id="facteurs-desc">Les heures de travail et les moyens de production durables forment la combinaison productive. La technologie peut la rendre plus efficace. Les consommations interm&eacute;diaires, dont certaines sont des ressources naturelles, sont int&eacute;gr&eacute;es au produit ou consomm&eacute;es lors de la production.</desc>
+                        <g class="diagram-box">
+                            <rect x="1" y="1" width="174" height="75" rx="8"/>
+                            <rect x="185" y="1" width="174" height="75" rx="8"/>
+                            <rect x="1" y="112" width="358" height="63" rx="8"/>
+                            <rect x="1" y="211" width="358" height="93" rx="8"/>
+                        </g>
+                        <path class="connector" d="M88 77v14h184V77m-92 14v16m-6-6 6 6 6-6m-6 75v30m-6-6 6 6 6-6"/>
+                        <g class="diagram-text">
+                            <text x="88" y="31" class="diagram-heading">Facteur travail</text>
+                            <text x="88" y="56">Heures travaill&eacute;es</text>
+                            <text x="272" y="31" class="diagram-heading">Facteur capital</text>
+                            <text x="272" y="56">Moyens durables</text>
+                            <text x="180" y="138" class="diagram-heading">Combinaison productive</text>
+                            <text x="180" y="161">Technologie et gains d&rsquo;efficacit&eacute;</text>
+                            <text x="180" y="239" class="diagram-heading">Production du bien ou service</text>
+                            <text x="180" y="264">Utilise aussi des consommations</text>
+                            <text x="180" y="287">interm&eacute;diaires.</text>
+                        </g>
+                    </svg>
+                    <figcaption>Rep&egrave;re ce que le producteur utilise durablement, et ce qui est transform&eacute; ou consomm&eacute; pendant la production. <span class="reference">Doc.&nbsp;8 et 9</span></figcaption>
+                </figure>
+
+                <article class="card">
+                    <h3>Les ressources &agrave; reconna&icirc;tre</h3>
+                    <dl class="glossary">
+                        <div>
+                            <dt>Mati&egrave;res premi&egrave;res ou ressources naturelles</dt>
+                            <dd>Ressources non transform&eacute;es disponibles dans la nature, comme l&rsquo;eau ou le bois.</dd>
+                        </div>
+                        <div>
+                            <dt>Consommations interm&eacute;diaires (CI)</dt>
+                            <dd>Biens ou services int&eacute;gr&eacute;s au produit ou enti&egrave;rement consomm&eacute;s pendant sa production. Il peut s&rsquo;agir de ressources naturelles ou de produits d&eacute;j&agrave; transform&eacute;s, comme la farine.</dd>
+                        </div>
+                        <div>
+                            <dt>Facteur travail</dt>
+                            <dd>Ressources humaines mobilis&eacute;es pour produire, compt&eacute;es en heures de travail.</dd>
+                        </div>
+                        <div>
+                            <dt>Facteur capital</dt>
+                            <dd>Biens utilis&eacute;s durablement pour produire, comme les machines, les outils et les b&acirc;timents. Le doc.&nbsp;9 cite aussi les brevets et les licences.</dd>
+                        </div>
+                    </dl>
+                </article>
+            </div>
+
+            <article class="card">
+                <h3>Exemple r&eacute;solu &middot; Faire le tri &agrave; la boulangerie</h3>
+                <ol>
+                    <li><strong>Le temps pass&eacute; &agrave; pr&eacute;parer les viennoiseries</strong> compte dans le facteur travail.</li>
+                    <li><strong>La machine utilis&eacute;e &agrave; chaque fourn&eacute;e</strong> fait partie du facteur capital. Elle sert durablement.</li>
+                    <li><strong>La farine incorpor&eacute;e &agrave; la p&acirc;te</strong> est une consommation interm&eacute;diaire. Elle est transform&eacute;e pendant la fabrication.</li>
+                </ol>
+            </article>
+
+            <article class="card">
+                <h3>Changer la combinaison</h3>
+                <p>Le travail et le capital sont les deux principaux <strong>facteurs de production</strong>. Le dossier indique que certaines classifications incluent aussi les consommations interm&eacute;diaires.</p>
+                <p>Si les facteurs sont <strong>substituables</strong>, le producteur peut remplacer une partie du travail par du capital, ou l&rsquo;inverse, pour une m&ecirc;me quantit&eacute; produite. S&rsquo;ils sont <strong>compl&eacute;mentaires</strong>, ils sont utilis&eacute;s ensemble et ne peuvent pas se remplacer. Le choix d&eacute;pend notamment de leur co&ucirc;t et de leur productivit&eacute;.</p>
+                <p class="example">La <strong>technologie</strong> peut accro&icirc;tre la productivit&eacute;. Le dossier cite la m&eacute;canisation de l&rsquo;agriculture en France. La part des agriculteurs dans l&rsquo;emploi a &eacute;t&eacute; divis&eacute;e par quatre en quarante ans, tandis que la production agricole a augment&eacute;. <span class="reference">Synth&egrave;se p.&nbsp;5</span></p>
+            </article>
+        </section>
+
+        <section id="exercices" aria-labelledby="titre-exercices">
+            <h2 id="titre-exercices">S&rsquo;entra&icirc;ner pour le contr&ocirc;le</h2>
+
+            <article class="card">
+                <h3>1. D&eacute;finir et distinguer</h3>
+                <ol>
+                    <li>Une personne pr&eacute;pare une p&acirc;tisserie pour sa famille. Un boulanger en pr&eacute;pare une pour la vendre. Quel cas constitue une production en &eacute;conomie&nbsp;? Justifie.</li>
+                    <li>Dans le doc.&nbsp;2, distingue le bien et le service. Justifie chaque r&eacute;ponse par un crit&egrave;re.</li>
+                    <li>Le prix couvre exactement 50&nbsp;% des co&ucirc;ts. La production est-elle marchande&nbsp;? Cite la r&egrave;gle du doc.&nbsp;3.</li>
+                </ol>
+                <div class="response-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+                <details class="correction">
+                    <summary>Voir le corrig&eacute; de l&rsquo;exercice 1</summary>
+                    <ol>
+                        <li>Le boulanger r&eacute;alise une production au sens du cours. Son activit&eacute; vise la vente et donne lieu &agrave; une r&eacute;mun&eacute;ration. La p&acirc;tisserie pr&eacute;par&eacute;e pour la famille rel&egrave;ve du travail domestique.</li>
+                        <li>Le v&eacute;hicule vendu est un bien mat&eacute;riel et stockable. Sa location est un service. On paie pour pouvoir utiliser le v&eacute;hicule pendant la dur&eacute;e de la location.</li>
+                        <li>Oui. D&rsquo;apr&egrave;s le doc.&nbsp;3, une production est marchande d&egrave;s lors que le prix couvre au moins 50&nbsp;% des co&ucirc;ts de production.</li>
+                    </ol>
+                </details>
+            </article>
+
+            <article class="card">
+                <h3>2. Justifier et lire une donn&eacute;e</h3>
+                <ol start="4">
+                    <li>Dans le doc.&nbsp;4, classe le restaurant de quartier, la cantine scolaire et les Restos du C&oelig;ur. D&eacute;signe le service qu&rsquo;ils fournissent.</li>
+                    <li>La SNCF est-elle rang&eacute;e parmi les entreprises publiques ou les administrations publiques dans le bilan&nbsp;? Donne ensuite un exemple d&rsquo;administration publique du dossier.</li>
+                    <li>Le graphique du doc.&nbsp;7 indique 12&nbsp;% pour les coop&eacute;ratives. R&eacute;dige une phrase en pr&eacute;cisant l&rsquo;ann&eacute;e et l&rsquo;ensemble auquel le chiffre se rapporte.</li>
+                </ol>
+                <div class="response-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+                <details class="correction">
+                    <summary>Voir le corrig&eacute; de l&rsquo;exercice 2</summary>
+                    <ol start="4">
+                        <li>Ils fournissent un service de restauration. Le restaurant est une entreprise, la cantine scolaire illustre la production d&rsquo;une administration publique et les Restos du C&oelig;ur sont une association de l&rsquo;ESS.</li>
+                        <li>Le bilan classe la SNCF parmi les entreprises publiques. Une mairie ou le minist&egrave;re de l&rsquo;&Eacute;ducation nationale sont des exemples d&rsquo;administrations publiques dans le doc.&nbsp;6.</li>
+                        <li>En 2022, les coop&eacute;ratives repr&eacute;sentent 12&nbsp;% des emplois de l&rsquo;&eacute;conomie sociale et solidaire, selon le graphique du doc.&nbsp;7.</li>
+                    </ol>
+                </details>
+            </article>
+
+            <article class="card">
+                <h3>3. Expliquer une production</h3>
+                <ol start="7">
+                    <li>Pour produire du pain, classe le temps du boulanger, la farine et les outils utilis&eacute;s durablement. Justifie chaque choix.</li>
+                    <li>La farine est-elle une ressource naturelle au sens du doc.&nbsp;8&nbsp;? Justifie.</li>
+                    <li>Que peut changer un producteur pour une quantit&eacute; produite identique si le travail et le capital sont substituables&nbsp;?</li>
+                    <li>Sur l&rsquo;exemple agricole de la synth&egrave;se, qu&rsquo;arrive-t-il &agrave; la part des agriculteurs dans l&rsquo;emploi et &agrave; la production&nbsp;?</li>
+                </ol>
+                <div class="response-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <details class="correction">
+                    <summary>Voir le corrig&eacute; de l&rsquo;exercice 3</summary>
+                    <ol start="7">
+                        <li>Le temps du boulanger compte dans le facteur travail. La farine est une consommation interm&eacute;diaire int&eacute;gr&eacute;e au pain. Les outils sont du capital, car ils servent durablement &agrave; fabriquer plusieurs fourn&eacute;es.</li>
+                        <li>La farine a d&eacute;j&agrave; &eacute;t&eacute; transform&eacute;e. Le dossier la donne comme exemple de produit semi-fini.</li>
+                        <li>Il peut utiliser plus de capital et moins de travail, ou plus de travail et moins de capital.</li>
+                        <li>La part des agriculteurs dans l&rsquo;emploi total est divis&eacute;e par quatre en quarante ans et la production agricole augmente sur la m&ecirc;me p&eacute;riode.</li>
+                    </ol>
+                </details>
+            </article>
+        </section>
+
+        <section id="chatgpt" aria-labelledby="titre-chatgpt">
+            <h2 id="titre-chatgpt">Continuer avec ChatGPT</h2>
+            <article class="card">
+                <h3>Quand un exercice bloque</h3>
+                <blockquote class="prompt">Je suis en seconde et je r&eacute;vise en SES le chapitre &laquo;&nbsp;Comment cr&eacute;e-t-on des richesses&nbsp;?&nbsp;&raquo;. Je confonds le facteur travail, le facteur capital et les consommations interm&eacute;diaires. Je peux joindre mon &eacute;nonc&eacute; et ma tentative. Si je n&rsquo;ai encore rien essay&eacute;, demande-moi de classer un seul &eacute;l&eacute;ment et de justifier. Rep&egrave;re mon premier blocage, donne-moi un seul indice et attends une nouvelle tentative. Si je bloque encore, montre-moi la m&eacute;thode sur un exemple proche. Termine par une question du m&ecirc;me type &agrave; faire seule. Demande-moi de v&eacute;rifier une d&eacute;finition dans mon cours et de garder ma propre r&eacute;daction si le devoir est &agrave; rendre.</blockquote>
+                <button class="copy-prompt" type="button" hidden>Copier le prompt</button><span class="copy-status context" role="status"></span>
+            </article>
+
+            <article class="card">
+                <h3>Pour simuler le contr&ocirc;le</h3>
+                <blockquote class="prompt">Je suis en seconde. Fais-moi passer un mini-contr&ocirc;le de SES sur la production de richesses. Je peux joindre mon cours ou un tableau. Pose-moi une question &agrave; la fois. Commence par une d&eacute;finition, puis demande un exemple &agrave; classer et &agrave; justifier. Si je joins un tableau, fais-moi lire un chiffre. Fais-moi travailler les trois types de producteurs, le travail et le capital, et la r&egrave;gle de mon cours selon laquelle une production est marchande si son prix couvre au moins 50&nbsp;% des co&ucirc;ts. Donne-moi un seul indice si j&rsquo;h&eacute;site, puis attends mon nouvel essai. &Agrave; la fin, propose une notion &agrave; revoir et demande-moi de v&eacute;rifier la r&eacute;ponse dans mon dossier.</blockquote>
+                <button class="copy-prompt" type="button" hidden>Copier le prompt</button><span class="copy-status context" role="status"></span>
+            </article>
+
+            <p><a href="https://chatgpt.com/">Ouvrir ChatGPT</a> (connexion n&eacute;cessaire).</p>
+        </section>
+
+        <footer class="context">
+            <p>Source de la fiche &middot; Dossier documentaire Production, chapitre&nbsp;2, ann&eacute;e 2026&ndash;2027.</p>
+        </footer>
+    </main>
+
+    <script>
+        document.querySelectorAll('.copy-prompt').forEach(button => {
+            const prompt = button.parentElement.querySelector('.prompt');
+            const status = button.parentElement.querySelector('.copy-status');
+
+            button.hidden = false;
+            button.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(prompt.textContent.trim());
+                    status.textContent = 'Prompt copi\u00e9.';
+                } catch {
+                    const selection = window.getSelection();
+                    const range = document.createRange();
+                    range.selectNodeContents(prompt);
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    status.textContent = 'Texte s\u00e9lectionn\u00e9. Utilise la commande Copier.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
